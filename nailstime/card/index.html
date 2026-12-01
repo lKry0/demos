@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Page opened by the NFC business card -->
+  <title>Nailstime · Carte de vizită</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="../img/logo.png">
+  <style>
+    :root { --beige: #EDDBC4; --black: #111111; --cream: #fcf8f3; --muted: #7a7068; }
+    * { box-sizing: border-box; }
+    html[lang="ro"] .ru, html[lang="ru"] .ro { display: none !important; }
+
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
+      font-family: "Manrope", system-ui, sans-serif; color: var(--black);
+      background: var(--black);
+    }
+    .card {
+      position: relative; overflow: hidden; width: 100%; max-width: 400px;
+      padding: 34px 24px 26px; border-radius: 32px; background: var(--beige); text-align: center;
+    }
+    /* black waves from the logo */
+    .card svg { position: absolute; width: 60%; fill: var(--black); }
+    .card .w1 { top: -2px; right: -2px; transform: scaleX(-1); }
+    .card .w2 { bottom: -2px; left: -2px; }
+
+    .lang { position: absolute; top: 16px; left: 16px; z-index: 2; display: flex; padding: 3px; border-radius: 999px; background: var(--cream); }
+    .lang button { padding: 5px 10px; border: 0; border-radius: 999px; background: none; font: 700 12px "Manrope", sans-serif; cursor: pointer; color: var(--muted); }
+    .lang .is-active { background: var(--black); color: #fff; }
+
+    .logo { position: relative; width: 120px; height: 120px; margin: 18px auto 14px; border-radius: 50%; box-shadow: 0 16px 30px -14px rgba(0,0,0,.5); }
+    h1 { position: relative; margin: 0; font: 600 32px "Playfair Display", serif; letter-spacing: .04em; }
+    .sub { position: relative; margin: 6px 0 4px; font: italic 500 17px "Playfair Display", serif; }
+    .meta { position: relative; margin: 0 0 24px; font-size: 13px; font-weight: 600; color: #5c534b; }
+
+    .links { position: relative; display: grid; gap: 10px; }
+    .links a, .links button {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 16px; border-radius: 16px; border: 1.5px solid var(--black);
+      background: var(--cream); color: var(--black); font: 700 15px "Manrope", sans-serif;
+      text-decoration: none; cursor: pointer; transition: transform .2s;
+    }
+    .links a:active, .links button:active { transform: scale(.98); }
+    .links .main { background: var(--black); color: #fff; }
+
+    .photos { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 18px 0 0; }
+    .photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+    .foot { position: relative; margin: 18px 0 0; font-size: 13px; }
+    .foot a { color: var(--beige); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <svg class="w1" viewBox="0 0 400 200" aria-hidden="true"><path d="M0 0h400v60c-60 40-120 10-180 50S90 200 0 170z"/></svg>
+    <svg class="w2" viewBox="0 0 400 200" aria-hidden="true"><path d="M400 200H0v-40c70-30 130 10 200-30s120-90 200-80z"/></svg>
+
+    <div class="lang" role="group" aria-label="Limba / Язык">
+      <button type="button" data-lang="ro" class="is-active">RO</button>
+      <button type="button" data-lang="ru">RU</button>
+    </div>
+
+    <img src="../img/logo.png" alt="Nailstime" class="logo">
+    <h1>NAILS TIME</h1>
+    <p class="sub"><span class="ro">Manichiură · semipermanent · gel</span><span class="ru">Маникюр · гель-лак · гель</span></p>
+    <p class="meta">Vigneux-sur-Seine · <span class="ro">luni - duminică</span><span class="ru">пн - вс</span></p>
+
+    <div class="links">
+      <a href="../#programare" class="main"><span class="ro">Programează-te</span><span class="ru">Записаться</span></a>
+      <button type="button" id="save"><span class="ro">Salvează contactul</span><span class="ru">Сохранить контакт</span></button>
+      <a href="../#lucrari"><span class="ro">Vezi lucrările</span><span class="ru">Смотреть работы</span></a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Vigneux-sur-Seine+91270" target="_blank" rel="noopener"><span class="ro">Cum ajungi</span><span class="ru">Как добраться</span></a>
+    </div>
+
+    <div class="photos">
+      <img src="../img/dots.jpg" alt="">
+      <img src="../img/french.jpg" alt="">
+      <img src="../img/bordo.jpg" alt="">
+    </div>
+
+    <p class="foot"><a href="../"><span class="ro">Site-ul complet</span><span class="ru">Полный сайт</span> →</a></p>
+  </main>
+
+  <script>
+    // Same number as in ../js/main.js (empty in the demo)
+    const WHATSAPP = '';
+
+    // Language switch
+    const buttons = document.querySelectorAll('[data-lang]');
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      buttons.forEach(b => b.classList.toggle('is-active', b.dataset.lang === lang));
+      localStorage.setItem('lang', lang);
+    }
+    buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+    setLang(localStorage.getItem('lang') || 'ro');
+
+    // "Save contact": download a vCard the phone adds to its contacts
+    document.getElementById('save').addEventListener('click', () => {
+      const lines = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'FN:Nailstime',
+        'ORG:Nailstime',
+        'TITLE:Manichiură / Маникюр',
+        'ADR;TYPE=WORK:;;;Vigneux-sur-Seine;;91270;France',
+        'URL:' + new URL('../', location.href).href
+      ];
+      if (WHATSAPP) lines.push('TEL;TYPE=CELL:+' + WHATSAPP);
+      lines.push('END:VCARD');
+
+      const file = new Blob([lines.join('\r\n')], { type: 'text/vcard' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(file);
+      link.download = 'nailstime.vcf';
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Demo concept: keep it out of search engines -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nailstime · Manichiură în Vigneux-sur-Seine (demo)</title>
+  <meta name="description" content="Nailstime: manichiură clasică, semipermanent și gel în Vigneux-sur-Seine (91270). Programări de luni până duminică.">
+
+  <!-- Link preview (Facebook, WhatsApp) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nailstime · site nou (demo)">
+  <meta property="og:description" content="Manichiură clasică, semipermanent și gel în Vigneux-sur-Seine.">
+  <meta property="og:image" content="https://lkry0.github.io/demos/nailstime/og.jpg">
+  <meta property="og:url" content="https://lkry0.github.io/demos/nailstime/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/logo.png">
+</head>
+<body>
+
+  <!-- Demo banner: remove when the site goes live -->
+  <div class="demo-bar">
+    <span class="ro">Concept de site pentru Nailstime · versiune demo</span>
+    <span class="ru">Концепт сайта для Nailstime · демо-версия</span>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="Nailstime">
+        <img src="img/logo.png" alt="" width="46" height="46">
+        <span>NAILS TIME</span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#servicii"><span class="ro">Servicii</span><span class="ru">Услуги</span></a>
+        <a href="#lucrari"><span class="ro">Lucrări</span><span class="ru">Работы</span></a>
+        <a href="#programare"><span class="ro">Programare</span><span class="ru">Запись</span></a>
+        <a href="#contact"><span class="ro">Contact</span><span class="ru">Контакты</span></a>
+      </nav>
+
+      <!-- Language switch -->
+      <div class="lang-switch" role="group" aria-label="Limba / Язык">
+        <button type="button" data-lang="ro" class="is-active">RO</button>
+        <button type="button" data-lang="ru">RU</button>
+      </div>
+
+      <a href="#programare" class="btn btn--dark btn--sm header__cta">
+        <span class="ro">Programează-te</span><span class="ru">Записаться</span>
+      </a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <!-- Black waves from the logo -->
+    <svg class="wave wave--top" viewBox="0 0 400 200" aria-hidden="true"><path d="M0 0h400v60c-60 40-120 10-180 50S90 200 0 170z"/></svg>
+
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <p class="eyebrow">Vigneux-sur-Seine · 91270</p>
+        <h1>
+          <span class="ro">Unghii frumoase, <em>în fiecare zi</em> a săptămânii</span>
+          <span class="ru">Красивые ногти <em>каждый день</em> недели</span>
+        </h1>
+        <p class="hero__lead">
+          <span class="ro">Manichiură clasică, semipermanent și gel. Programări de luni până duminică.</span>
+          <span class="ru">Классический маникюр, гель-лак и гель. Запись с понедельника по воскресенье.</span>
+        </p>
+        <div class="hero__actions">
+          <a href="#programare" class="btn btn--dark">
+            <span class="ro">Programează-te</span><span class="ru">Записаться</span>
+          </a>
+          <a href="#lucrari" class="btn btn--line">
+            <span class="ro">Vezi lucrările</span><span class="ru">Смотреть работы</span>
+          </a>
+        </div>
+        <ul class="hero__facts">
+          <li><b>7/7</b><span class="ro">luni - duminică</span><span class="ru">пн - вс</span></li>
+          <li><b>3</b><span class="ro">servicii</span><span class="ru">услуги</span></li>
+          <li><b>RO · RU</b><span class="ro">vorbim limba ta</span><span class="ru">говорим на вашем языке</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__media">
+        <img src="img/dots.jpg" alt="Manichiură nude cu buline" class="arch arch--main">
+        <img src="img/french.jpg" alt="Manichiură french" class="arch arch--small">
+        <span class="sticker"><span class="ro">Programări<br>7 zile din 7</span><span class="ru">Запись<br>7 дней в неделю</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section" id="servicii">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow"><span class="ro">Servicii</span><span class="ru">Услуги</span></p>
+        <h2><span class="ro">Ce facem</span><span class="ru">Что мы делаем</span></h2>
+      </div>
+
+      <div class="services">
+        <article class="service">
+          <span class="service__num">01</span>
+          <h3><span class="ro">Manichiură clasică</span><span class="ru">Классический маникюр</span></h3>
+          <p>
+            <span class="ro">Îngrijirea unghiilor și a cuticulelor, formă și lac.</span>
+            <span class="ru">Уход за ногтями и кутикулой, форма и покрытие лаком.</span>
+          </p>
+          <div class="service__foot">
+            <span class="price"><span class="ro">Preț la cerere</span><span class="ru">Цена по запросу</span></span>
+            <a href="#programare" data-service="1"><span class="ro">Rezervă →</span><span class="ru">Записаться →</span></a>
+          </div>
+        </article>
+
+        <article class="service service--accent">
+          <span class="service__num">02</span>
+          <h3>Semipermanent</h3>
+          <p>
+            <span class="ro">Lac semipermanent cu luciu: nuanțe nude, pastel sau intense, french și nail art.</span>
+            <span class="ru">Гель-лак с блеском: нюд, пастель или яркие цвета, френч и дизайн.</span>
+          </p>
+          <div class="service__foot">
+            <span class="price"><span class="ro">Preț la cerere</span><span class="ru">Цена по запросу</span></span>
+            <a href="#programare" data-service="2"><span class="ro">Rezervă →</span><span class="ru">Записаться →</span></a>
+          </div>
+        </article>
+
+        <article class="service">
+          <span class="service__num">03</span>
+          <h3><span class="ro">Gel</span><span class="ru">Гель</span></h3>
+          <p>
+            <span class="ro">Unghii cu gel: formă, lungime și rezistență.</span>
+            <span class="ru">Ногти с гелем: форма, длина и прочность.</span>
+          </p>
+          <div class="service__foot">
+            <span class="price"><span class="ro">Preț la cerere</span><span class="ru">Цена по запросу</span></span>
+            <a href="#programare" data-service="3"><span class="ro">Rezervă →</span><span class="ru">Записаться →</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section gallery-section" id="lucrari">
+    <div class="container">
+      <div class="section__head section__head--row">
+        <div>
+          <p class="eyebrow"><span class="ro">Portofoliu</span><span class="ru">Портфолио</span></p>
+          <h2><span class="ro">Lucrări recente</span><span class="ru">Последние работы</span></h2>
+        </div>
+        <p class="muted">
+          <span class="ro">Atinge o fotografie pentru a o mări.</span>
+          <span class="ru">Нажмите на фото, чтобы увеличить.</span>
+        </p>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <figure><img src="img/lilac.jpg" alt="Lavandă" loading="lazy"><figcaption><span class="ro">Lavandă</span><span class="ru">Лаванда</span></figcaption></figure>
+        <figure><img src="img/dots.jpg" alt="Nail art" loading="lazy"><figcaption>Nail art</figcaption></figure>
+        <figure><img src="img/french.jpg" alt="French" loading="lazy"><figcaption>French</figcaption></figure>
+        <figure><img src="img/ring.jpg" alt="Nude" loading="lazy"><figcaption>Nude</figcaption></figure>
+        <figure><img src="img/bordo.jpg" alt="Bordo" loading="lazy"><figcaption><span class="ro">Bordo</span><span class="ru">Бордо</span></figcaption></figure>
+        <figure><img src="img/blue.jpg" alt="Navy" loading="lazy"><figcaption><span class="ro">Bleumarin</span><span class="ru">Тёмно-синий</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOOKING ============ -->
+  <section class="section booking" id="programare">
+    <div class="container booking__inner">
+      <div>
+        <p class="eyebrow"><span class="ro">Programare</span><span class="ru">Запись</span></p>
+        <h2><span class="ro">Rezervă în 30 de secunde</span><span class="ru">Запишитесь за 30 секунд</span></h2>
+        <ol class="steps">
+          <li><b><span class="ro">Alegi serviciul</span><span class="ru">Выберите услугу</span></b></li>
+          <li><b><span class="ro">Alegi ziua și ora</span><span class="ru">Выберите день и время</span></b></li>
+          <li><b><span class="ro">Confirmăm pe WhatsApp</span><span class="ru">Подтверждаем в WhatsApp</span></b></li>
+        </ol>
+      </div>
+
+      <form class="form" id="form">
+        <label class="field">
+          <span><span class="ro">Serviciu</span><span class="ru">Услуга</span></span>
+          <select name="service" id="service">
+            <option value="1" data-ro="Manichiură clasică" data-ru="Классический маникюр">Manichiură clasică</option>
+            <option value="2" data-ro="Semipermanent" data-ru="Гель-лак (semipermanent)">Semipermanent</option>
+            <option value="3" data-ro="Gel" data-ru="Гель">Gel</option>
+          </select>
+        </label>
+
+        <div class="row">
+          <label class="field">
+            <span><span class="ro">Ziua</span><span class="ru">День</span></span>
+            <input type="date" name="date" required>
+          </label>
+          <label class="field">
+            <span><span class="ro">Ora</span><span class="ru">Время</span></span>
+            <select name="time">
+              <option data-ro="Dimineața" data-ru="Утро">Dimineața</option>
+              <option data-ro="După-amiaza" data-ru="День">După-amiaza</option>
+              <option data-ro="Seara" data-ru="Вечер">Seara</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span><span class="ro">Numele tău</span><span class="ru">Ваше имя</span></span>
+          <input type="text" name="name" required>
+        </label>
+
+        <button type="submit" class="btn btn--dark btn--block">
+          <span class="ro">Trimite pe WhatsApp</span><span class="ru">Отправить в WhatsApp</span>
+        </button>
+
+        <!-- Demo notice: shown until a WhatsApp number is set in js/main.js -->
+        <p class="notice" id="notice" hidden>
+          <span class="ro">Demo: în versiunea finală cererea ajunge direct pe WhatsApp-ul tău.</span>
+          <span class="ru">Демо: в готовом сайте заявка сразу придёт вам в WhatsApp.</span>
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact" id="contact">
+    <div class="container contact__inner">
+      <div class="contact__card">
+        <img src="img/logo.png" alt="Nailstime" width="90" height="90">
+        <h2>Nailstime</h2>
+        <ul>
+          <li><span class="ro">Locație</span><span class="ru">Адрес</span><b>91270 Vigneux-sur-Seine</b></li>
+          <li><span class="ro">Program</span><span class="ru">График</span><b><span class="ro">Luni - duminică</span><span class="ru">Понедельник - воскресенье</span></b></li>
+          <li><span class="ro">Limbi</span><span class="ru">Языки</span><b><span class="ro">Română, rusă</span><span class="ru">Румынский, русский</span></b></li>
+        </ul>
+        <a href="https://www.google.com/maps/search/?api=1&query=Vigneux-sur-Seine+91270" target="_blank" rel="noopener" class="btn btn--line btn--block">
+          <span class="ro">Deschide harta</span><span class="ru">Открыть карту</span>
+        </a>
+      </div>
+      <div class="contact__cta">
+        <h2><span class="ro">Și în weekend? <em>Da.</em></span><span class="ru">И в выходные? <em>Да.</em></span></h2>
+        <p class="muted"><span class="ro">Lucrăm în fiecare zi a săptămânii. Scrie-ne și găsim o oră potrivită.</span><span class="ru">Работаем каждый день. Напишите, и подберём удобное время.</span></p>
+        <a href="#programare" class="btn btn--dark"><span class="ro">Programează-te</span><span class="ru">Записаться</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© 2026 Nailstime · Vigneux-sur-Seine</span>
+      <a href="card/"><span class="ro">Cartea de vizită NFC</span><span class="ru">NFC-визитка</span> →</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox for the gallery -->
+  <div class="lightbox" id="lightbox" hidden>
+    <img src="" alt="">
+    <button type="button" aria-label="Închide">×</button>
+  </div>
+
+  <!-- Sticky bar for mobile -->
+  <div class="mobile-bar">
+    <a href="#programare"><span class="ro">Programează-te</span><span class="ru">Записаться</span></a>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
