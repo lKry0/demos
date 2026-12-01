@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Demo concept: keep it out of search engines -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Appartements à Nogent-sur-Seine · location courte et longue durée (démo)</title>
+  <meta name="description" content="Deux studios et un appartement deux chambres entièrement équipés au cœur de Nogent-sur-Seine, à 55 minutes de Paris en train.">
+
+  <!-- Link preview (Facebook, WhatsApp) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Appartements à Nogent-sur-Seine (démo)">
+  <meta property="og:description" content="Deux studios et un appartement deux chambres, à 55 minutes de Paris.">
+  <meta property="og:image" content="https://lkry0.github.io/demos/nogent/og.jpg">
+  <meta property="og:url" content="https://lkry0.github.io/demos/nogent/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F4B3A'/%3E%3Cpath d='M7 16 16 8l9 8v9H7z' fill='%23E2A93B'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- Demo banner: remove when the site goes live -->
+  <div class="demo-bar">
+    <span class="fr">Concept de site · version démo</span>
+    <span class="en">Website concept · demo version</span>
+    <span class="ru">Концепт сайта · демо-версия</span>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="Appartements Nogent">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9"/><path d="M7 16 16 8l9 8v9H7z"/></svg>
+        <span>Appartements Nogent<small>Nogent-sur-Seine</small></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#logements"><span class="fr">Logements</span><span class="en">Apartments</span><span class="ru">Апартаменты</span></a>
+        <a href="#galerie"><span class="fr">Galerie</span><span class="en">Gallery</span><span class="ru">Фото</span></a>
+        <a href="#alentours"><span class="fr">Alentours</span><span class="en">Nearby</span><span class="ru">Рядом</span></a>
+        <a href="#contact"><span class="fr">Contact</span><span class="en">Contact</span><span class="ru">Контакты</span></a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Langue / Language / Язык">
+        <button type="button" data-lang="fr" class="is-active">FR</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="ru">RU</button>
+      </div>
+
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <p class="eyebrow">Nogent-sur-Seine · Aube</p>
+        <h1>
+          <span class="fr">Votre appartement cosy <em>au cœur</em> de Nogent-sur-Seine</span>
+          <span class="en">Your cosy apartment <em>in the heart</em> of Nogent-sur-Seine</span>
+          <span class="ru">Уютные апартаменты <em>в самом сердце</em> Ножан-сюр-Сен</span>
+        </h1>
+        <p class="hero__lead">
+          <span class="fr">Deux studios et un appartement deux chambres, entièrement équipés. Courte ou longue durée, à 55 minutes de Paris en train.</span>
+          <span class="en">Two studios and a two-bedroom apartment, fully equipped. Short or long stays, 55 minutes from Paris by train.</span>
+          <span class="ru">Две студии и апартаменты с двумя спальнями, полностью оборудованы. Краткосрочная и долгосрочная аренда, 55 минут на поезде от Парижа.</span>
+        </p>
+
+        <ul class="hero__facts">
+          <li><b>55 min</b><span class="fr">Paris en train</span><span class="en">to Paris by train</span><span class="ru">до Парижа на поезде</span></li>
+          <li><b>3</b><span class="fr">logements</span><span class="en">apartments</span><span class="ru">квартиры</span></li>
+          <li><b>FR · EN · RU</b><span class="fr">on vous répond</span><span class="en">we speak your language</span><span class="ru">говорим на вашем языке</span></li>
+        </ul>
+
+        <div class="collage">
+          <img src="img/living.jpg" alt="Séjour mansardé avec cuisine équipée" class="collage__main">
+          <img src="img/bedroom.jpg" alt="Chambre">
+          <img src="img/lounge.jpg" alt="Salon">
+          <img src="img/dining.jpg" alt="Coin repas">
+        </div>
+      </div>
+
+      <!-- Availability request: opens WhatsApp of the host who speaks the guest's language -->
+      <form class="booking" id="booking">
+        <h2>
+          <span class="fr">Vérifier les disponibilités</span>
+          <span class="en">Check availability</span>
+          <span class="ru">Проверить свободные даты</span>
+        </h2>
+
+        <div class="row">
+          <label class="field">
+            <span><span class="fr">Arrivée</span><span class="en">Check-in</span><span class="ru">Заезд</span></span>
+            <input type="date" name="checkin" required>
+          </label>
+          <label class="field">
+            <span><span class="fr">Départ</span><span class="en">Check-out</span><span class="ru">Выезд</span></span>
+            <input type="date" name="checkout" required>
+          </label>
+        </div>
+
+        <div class="row">
+          <label class="field">
+            <span><span class="fr">Voyageurs</span><span class="en">Guests</span><span class="ru">Гостей</span></span>
+            <input type="number" name="guests" min="1" value="2" required>
+          </label>
+          <label class="field">
+            <span><span class="fr">Logement</span><span class="en">Apartment</span><span class="ru">Жильё</span></span>
+            <select name="unit" id="unit">
+              <option value="studio" data-fr="Studio" data-en="Studio" data-ru="Студия">Studio</option>
+              <option value="t3" data-fr="Appartement 2 chambres" data-en="2-bedroom apartment" data-ru="Апартаменты с 2 спальнями">Appartement 2 chambres</option>
+              <option value="any" data-fr="Peu importe" data-en="No preference" data-ru="Не важно">Peu importe</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="nights" id="nights" hidden></p>
+
+        <button type="submit" class="btn btn--gold btn--block">
+          <span class="fr">Demander sur WhatsApp</span><span class="en">Ask on WhatsApp</span><span class="ru">Спросить в WhatsApp</span>
+        </button>
+        <p class="booking__hint">
+          <span class="fr">Votre demande arrive chez Hermann (français, anglais).</span>
+          <span class="en">Your request goes to Hermann (French, English).</span>
+          <span class="ru">Ваш запрос получит Наталья (русский, английский).</span>
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ APARTMENTS ============ -->
+  <section class="section" id="logements">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">
+          <span class="fr">Nos logements</span><span class="en">Our apartments</span><span class="ru">Наши апартаменты</span>
+        </p>
+        <h2>
+          <span class="fr">Choisissez votre format</span><span class="en">Choose your stay</span><span class="ru">Выберите формат</span>
+        </h2>
+      </div>
+
+      <div class="units">
+        <article class="unit">
+          <img src="img/lounge.jpg" alt="Studio" loading="lazy">
+          <div class="unit__body">
+            <span class="unit__count">× 2</span>
+            <h3>Studio</h3>
+            <p>
+              <span class="fr">Idéal pour un séjour à deux, un voyageur seul ou un déplacement professionnel.</span>
+              <span class="en">Ideal for a couple, a solo traveller or a business trip.</span>
+              <span class="ru">Идеально для отдыха вдвоём, одного гостя или деловой поездки.</span>
+            </p>
+            <div class="unit__foot">
+              <span class="price"><span class="fr">Tarif sur demande</span><span class="en">Price on request</span><span class="ru">Цена по запросу</span></span>
+              <a href="#booking" data-unit="studio"><span class="fr">Disponibilités →</span><span class="en">Availability →</span><span class="ru">Свободные даты →</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="unit">
+          <img src="img/bedroom.jpg" alt="Appartement deux chambres" loading="lazy">
+          <div class="unit__body">
+            <span class="unit__count">× 1</span>
+            <h3><span class="fr">Appartement 2 chambres</span><span class="en">2-bedroom apartment</span><span class="ru">Апартаменты с 2 спальнями</span></h3>
+            <p>
+              <span class="fr">Le bon choix pour des vacances en famille ou un voyage entre amis.</span>
+              <span class="en">The right choice for a family holiday or a trip with friends.</span>
+              <span class="ru">Отличный выбор для семейного отдыха или поездки с друзьями.</span>
+            </p>
+            <div class="unit__foot">
+              <span class="price"><span class="fr">Tarif sur demande</span><span class="en">Price on request</span><span class="ru">Цена по запросу</span></span>
+              <a href="#booking" data-unit="t3"><span class="fr">Disponibilités →</span><span class="en">Availability →</span><span class="ru">Свободные даты →</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <ul class="amenities">
+        <li>🍳 <span class="fr">Cuisine équipée</span><span class="en">Equipped kitchen</span><span class="ru">Оборудованная кухня</span></li>
+        <li>🧺 <span class="fr">Lave-linge</span><span class="en">Washing machine</span><span class="ru">Стиральная машина</span></li>
+        <li>📺 <span class="fr">Télévision</span><span class="en">TV</span><span class="ru">Телевизор</span></li>
+        <li>🍽️ <span class="fr">Coin repas</span><span class="en">Dining area</span><span class="ru">Обеденная зона</span></li>
+        <li>📅 <span class="fr">Courte et longue durée</span><span class="en">Short and long stays</span><span class="ru">Краткосрочно и надолго</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section gallery-section" id="galerie">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow"><span class="fr">Galerie</span><span class="en">Gallery</span><span class="ru">Фото</span></p>
+        <h2><span class="fr">Comme à la maison</span><span class="en">Feel at home</span><span class="ru">Как дома</span></h2>
+      </div>
+      <div class="gallery" id="gallery">
+        <img src="img/living.jpg" alt="Séjour" class="wide" loading="lazy">
+        <img src="img/dining.jpg" alt="Coin repas" loading="lazy">
+        <img src="img/bedroom.jpg" alt="Chambre" loading="lazy">
+        <img src="img/lounge.jpg" alt="Salon" loading="lazy">
+        <img src="img/town.jpg" alt="Nogent-sur-Seine" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEARBY ============ -->
+  <section class="section nearby" id="alentours">
+    <div class="container nearby__inner">
+      <div>
+        <p class="eyebrow"><span class="fr">Alentours</span><span class="en">Nearby</span><span class="ru">Что рядом</span></p>
+        <h2>
+          <span class="fr">Paris, châteaux et Disneyland à portée de main</span>
+          <span class="en">Paris, castles and Disneyland within easy reach</span>
+          <span class="ru">Париж, замки и Диснейленд рядом</span>
+        </h2>
+        <div class="train">
+          <b>🚆 55 min</b>
+          <span class="fr">de Paris en train</span><span class="en">from Paris by train</span><span class="ru">от Парижа на поезде</span>
+        </div>
+      </div>
+
+      <ol class="places">
+        <li><b><span class="fr">Musée Camille Claudel</span><span class="en">Camille Claudel Museum</span><span class="ru">Музей Камиль Клодель</span></b><span class="fr">à Nogent-sur-Seine</span><span class="en">in Nogent-sur-Seine</span><span class="ru">в Ножан-сюр-Сен</span></li>
+        <li><b><span class="fr">Château de La Motte-Tilly</span><span class="en">La Motte-Tilly Castle</span><span class="ru">Замок Ла Мот-Тийи</span></b><span class="fr">5 min en voiture</span><span class="en">5 min by car</span><span class="ru">5 минут на машине</span></li>
+        <li><b><span class="fr">Provins, cité médiévale UNESCO</span><span class="en">Provins, UNESCO medieval town</span><span class="ru">Провен, средневековый город ЮНЕСКО</span></b><span class="fr">20 min en voiture</span><span class="en">20 min by car</span><span class="ru">20 минут на машине</span></li>
+        <li><b><span class="fr">Château de Fontainebleau</span><span class="en">Fontainebleau Castle</span><span class="ru">Замок Фонтенбло</span></b><span class="fr">1 h en voiture</span><span class="en">1 h by car</span><span class="ru">1 час на машине</span></li>
+        <li><b>Disneyland Paris</b><span class="fr">1 h en voiture</span><span class="en">1 h by car</span><span class="ru">1 час на машине</span></li>
+        <li><b>La Vallée Village</b><span class="fr">outlet, 1 h en voiture</span><span class="en">outlet, 1 h by car</span><span class="ru">аутлет, 1 час на машине</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <p class="eyebrow"><span class="fr">Contact</span><span class="en">Contact</span><span class="ru">Контакты</span></p>
+        <h2>
+          <span class="fr">Écrivez-nous dans votre langue</span>
+          <span class="en">Write to us in your language</span>
+          <span class="ru">Пишите нам на своём языке</span>
+        </h2>
+      </div>
+
+      <div class="hosts">
+        <div class="host">
+          <span class="host__avatar">H</span>
+          <h3>Hermann</h3>
+          <p class="host__langs">Français · English</p>
+          <a href="tel:+33674589693" class="host__phone">+33 6 74 58 96 93</a>
+          <div class="host__actions">
+            <a href="tel:+33674589693" class="btn btn--line btn--sm"><span class="fr">Appeler</span><span class="en">Call</span><span class="ru">Позвонить</span></a>
+            <a href="https://wa.me/33674589693" target="_blank" rel="noopener" class="btn btn--wa btn--sm">WhatsApp</a>
+          </div>
+        </div>
+        <div class="host">
+          <span class="host__avatar">N</span>
+          <h3><span class="fr">Natalia</span><span class="en">Natalia</span><span class="ru">Наталья</span></h3>
+          <p class="host__langs">Русский · English</p>
+          <a href="tel:+33775726414" class="host__phone">+33 7 75 72 64 14</a>
+          <div class="host__actions">
+            <a href="tel:+33775726414" class="btn btn--line btn--sm"><span class="fr">Appeler</span><span class="en">Call</span><span class="ru">Позвонить</span></a>
+            <a href="https://wa.me/33775726414" target="_blank" rel="noopener" class="btn btn--wa btn--sm">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© 2026 · Nogent-sur-Seine</span>
+      <a href="#top"><span class="fr">Haut de page ↑</span><span class="en">Back to top ↑</span><span class="ru">Наверх ↑</span></a>
+    </div>
+  </footer>
+
+  <!-- Lightbox for the gallery -->
+  <div class="lightbox" id="lightbox" hidden><img src="" alt=""><button type="button" aria-label="Close">×</button></div>
+
+  <!-- Sticky bar for mobile -->
+  <div class="mobile-bar">
+    <a href="#booking"><span class="fr">Disponibilités</span><span class="en">Availability</span><span class="ru">Свободные даты</span></a>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
