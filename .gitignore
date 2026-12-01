@@ -1,0 +1,11 @@
+# Local only: sources, notes, tooling
+_sources-*/
+NOTES.md
+.claude/
+
+# Secrets (never commit)
+pass.txt
+db.txt
+ftp.txt
+host/
+.env

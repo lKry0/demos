@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Demo concept: keep it out of search engines -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>P-trans · Пасажирські перевезення по Європі (демо-концепт)</title>
+  <meta name="description" content="Концепт нового сайту P-trans: пасажирські перевезення з Польщі до Німеччини, Нідерландів, Бельгії, Франції, Іспанії та Португалії від дверей до дверей.">
+
+  <!-- Link preview (WhatsApp, Facebook, Telegram) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="P-trans · новий сайт (демо-концепт)">
+  <meta property="og:description" content="Пасажирські перевезення по Європі від дверей до дверей. Подивіться, як може виглядати ваш новий сайт.">
+  <meta property="og:image" content="https://lkry0.github.io/demos/p-trans/og.jpg">
+  <meta property="og:url" content="https://lkry0.github.io/demos/p-trans/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ED8600'/%3E%3Cpath d='M8 19v-6.5C8 11 9 10 10.5 10H20l4 4v5h-2a2 2 0 0 1-4 0h-4a2 2 0 0 1-4 0z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- Demo banner: remove when the site goes live -->
+  <div class="demo-bar">Концепт нового сайту для P-trans · демо-версія</div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="P-trans, на головну">
+        <span class="logo__mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 20v-7.5C6 10.6 7.4 9 9.5 9H21l5 5.5V20h-2.2a2.8 2.8 0 0 1-5.6 0h-4.4a2.8 2.8 0 0 1-5.6 0zM9 12v3h4v-3zm5.5 0v3h4v-3zm5.5 0v3h3.2L20.6 12z"/></svg>
+        </span>
+        <span class="logo__text">P-TRANS<small>пасажирські перевезення</small></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#routes">Маршрути і ціни</a>
+        <a href="#services">Послуги</a>
+        <a href="#how">Як це працює</a>
+        <a href="#rules">Правила</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+
+      <div class="header__cta">
+        <a href="tel:+48536427401" class="header__phone">+48 536 427 401</a>
+        <a href="#booking" class="btn btn--primary btn--sm">Забронювати</a>
+      </div>
+
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <p class="eyebrow">Польща → Західна Європа · з 2022 року</p>
+        <h1>Їдемо по Європі <span>від дверей до дверей</span></h1>
+        <p class="hero__lead">Забираємо з вашої адреси в Польщі та доставляємо прямо до потрібних дверей у Німеччині, Нідерландах, Бельгії, Франції, Іспанії чи Португалії. Без пересадок і вокзалів.</p>
+
+        <div class="hero__actions">
+          <a href="#booking" class="btn btn--primary">Розрахувати поїздку</a>
+          <a href="#routes" class="btn btn--ghost">Дивитися ціни</a>
+        </div>
+
+        <ul class="hero__facts">
+          <li><strong>30+</strong> міст у 8 країнах</li>
+          <li><strong>від 130 €</strong> Варшава → Берлін</li>
+          <li><strong>2 × 20 кг</strong> багажу включено</li>
+        </ul>
+      </div>
+
+      <!-- Quick booking: builds a WhatsApp message, no backend needed -->
+      <form class="booking" id="booking">
+        <h2 class="booking__title">Швидке бронювання</h2>
+        <p class="booking__sub">Заявка відкриється у WhatsApp, залишиться натиснути «Надіслати»</p>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Звідки</span>
+            <input type="text" name="from" placeholder="Варшава" required>
+          </label>
+          <button type="button" class="swap" id="swap" aria-label="Поміняти місцями">⇄</button>
+          <label class="field">
+            <span>Куди</span>
+            <input type="text" name="to" placeholder="Париж" list="cities" required>
+          </label>
+        </div>
+
+        <div class="field-row field-row--2">
+          <label class="field">
+            <span>Дата</span>
+            <input type="date" name="date" required>
+          </label>
+          <label class="field">
+            <span>Пасажирів</span>
+            <select name="people">
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Послуга</span>
+          <select name="service" id="service">
+            <option>Пасажирська поїздка</option>
+            <option>Трансфер в аеропорт</option>
+            <option>Перевезення посилки</option>
+            <option>Весілля</option>
+            <option>Захід / зустріч</option>
+            <option>Екскурсія / корпоративна поїздка</option>
+          </select>
+        </label>
+
+        <div class="booking__price" id="price" hidden></div>
+
+        <button type="submit" class="btn btn--primary btn--block">Надіслати у WhatsApp</button>
+        <p class="booking__alt">або зателефонуйте: <a href="tel:+48536427401">+48 536 427 401</a></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ TRUST STRIP ============ -->
+  <section class="strip">
+    <div class="container strip__inner">
+      <div class="strip__item"><span class="ico">⌂</span><div><b>Від дверей до дверей</b><small>Забираємо і привозимо за адресою</small></div></div>
+      <div class="strip__item"><span class="ico">◷</span><div><b>Водій чекає</b><small>Поки ви не зайдете в під'їзд</small></div></div>
+      <div class="strip__item"><span class="ico">€</span><div><b>Оплата водію</b><small>Готівкою або переказом на карту</small></div></div>
+      <div class="strip__item"><span class="ico">✆</span><div><b>Завжди на зв'язку</b><small>Viber, WhatsApp, Telegram</small></div></div>
+    </div>
+  </section>
+
+  <!-- ============ ROUTES & PRICES ============ -->
+  <section class="section routes" id="routes">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow eyebrow--dark">Маршрути і ціни</p>
+        <h2>Два напрямки з Варшави</h2>
+        <p>Ціна за одного пасажира з адреси до адреси. Точну суму для вашого міста підтвердимо при бронюванні.</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" role="tab" data-route="1" aria-selected="true">Маршрут 1 <small>Німеччина · Нідерланди · Бельгія · Франція</small></button>
+        <button class="tab" role="tab" data-route="2" aria-selected="false">Маршрут 2 <small>Іспанія · Португалія</small></button>
+      </div>
+
+      <div class="routes__grid">
+        <!-- Route 1 -->
+        <ol class="line" data-panel="1">
+          <li class="line__start"><span>Варшава</span><em>відправлення</em></li>
+          <li><span>Берлін</span><b>130 €</b></li>
+          <li><span>Дортмунд</span><b>150 €</b></li>
+          <li><span>Амстердам</span><b>150 €</b></li>
+          <li><span>Брюссель</span><b>150 €</b></li>
+          <li><span>Париж</span><b>200 €</b></li>
+          <li><span>Нант</span><b>250 €</b></li>
+          <li><span>Ліон</span><b>250 €</b></li>
+          <li><span>Тулуза</span><b>270 €</b></li>
+        </ol>
+
+        <!-- Route 2 -->
+        <ol class="line" data-panel="2" hidden>
+          <li class="line__start"><span>Варшава</span><em>відправлення</em></li>
+          <li><span>Барселона</span><b>270 €</b></li>
+          <li><span>Сарагоса</span><b>270 €</b></li>
+          <li><span>Мадрид</span><b>300 €</b></li>
+          <li><span>Севілья</span><b>280 €</b></li>
+          <li><span>Малага</span><b>300 €</b></li>
+          <li><span>Лісабон</span><b>300 €</b></li>
+          <li><span>Порту</span><b>300 €</b></li>
+        </ol>
+
+        <aside class="included">
+          <img src="img/vito.jpg" alt="Мікроавтобус Mercedes Vito" loading="lazy">
+          <div class="included__body">
+            <h3>У ціну вже входить</h3>
+            <ul class="checks">
+              <li>Посадка біля вашого будинку</li>
+              <li>2 валізи до 20 кг + ручна поклажа до 5 кг</li>
+              <li>Висадка за точною адресою</li>
+              <li>Зупинки на відпочинок у дорозі</li>
+            </ul>
+            <a href="#booking" class="btn btn--primary btn--block">Забронювати місце</a>
+            <p class="included__note">Не знайшли своє місто? Напишіть, ми їздимо і в менші населені пункти.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section services" id="services">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow eyebrow--dark">Послуги</p>
+        <h2>Не тільки міжнародні рейси</h2>
+      </div>
+
+      <div class="cards">
+        <article class="card card--wide">
+          <img src="img/airport-waw.jpg" alt="Аеропорт Шопена у Варшаві" loading="lazy">
+          <div class="card__body">
+            <h3>Трансфер в аеропорт</h3>
+            <p>Зустрінемо з рейсу або відвеземо на літак. Варшава (Шопена), Вроцлав (Коперника), Познань (Лавіца).</p>
+            <div class="card__foot"><span class="tag">Ціна договірна</span><a href="#booking" data-service="Трансфер в аеропорт">Замовити →</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="img/parcels.jpg" alt="Водій P-trans з посилкою" loading="lazy">
+          <div class="card__body">
+            <h3>Перевезення посилок</h3>
+            <p>Передамо посилку або речі з Польщі в будь-яке місто на маршруті.</p>
+            <div class="card__foot"><span class="tag">Ціна договірна</span><a href="#booking" data-service="Перевезення посилки">Замовити →</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="img/wedding.jpg" alt="Весільні каблучки" loading="lazy">
+          <div class="card__body">
+            <h3>Весілля</h3>
+            <p>Мікроавтобуси з водієм для гостей по всій Польщі. Доступно і зручно.</p>
+            <div class="card__foot"><span class="tag">Під ваш план</span><a href="#booking" data-service="Весілля">Замовити →</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="img/events.jpg" alt="Мікроавтобус на заході" loading="lazy">
+          <div class="card__body">
+            <h3>Заходи і зустрічі</h3>
+            <p>Комфортні мікроавтобуси та більші автобуси для подій будь-якого масштабу.</p>
+            <div class="card__foot"><span class="tag">Будь-який масштаб</span><a href="#booking" data-service="Захід / зустріч">Замовити →</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="img/tours.jpg" alt="Дорога в горах" loading="lazy">
+          <div class="card__body">
+            <h3>Екскурсії і корпоративні поїздки</h3>
+            <p>Туристичні поїздки, поїздки на море, підміна автобусів, корпоративні виїзди.</p>
+            <div class="card__foot"><span class="tag">Від 200 zł</span><a href="#booking" data-service="Екскурсія / корпоративна поїздка">Замовити →</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section how" id="how">
+    <div class="container">
+      <div class="section__head section__head--light">
+        <p class="eyebrow">Як це працює</p>
+        <h2>Чотири кроки до поїздки</h2>
+      </div>
+      <ol class="steps">
+        <li><span>01</span><h3>Залиште заявку</h3><p>На сайті, у Viber, WhatsApp, Telegram або дзвінком.</p></li>
+        <li><span>02</span><h3>Отримайте підтвердження</h3><p>Узгоджуємо дату, адреси і ціну. Договір укладено.</p></li>
+        <li><span>03</span><h3>Будьте готові</h3><p>Чекайте за адресою за 15 хвилин до часу виїзду, з документами.</p></li>
+        <li><span>04</span><h3>Оплата водію</h3><p>Перед поїздкою, готівкою або переказом на карту.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ CITIES ============ -->
+  <section class="section cities">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow eyebrow--dark">Географія</p>
+        <h2>Міста, в яких ми працюємо</h2>
+      </div>
+      <div class="countries">
+        <div class="country"><span class="cc">PL</span><p>Щецин · Гожув-Великопольський · Познань · Вроцлав · Варшава</p></div>
+        <div class="country"><span class="cc">DE</span><p>Берлін · Ганновер · Дортмунд · Лейпциг · Штутгарт</p></div>
+        <div class="country"><span class="cc">NL</span><p>Амстердам · Роттердам · Зволле · Бреда</p></div>
+        <div class="country"><span class="cc">BE</span><p>Антверпен · Гент · Брюссель · Брюгге</p></div>
+        <div class="country"><span class="cc">FR</span><p>Париж · Нант · Ліон · Тулуза</p></div>
+        <div class="country"><span class="cc">CH</span><p>Женева</p></div>
+        <div class="country"><span class="cc">ES</span><p>Барселона · Валенсія · Мадрид · Сарагоса · Севілья · Малага</p></div>
+        <div class="country"><span class="cc">PT</span><p>Лісабон · Порту</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RULES (short) ============ -->
+  <section class="section rules" id="rules">
+    <div class="container rules__inner">
+      <div class="section__head">
+        <p class="eyebrow eyebrow--dark">Правила перевезення</p>
+        <h2>Коротко про головне</h2>
+        <p>Повний текст правил надсилаємо при бронюванні.</p>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>Скільки багажу можна взяти?</summary>
+          <p>Безкоштовно: 2 місця основного багажу до 20 кг кожне і 1 ручна поклажа до 5 кг. Додатковий багаж за доплатою, загалом до 40 кг. Про більшу кількість речей повідомте заздалегідь.</p>
+        </details>
+        <details>
+          <summary>Які документи потрібні?</summary>
+          <p>Дійсний документ для перетину кордону та інші документи, потрібні для поїздки. Пасажир відповідає за дотримання митних і візових правил.</p>
+        </details>
+        <details>
+          <summary>Чи можуть діти їхати самі?</summary>
+          <p>Діти до 12 років їдуть тільки з дорослими. Якщо дорослий не є батьком чи опікуном, потрібен дозвіл на перевезення неповнолітнього. Діти 12 до 16 років можуть їхати самі з нотаріальним дозволом від обох батьків.</p>
+        </details>
+        <details>
+          <summary>Як оплатити поїздку?</summary>
+          <p>Оплата перед початком поїздки водію: готівкою або переказом на карту. Договір укладається в момент підтвердження бронювання.</p>
+        </details>
+        <details>
+          <summary>Що заборонено в салоні?</summary>
+          <p>Палити та вживати алкоголь. Обов'язково пристебнути ремінь безпеки і повертатися з перерв вчасно.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTS ============ -->
+  <section class="section contacts" id="contacts">
+    <div class="container contacts__inner">
+      <div class="contacts__info">
+        <p class="eyebrow">Контакти</p>
+        <h2>Ми завжди на зв'язку</h2>
+
+        <a class="big-phone" href="tel:+48536427401">+48 536 427 401</a>
+        <p class="muted">Для дзвінків</p>
+
+        <div class="messengers">
+          <a href="https://wa.me/48510521176" class="msg msg--wa" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="viber://chat?number=%2B48510521176" class="msg msg--vb">Viber</a>
+          <a href="https://t.me/+48510521176" class="msg msg--tg" target="_blank" rel="noopener">Telegram</a>
+        </div>
+        <p class="muted">Месенджери: +48 510 521 176</p>
+
+        <ul class="contacts__list">
+          <li><span>E-mail</span><a href="mailto:ptransplus@gmail.com">ptransplus@gmail.com</a></li>
+          <li><span>Facebook</span><a href="https://www.facebook.com/groups/1313365749073890" target="_blank" rel="noopener">Група P-trans</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/trans_passenger/" target="_blank" rel="noopener">@trans_passenger</a></li>
+        </ul>
+      </div>
+
+      <form class="callback" id="callback">
+        <h3>Передзвоніть мені</h3>
+        <p>Залиште номер, і ми зателефонуємо якнайшвидше.</p>
+        <label class="field"><span>Ім'я</span><input type="text" name="name" placeholder="Ваше ім'я" required></label>
+        <label class="field"><span>Телефон</span><input type="tel" name="phone" placeholder="+48 ..." required></label>
+        <button type="submit" class="btn btn--primary btn--block">Чекаю дзвінка</button>
+        <p class="callback__ok" id="callback-ok" hidden>Дякуємо! Ми скоро передзвонимо.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© 2026 P-trans · Пасажирські перевезення по Європі</span>
+      <a href="#top">Нагору ↑</a>
+    </div>
+  </footer>
+
+  <!-- Sticky contact bar for mobile -->
+  <div class="mobile-bar">
+    <a href="tel:+48536427401">Подзвонити</a>
+    <a href="https://wa.me/48510521176" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <datalist id="cities"></datalist>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
