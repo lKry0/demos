@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Demo concept: keep it out of search engines -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>École russe Antochka · Versailles (démo)</title>
+  <meta name="description" content="Concept de nouveau site pour l'Association Russophone du Chesnay et l'École russe Antochka : cours de russe pour enfants de 2 à 16 ans et adultes, ateliers, spectacles.">
+
+  <!-- Link preview (Facebook, WhatsApp) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="École Antochka · nouveau site (démo)">
+  <meta property="og:description" content="Découvrez à quoi pourrait ressembler le nouveau site de l'École russe Antochka.">
+  <meta property="og:image" content="https://lkry0.github.io/demos/antochka/og.jpg">
+  <meta property="og:url" content="https://lkry0.github.io/demos/antochka/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/logo-antochka.png">
+</head>
+<body>
+
+  <!-- Demo banner: remove when the site goes live -->
+  <div class="demo-bar">Concept du nouveau site de l'École Antochka · version démo</div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="Accueil">
+        <img src="img/logo-antochka.png" alt="École russe Antochka" width="44" height="54">
+        <span class="logo__text">Antochka<small>Association Russophone du Chesnay</small></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#programmes">Cours</a>
+        <a href="#ateliers">Ateliers</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#equipe">Équipe</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#inscription" class="btn btn--red btn--sm header__cta">Cours d'essai gratuit</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <!-- Mobile only: the big event must be visible on the first screen -->
+        <a href="#agenda" class="announce">🎄 13 déc. · Spectacle « Ёлка » <b>Réserver →</b></a>
+        <p class="hand">Школа русского языка · Versailles &amp; Le Chesnay</p>
+        <h1>Le russe s'apprend <span class="u">en jouant</span>, en chantant et sur scène</h1>
+        <p class="hero__lead">École russe pour les enfants de 2 à 16 ans, bilingues ou non, et cours pour adultes du niveau A1 au C2. Petits groupes, professeurs diplômés, spectacles et ateliers toute l'année.</p>
+
+        <div class="hero__actions">
+          <a href="#inscription" class="btn btn--red">Réserver un cours d'essai</a>
+          <a href="#programmes" class="btn btn--line">Voir les cours</a>
+        </div>
+
+        <ul class="hero__facts">
+          <li><b>20+ ans</b>à Versailles / Le Chesnay</li>
+          <li><b>2–16 ans</b>11 groupes par âge</li>
+          <li><b>12</b>ateliers et studios</li>
+        </ul>
+      </div>
+
+      <div class="hero__media">
+        <img src="img/hero.jpg" alt="Enfants et parents de l'École Antochka lors d'une fête" class="hero__photo">
+
+        <!-- Featured event: the next big date -->
+        <a href="#agenda" class="featured">
+          <img src="img/poster-elka.jpg" alt="Affiche du spectacle Ёлка, Новогоднее лекарство">
+          <div class="featured__body">
+            <span class="badge">Dans <b id="countdown">12</b> jours</span>
+            <strong>Spectacle de Noël « Ёлка »</strong>
+            <span>Dim. 13 décembre · 11h00 et 14h30</span>
+            <span class="featured__link">Réserver des billets →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="ornament" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ PROGRAMMES ============ -->
+  <section class="section" id="programmes">
+    <div class="container">
+      <div class="section__head">
+        <p class="hand">Наши занятия</p>
+        <h2>Un cours pour chaque âge et chaque niveau</h2>
+      </div>
+
+      <div class="programmes">
+        <article class="prog prog--yellow">
+          <span class="prog__age">2–16 ans</span>
+          <h3>Enfants bilingues</h3>
+          <p>Pour les enfants russophones. Écrit et oral, grammaire, lecture, littérature, mathématiques, théâtre, chant, arts plastiques.</p>
+          <ul class="dots">
+            <li>1 fois par semaine, mercredi ou samedi</li>
+            <li>Journée continue 9h–18h dès 5 ans</li>
+          </ul>
+        </article>
+
+        <article class="prog prog--blue">
+          <span class="prog__age">Enfants</span>
+          <h3>Enfants non-bilingues</h3>
+          <p>Pour les enfants francophones qui découvrent le russe, avec des méthodes ludiques et des groupes selon le niveau.</p>
+          <ul class="dots">
+            <li>Groupes par tranche d'âge</li>
+            <li>Spectacles pour les parents</li>
+          </ul>
+        </article>
+
+        <article class="prog prog--lilac">
+          <span class="prog__age">A1 → C2</span>
+          <h3>Adultes</h3>
+          <p>Petits groupes avec des professeurs natifs diplômés. En ligne ou en présentiel à Versailles, de septembre à juin.</p>
+          <ul class="dots">
+            <li>32 séances de 1h30 en soirée</li>
+            <li>Dès 450 € l'année, tout compris</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Age groups -->
+      <div class="groups">
+        <p class="groups__title">Groupes enfants · <span class="hand">классы</span></p>
+        <div class="groups__list">
+          <span><b>2–3 ans</b>Krochki</span>
+          <span><b>3–4 ans</b>Ziornichki</span>
+          <span><b>4–5 ans</b>Rostotchki</span>
+          <span><b>5–6 ans</b>Tsvetiki</span>
+          <span><b>6–7 ans</b>1 kl</span>
+          <span><b>7–8 ans</b>1,5 kl</span>
+          <span><b>8–9 ans</b>2 kl</span>
+          <span><b>9–10 ans</b>3 kl</span>
+          <span><b>10–12 ans</b>4–5 kl</span>
+          <span><b>12–14 ans</b>6–7 kl</span>
+          <span><b>14–16 ans</b>8–9 kl</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ATELIERS ============ -->
+  <section class="section ateliers" id="ateliers">
+    <div class="container ateliers__inner">
+      <div class="ateliers__media">
+        <img src="img/g-cuisine.jpg" alt="Atelier de cuisine : les enfants préparent des pelmeni" loading="lazy">
+        <img src="img/g-scene.jpg" alt="Les élèves sur scène" loading="lazy">
+      </div>
+      <div>
+        <p class="hand">Студии и кружки</p>
+        <h2>12 ateliers pour aimer la culture russe</h2>
+        <p class="muted">En complément des cours, pour tous les enfants, bilingues ou non.</p>
+        <ul class="tags">
+          <li>💃 Studio de danse</li>
+          <li>🌍 Club de géographie</li>
+          <li>🎨 Studio de dessin</li>
+          <li>🥟 Cuisine « Vkousniachka »</li>
+          <li>🎵 Musique et chant</li>
+          <li>🎭 Studio de théâtre</li>
+          <li>🗣️ Expression orale</li>
+          <li>♟️ Échecs</li>
+          <li>🧶 Dentelle russe</li>
+          <li>📜 Club historique</li>
+          <li>✂️ Création et couture</li>
+          <li>🔬 Laboratoire des merveilles</li>
+        </ul>
+        <p class="note">Les échecs sont enseignés par François Vareille, Maître international.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AGENDA ============ -->
+  <section class="section agenda" id="agenda">
+    <div class="container">
+      <div class="section__head section__head--light">
+        <p class="hand">Афиша</p>
+        <h2>Prochains événements</h2>
+      </div>
+
+      <div class="events">
+        <article class="event">
+          <img src="img/poster-saltykov.jpg" alt="Affiche de la soirée Saltykov-Chtchedrine" loading="lazy">
+          <div class="event__body">
+            <div class="event__date"><b>4</b>déc.<small>ven. 18h30</small></div>
+            <h3>Soirée littéraire et musicale « Saltykov-Chtchedrine »</h3>
+            <p>Lectures, violon, présentation des éditions bilingues NATANIA.</p>
+            <p class="event__place">Bibliothèque Victor-Hugo, 37 rue Caruel de Saint-Martin, Le Chesnay-Rocquencourt</p>
+            <div class="event__foot"><span class="price price--free">Entrée libre</span></div>
+          </div>
+        </article>
+
+        <article class="event">
+          <img src="img/poster-malyshi.jpg" alt="Affiche Ёлка для малышей, Сладкая сказка" loading="lazy">
+          <div class="event__body">
+            <div class="event__date"><b>12</b>déc.<small>sam. 17h00</small></div>
+            <h3>Ёлка для малышей « Сладкая сказка »</h3>
+            <p>Fête interactive pour les 2–4 ans : Ded Moroz, Snegourotchka, jeux, chansons et cadeaux. Durée 1h.</p>
+            <p class="event__place">Maison de Quartier Prés-aux-Bois, 29 rue de l'École des Postes, Versailles</p>
+            <div class="event__foot">
+              <span class="price">Invités 15 € / pers. · élèves 25 € (1 enfant + 1 adulte)</span>
+              <a href="#" class="btn btn--red btn--sm js-book" data-event="Ёлка для малышей, 12 décembre 17h00">Réserver</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="event event--main">
+          <img src="img/poster-elka.jpg" alt="Affiche du spectacle Ёлка, Новогоднее лекарство" loading="lazy">
+          <div class="event__body">
+            <div class="event__date"><b>13</b>déc.<small>dim. 11h00 · 14h30</small></div>
+            <h3>Spectacle de Noël « Le Remède du Nouvel An »</h3>
+            <p>Le Théâtre « Most » joue « Ёлка. Новогоднее лекарство » : le docteur Aïbolit, Ded Moroz et Snegourotchka. Pour toute la famille, 1h40.</p>
+            <p class="event__place">Théâtre Nouvelle France, 9 rue Pottier, Le Chesnay-Rocquencourt</p>
+            <ul class="event__prices">
+              <li><span>Billet enfant ou adulte</span><b>25 €</b></li>
+              <li><span>Élèves et parents Antochka</span><b>20 €</b></li>
+              <li><span>3e membre de la famille</span><b>−5 €</b></li>
+            </ul>
+            <div class="event__foot">
+              <small>Enfants de moins de 3 ans non admis</small>
+              <a href="#" class="btn btn--red btn--sm js-book" data-event="Spectacle « Le Remède du Nouvel An », 13 décembre">Réserver</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TARIFS ============ -->
+  <section class="section" id="tarifs">
+    <div class="container">
+      <div class="section__head">
+        <p class="hand">Тарифы 2026–2027</p>
+        <h2>Des tarifs clairs, sans surprise</h2>
+        <p class="muted">Paiement par chèque, virement ou espèces. Paiement échelonné possible sur demande.</p>
+      </div>
+
+      <div class="prices">
+        <div class="pcard">
+          <h3>Cours réguliers enfants</h3>
+          <p class="muted">Forfait annuel par enfant</p>
+          <ul class="plist">
+            <li><span>1 heure / semaine</span><b>415 €</b></li>
+            <li><span>1h30 / semaine</span><b>575 €</b></li>
+            <li><span>2 heures / semaine</span><b>700 €</b></li>
+            <li><span>3 heures / semaine</span><b>820 €</b></li>
+            <li><span>3h30 / semaine</span><b>840 €</b></li>
+            <li><span>Demi-journée russe (4h)</span><b>875 €</b></li>
+            <li class="hl"><span>Journée russe complète 9h–18h</span><b>1 655 €</b></li>
+          </ul>
+        </div>
+
+        <div class="pcard">
+          <h3>À la carte</h3>
+          <p class="muted">Cartes de 5 ou 10 cours, prix par cours</p>
+          <ul class="plist">
+            <li><span>1 heure</span><b>16 €</b></li>
+            <li><span>1h30</span><b>21 €</b></li>
+            <li><span>2 heures</span><b>26 €</b></li>
+            <li><span>3 heures</span><b>31 €</b></li>
+            <li><span>Demi-journée</span><b>40 €</b></li>
+            <li><span>Cours particulier, 1h</span><b>50 €</b></li>
+          </ul>
+        </div>
+
+        <div class="pcard pcard--dark">
+          <h3>Adultes</h3>
+          <p class="muted">32 séances de 1h30, cotisation incluse</p>
+          <div class="big-price">450 €<small>avant le 1er septembre</small></div>
+          <p class="after">puis 510 € à partir du 2 septembre</p>
+          <ul class="dots dots--light">
+            <li>En ligne : 18h00–19h30</li>
+            <li>À Versailles : 18h30–20h00</li>
+            <li>Niveaux A1, A2, B1, B2, C1/C2</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="extras">
+        <div><b>Cotisation familiale annuelle</b><span>30 € (1 enfant) · 45 € (2) · 55 € (3) · 65 € (4+)</span></div>
+        <div><b>Réduction famille</b><span>2e enfant −50 € / an · dès le 3e −100 € / enfant</span></div>
+        <div><b>Acompte de réservation</b><span>50 € par enfant, déduit du montant annuel</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section gallery-section">
+    <div class="container">
+      <div class="section__head">
+        <p class="hand">Наша жизнь</p>
+        <h2>Une vraie famille, toute l'année</h2>
+      </div>
+      <div class="gallery">
+        <img src="img/g-osseniny.jpg" alt="Fête de l'automne Osseniny" loading="lazy" class="tall">
+        <img src="img/g-aibolit.jpg" alt="Spectacle Aïbolit" loading="lazy" class="wide">
+        <img src="img/g-mairie.jpg" alt="Les élèves devant l'Hôtel de Ville" loading="lazy">
+        <img src="img/g-dessins.jpg" alt="Exposition de dessins d'automne" loading="lazy">
+        <img src="img/g-livres.jpg" alt="Les enfants présentent leurs livres" loading="lazy">
+        <img src="img/g-fete.jpg" alt="Fête de l'école" loading="lazy" class="wide">
+        <img src="img/g-parade.jpg" alt="Défilé en ville" loading="lazy" class="tall">
+        <img src="img/g-atelier.jpg" alt="Atelier en plein air" loading="lazy">
+      </div>
+      <p class="center"><a href="https://www.youtube.com/user/EcoleAntochka/videos" target="_blank" rel="noopener" class="btn btn--line-dark">▶ Nos spectacles sur YouTube</a></p>
+    </div>
+  </section>
+
+  <!-- ============ TEAM & TRUST ============ -->
+  <section class="section team" id="equipe">
+    <div class="container team__inner">
+      <div>
+        <p class="hand">Наши учителя</p>
+        <h2>Des professeurs diplômés et passionnés</h2>
+        <p class="muted">Diplômés d'universités pédagogiques et linguistiques, avec une grande expérience du travail avec les enfants.</p>
+        <ul class="people">
+          <li><b>Alena Tourtier</b><span>Directrice, professeure</span></li>
+          <li><b>Natalia Pimenov</b><span>Russe, littérature, théâtre</span></li>
+          <li><b>Vera Krasovskaya</b><span>Russe, littérature, dessin</span></li>
+          <li><b>Aleksandra Martinet</b><span>Musique et chant</span></li>
+          <li><b>Irina Barach</b><span>Dentelle, membre OIDEFA</span></li>
+          <li><b>François Vareille</b><span>Échecs, Maître international</span></li>
+        </ul>
+      </div>
+
+      <div class="trust">
+        <img src="img/profs.jpg" alt="L'équipe pédagogique de l'École Antochka" loading="lazy">
+        <blockquote class="quote">
+          <p>« Hortense a intégré l'INALCO après d'excellentes notes au bac en russe. Merci pour toutes ces années sérieuses mais aussi joyeuses et ludiques. »</p>
+          <cite>Emmanuel, papa d'Hortense · Livre d'or</cite>
+        </blockquote>
+        <ul class="awards">
+          <li>Lauréats du concours « Живая классика »</li>
+          <li>Finalistes du concours média « Русская чайка »</li>
+          <li>Membre de l'International Association of Russian Schools</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INSCRIPTION ============ -->
+  <section class="section inscription" id="inscription">
+    <div class="container ins__inner">
+      <div>
+        <p class="hand">Запись</p>
+        <h2>Commencez par un cours d'essai gratuit</h2>
+        <p class="muted">Inscriptions possibles toute l'année, dans la limite des places disponibles.</p>
+        <ol class="steps">
+          <li><b>Demande</b><span>Envoyez le formulaire ou un e-mail</span></li>
+          <li><b>Cours d'essai</b><span>Gratuit, pour découvrir l'ambiance</span></li>
+          <li><b>Confirmation</b><span>Acompte, documents et règlement intérieur</span></li>
+        </ol>
+      </div>
+
+      <!-- Pre-registration: opens the visitor's e-mail app with a ready message -->
+      <form class="form" id="form">
+        <h3>Pré-inscription</h3>
+        <div class="switch" role="radiogroup">
+          <label><input type="radio" name="who" value="Enfant" checked><span>Enfant</span></label>
+          <label><input type="radio" name="who" value="Adulte"><span>Adulte</span></label>
+        </div>
+        <label class="field"><span>Nom et prénom du parent / de l'élève</span><input type="text" name="fullname" required></label>
+        <div class="row">
+          <label class="field" id="age-field"><span>Âge de l'enfant</span><input type="number" name="age" min="2" max="16"></label>
+          <label class="field"><span>Téléphone</span><input type="tel" name="phone" required></label>
+        </div>
+        <label class="field"><span>Le russe à la maison ?</span>
+          <select name="level">
+            <option>Oui, l'enfant est bilingue</option>
+            <option>Non, débutant</option>
+            <option>Un peu</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn--red btn--block">Demander un cours d'essai</button>
+        <p class="form__hint">Ou appelez le <a href="tel:+33676291509">06 76 29 15 09</a></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="contact__grid">
+        <div class="contact__main">
+          <h2>Nous contacter</h2>
+          <a href="tel:+33676291509" class="big">06 76 29 15 09</a>
+          <a href="mailto:russophone@mac.com" class="mail">russophone@mac.com</a>
+          <div class="socials">
+            <a href="https://www.facebook.com/russophone.ecolerusse" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.youtube.com/user/EcoleAntochka/videos" target="_blank" rel="noopener">YouTube</a>
+          </div>
+        </div>
+        <div class="place"><b>Versailles</b>2 bis Place de Touraine<br>78000 Versailles</div>
+        <div class="place"><b>Le Chesnay</b>52 rue de Versailles<br>78150 Le Chesnay</div>
+        <div class="place"><b>Villa de Chèvreloup</b>57 route de Saint-Germain<br>78150 Le Chesnay-Rocquencourt</div>
+        <div class="place"><b>Maison des Associations</b>29 rue de l'École des Postes<br>78000 Versailles</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <img src="img/logo-arc.png" alt="International Association of Russian Schools" class="footer__arc">
+      <span>© 2026 Association Russophone du Chesnay (A.R.C.) · École russe Antochka</span>
+      <a href="#top">Haut de page ↑</a>
+    </div>
+  </footer>
+
+  <!-- Sticky bar for mobile -->
+  <div class="mobile-bar">
+    <a href="tel:+33676291509">Appeler</a>
+    <a href="#inscription">Cours d'essai</a>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
