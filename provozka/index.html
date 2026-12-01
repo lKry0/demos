@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Demo concept: keep it out of search engines -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Provozka · Перевозки Россия ⇄ Европа (демо-концепт)</title>
+  <meta name="description" content="Концепт нового сайта Provozka: пассажирские перевозки, посылки, переезды, хрупкие вещи и питомцы между Россией, Европой, Беларусью и Молдовой.">
+
+  <!-- Link preview (Facebook, WhatsApp, Telegram) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Provozka · новый сайт (демо-концепт)">
+  <meta property="og:description" content="Посмотрите, как может выглядеть ваш новый сайт.">
+  <meta property="og:image" content="https://lkry0.github.io/demos/provozka/og.jpg">
+  <meta property="og:url" content="https://lkry0.github.io/demos/provozka/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/logo-mark.png">
+</head>
+<body>
+
+  <!-- Demo banner: remove when the site goes live -->
+  <div class="demo-bar">Концепт нового сайта для Provozka · демо-версия</div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="Provozka, на главную">
+        <img src="img/logo-mark.png" alt="" width="40" height="40">
+        <span>PROVOZKA<small>транспортные услуги</small></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#services">Услуги</a>
+        <a href="#how">Как мы работаем</a>
+        <a href="#geo">География</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#calc">Расчёт</a>
+      </nav>
+
+      <a href="https://wa.me/79898411357" class="btn btn--wa btn--sm header__cta" target="_blank" rel="noopener">WhatsApp</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <p class="eyebrow"><span class="pulse"></span>Россия ⇄ Европа · Беларусь · Молдова</p>
+        <h1>Везём людей, посылки и&nbsp;переезды <span>без пересадок и&nbsp;складов</span></h1>
+        <p class="hero__lead">Без автобусной остановки в 5 утра и трёх пересадок с чемоданами. Забираем по согласованному адресу и привозим туда, где вас уже очень ждут.</p>
+
+        <div class="hero__actions">
+          <a href="#calc" class="btn btn--primary">Рассчитать перевозку</a>
+          <a href="#services" class="btn btn--ghost">Что мы перевозим</a>
+        </div>
+
+        <ul class="hero__facts">
+          <li><b>15</b>стран на маршрутах</li>
+          <li><b>5</b>видов перевозок</li>
+          <li><b>Цена</b>согласуется заранее</li>
+        </ul>
+      </div>
+
+      <!-- Quick estimate: builds a WhatsApp message -->
+      <form class="quick" id="quick">
+        <h2>Быстрый расчёт</h2>
+        <p>Ответим в WhatsApp и согласуем цену заранее</p>
+
+        <div class="seg" role="radiogroup" aria-label="Что везём">
+          <label><input type="radio" name="what" value="Пассажирская поездка" checked><span>🧳 Поездка</span></label>
+          <label><input type="radio" name="what" value="Посылки и документы"><span>📦 Посылка</span></label>
+          <label><input type="radio" name="what" value="Личные вещи и переезд"><span>🏠 Переезд</span></label>
+          <label><input type="radio" name="what" value="Домашние животные"><span>🐾 Питомец</span></label>
+        </div>
+
+        <div class="route">
+          <label class="field"><span>Откуда</span><input type="text" name="from" placeholder="Москва" required></label>
+          <button type="button" class="swap" id="swap" aria-label="Поменять местами">⇅</button>
+          <label class="field"><span>Куда</span><input type="text" name="to" placeholder="Париж" required></label>
+        </div>
+
+        <div class="row">
+          <label class="field"><span>Когда</span><input type="date" name="date"></label>
+          <label class="field"><span id="qty-label">Пассажиров</span><input type="number" name="qty" min="1" value="1"></label>
+        </div>
+
+        <button type="submit" class="btn btn--wa btn--block">Отправить в WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ COUNTRIES MARQUEE ============ -->
+  <div class="marquee" aria-label="Страны на маршрутах">
+    <div class="marquee__track">
+      <span>Франция</span><span>Германия</span><span>Бельгия</span><span>Швейцария</span><span>Швеция</span>
+      <span>Нидерланды</span><span>Польша</span><span>Литва</span><span>Латвия</span><span>Австрия</span>
+      <span>Люксембург</span><span>Монако</span><span>Россия</span><span>Беларусь</span><span>Молдова</span>
+      <!-- duplicate for seamless loop -->
+      <span aria-hidden="true">Франция</span><span aria-hidden="true">Германия</span><span aria-hidden="true">Бельгия</span><span aria-hidden="true">Швейцария</span><span aria-hidden="true">Швеция</span>
+      <span aria-hidden="true">Нидерланды</span><span aria-hidden="true">Польша</span><span aria-hidden="true">Литва</span><span aria-hidden="true">Латвия</span><span aria-hidden="true">Австрия</span>
+      <span aria-hidden="true">Люксембург</span><span aria-hidden="true">Монако</span><span aria-hidden="true">Россия</span><span aria-hidden="true">Беларусь</span><span aria-hidden="true">Молдова</span>
+    </div>
+  </div>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Услуги</p>
+        <h2>Что мы перевозим</h2>
+      </div>
+
+      <div class="bento">
+        <article class="tile tile--big">
+          <img src="img/passengers.jpg" alt="Пассажиры Provozka в салоне микроавтобуса" loading="lazy">
+          <div class="tile__body">
+            <span class="tile__price">расчёт по маршруту</span>
+            <h3>Пассажирские перевозки</h3>
+            <p>В одну сторону, туда и обратно, или туда, где вас уже очень ждут.</p>
+            <a href="#calc" data-what="Пассажирская поездка">Рассчитать поездку →</a>
+          </div>
+        </article>
+
+        <article class="tile">
+          <img src="img/parcels.jpg" alt="Посылки, готовые к отправке" loading="lazy">
+          <div class="tile__body">
+            <span class="tile__price">расчёт по запросу</span>
+            <h3>Посылки, подарки и личные вещи</h3>
+            <p>Передаём важное тем, кто далеко. Бережно, из рук в руки.</p>
+            <a href="#calc" data-what="Посылки и документы">Отправить посылку →</a>
+          </div>
+        </article>
+
+        <article class="tile">
+          <img src="img/move.jpg" alt="Коробки для переезда" loading="lazy">
+          <div class="tile__body">
+            <span class="tile__price">цена договорная</span>
+            <h3>Международный переезд</h3>
+            <p>Переезд без лишней суеты: вещи берём на себя.</p>
+            <a href="#calc" data-what="Личные вещи и переезд">Обсудить переезд →</a>
+          </div>
+        </article>
+
+        <article class="tile">
+          <img src="img/fragile.jpg" alt="Хрупкий подарок в упаковке" loading="lazy">
+          <div class="tile__body">
+            <span class="tile__price">цена договорная</span>
+            <h3>Хрупкие вещи</h3>
+            <p>Для вещей, которым нужно чуть больше заботы: посуда, стекло, картины, зеркала.</p>
+            <a href="#calc" data-what="Хрупкие вещи">Обсудить упаковку →</a>
+          </div>
+        </article>
+
+        <article class="tile">
+          <img src="img/pets.jpg" alt="Мальтийская болонка рядом с сумками перед поездкой" loading="lazy">
+          <div class="tile__body">
+            <span class="tile__price">цена договорная</span>
+            <h3>Домашние животные</h3>
+            <p>Для тех, кто тоже часть семьи. Обсудим переноску, остановки и документы.</p>
+            <a href="#calc" data-what="Домашние животные">Перевезти питомца →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHO TRAVELS ============ -->
+  <section class="section who">
+    <div class="container who__inner">
+      <div class="who__photos">
+        <img src="img/hero.jpg" alt="Закат на трассе из окна автомобиля" loading="lazy">
+        <img src="img/road-sign.jpg" alt="Дорожный знак Россия на трассе" loading="lazy">
+      </div>
+      <div>
+        <p class="eyebrow">Для кого</p>
+        <blockquote class="big-quote">Едете сами? С детьми? С&nbsp;пожилыми родителями? С&nbsp;собакой, которая уверена, что главное место в машине принадлежит ей? <b>Поедем.</b></blockquote>
+        <div class="who__cards">
+          <div><b>Пожилым пассажирам</b><p>Поможем разместиться и учтём, если нужны дополнительные остановки или немного больше времени.</p></div>
+          <div><b>Семьям с питомцами</b><p>Хвост и четыре лапы тоже пассажир. Заранее обсудим поездку с учётом его потребностей.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section how" id="how">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Как мы работаем</p>
+        <h2>Вы рассказываете, остальное наша работа</h2>
+      </div>
+
+      <div class="chips-flow">
+        <span>Откуда</span><i>→</i><span>Куда</span><i>→</i><span>Когда</span><i>→</i><span>Сколько человек</span><i>→</i><span>Сколько багажа</span>
+      </div>
+
+      <ol class="steps">
+        <li><span>01</span><h3>Вы пишете нам</h3><p>Что везём, откуда и куда, примерные размеры. Для нестандартных вещей присылаете фото.</p></li>
+        <li><span>02</span><h3>Согласуем цену</h3><p>Она зависит от маршрута, веса и объёма. Без неожиданных «а ещё нужно доплатить за…».</p></li>
+        <li><span>03</span><h3>Забираем</h3><p>Место и время передачи согласовываем индивидуально.</p></li>
+        <li><span>04</span><h3>Доставляем</h3><p>Без цепочки складов. Если адрес далеко от маршрута по России, отправим дальше через СДЭК или Яндекс Доставку.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ WHY US ============ -->
+  <section class="section why">
+    <div class="container why__grid">
+      <div class="why__item"><span>🚐</span><h3>Без складов и сортировок</h3><p>Мы знаем, что приняли, от кого и кому должны передать.</p></div>
+      <div class="why__item"><span>📱</span><h3>Всегда на связи</h3><p>Никаких «ваш звонок очень важен для нас». Статус можно узнать по ходу поездки.</p></div>
+      <div class="why__item"><span>🤍</span><h3>Бережное отношение</h3><p>Ценность вещи не всегда измеряется её стоимостью.</p></div>
+      <div class="why__item"><span>💬</span><h3>Не по шаблону</h3><p>У одной семьи пять чемоданов, у другой собака. Для нас это не «место №3 в машине».</p></div>
+    </div>
+  </section>
+
+  <!-- ============ GEOGRAPHY ============ -->
+  <section class="section geo" id="geo">
+    <div class="container geo__inner">
+      <div>
+        <p class="eyebrow">География</p>
+        <h2>15 стран на наших маршрутах</h2>
+        <p class="muted">Возможность других маршрутов уточняйте индивидуально.</p>
+      </div>
+      <div class="geo__list">
+        <div><b>Европа</b><p>Франция · Германия · Бельгия · Швейцария · Швеция · Нидерланды · Польша · Литва · Латвия · Австрия · Люксембург · Монако</p></div>
+        <div><b>Россия</b><p>Доставка по маршруту, дальше по стране через СДЭК или Яндекс Доставку</p></div>
+        <div><b>Беларусь и Молдова</b><p>Пассажиры, посылки и переезды</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="section reviews" id="reviews">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Отзывы</p>
+        <h2>Клиенты пишут на трёх языках</h2>
+      </div>
+      <div class="reviews__grid">
+        <figure class="review">
+          <span class="lang">RU</span>
+          <blockquote>«Наши вещи доехали быстрее, чем мы успели доесть последний борщ в России. Даже мой хрустальный бокал доехал в целости.»</blockquote>
+          <figcaption><b>Юлия Бон</b>Переезд из России в Мюнхен</figcaption>
+        </figure>
+        <figure class="review">
+          <span class="lang">FR</span>
+          <blockquote>« Ils ont emballé tout ça comme si c'était des trésors du Louvre. Résultat : tout est arrivé intact. »</blockquote>
+          <figcaption><b>Gérard Falco</b>Ваза, скульптуры из стекла, лампа</figcaption>
+        </figure>
+        <figure class="review">
+          <span class="lang">RO</span>
+          <blockquote>„Lucrurile mele au ajuns în siguranță și la timp, fără nicio problemă. Recomand cu toată încrederea!”</blockquote>
+          <figcaption><b>Ion Syrov</b>Международная перевозка</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALC FORM ============ -->
+  <section class="section calc" id="calc">
+    <div class="container calc__inner">
+      <div>
+        <p class="eyebrow">Расчёт</p>
+        <h2>Расскажите, что нужно перевезти</h2>
+        <p class="muted">Для хрупких вещей, мебели и питомцев приложите фото в чате, так расчёт будет точнее.</p>
+        <div class="contacts">
+          <a href="https://wa.me/79898411357" target="_blank" rel="noopener" class="contact contact--wa"><b>WhatsApp</b>+7 989 841 13 57</a>
+          <a href="https://t.me/provozka" target="_blank" rel="noopener" class="contact contact--tg"><b>Telegram</b>@provozka</a>
+          <a href="mailto:perevozkinfo@gmail.com" class="contact"><b>E-mail</b>perevozkinfo@gmail.com</a>
+          <div class="contact"><b>Адрес</b>60 Rue de Chézy, Neuilly-sur-Seine, France</div>
+        </div>
+      </div>
+
+      <form class="form" id="form">
+        <label class="field"><span>Как к вам обращаться?</span><input type="text" name="name" required></label>
+        <div class="row">
+          <label class="field"><span>Откуда забрать?</span><input type="text" name="from" required></label>
+          <label class="field"><span>Куда доставить?</span><input type="text" name="to" required></label>
+        </div>
+        <label class="field"><span>Что нужно перевезти?</span>
+          <select name="what" id="what">
+            <option>Пассажирская поездка</option>
+            <option>Посылки и документы</option>
+            <option>Личные вещи и переезд</option>
+            <option>Мебель и предметы интерьера</option>
+            <option>Хрупкие вещи</option>
+            <option>Домашние животные</option>
+            <option>Небольшой или нестандартный груз</option>
+            <option>Другое</option>
+          </select>
+        </label>
+        <label class="field"><span>Подробности</span><textarea name="details" rows="3" placeholder="Дата, количество людей или вещей, размеры, вес"></textarea></label>
+        <button type="submit" class="btn btn--primary btn--block">Получить расчёт в WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="logo"><img src="img/logo-mark.png" alt="" width="32" height="32"><span>PROVOZKA</span></a>
+      <nav class="socials" aria-label="Соцсети">
+        <a href="https://t.me/provozka" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://www.instagram.com/perevozkinfo" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@provozkarprovozka" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@provozka" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/profile.php?id=61551246993761" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://vk.com/id825209525" target="_blank" rel="noopener">VK</a>
+        <a href="https://ok.ru/profile/584831407487" target="_blank" rel="noopener">OK</a>
+      </nav>
+      <span class="footer__copy">© 2026 Provozka</span>
+    </div>
+  </footer>
+
+  <!-- Sticky bar for mobile -->
+  <div class="mobile-bar">
+    <a href="#calc">Расчёт</a>
+    <a href="https://wa.me/79898411357" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
