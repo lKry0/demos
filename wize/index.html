@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Demo concept: keep it out of search engines -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Wize Funding Group · Independent mortgage broker in California (demo)</title>
+  <meta name="description" content="Independent mortgage broker in Burbank, CA. HELOC, bank statement, DSCR, ITIN, FHA, Jumbo and conventional loans. We speak English, Russian and Ukrainian.">
+
+  <!-- Link preview (Telegram, WhatsApp) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wize Funding Group · website concept">
+  <meta property="og:description" content="The bank said no. That's where we start.">
+  <meta property="og:image" content="https://lkry0.github.io/demos/wize/og.jpg">
+  <meta property="og:url" content="https://lkry0.github.io/demos/wize/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E3A32'/%3E%3Cpath d='M5 21 11 12l5 6 5-6 6 9' fill='none' stroke='%23F2EEE6' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- Demo banner: remove when the site goes live -->
+  <div class="demo-bar">Концепт сайта · демо-версия для Кирилла · тексты и фото будут ваши</div>
+
+  <!-- ============ LICENSE STRIP ============ -->
+  <div class="strip">
+    <div class="container strip__inner">
+      <span>Licensed mortgage broker in California</span>
+      <span>NMLS #2851276</span>
+      <span>DRE #02445191</span>
+      <span class="strip__langs">English · Русский · Українська</span>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="Wize Funding Group, home">
+        <svg class="logo__mark" viewBox="0 0 40 32" aria-hidden="true">
+          <path d="M3 26 12 11l8 10 8-10 9 15"/>
+        </svg>
+        <span class="logo__name">Wize<small>Funding Group</small></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#programs">Loan programs</a>
+        <a href="#heloc">HELOC</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <a class="header__phone" href="tel:+18185550142">(818) 555-0142</a>
+      <a class="btn btn--dark header__cta" href="#apply">Get my plan</a>
+
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="kicker">Independent mortgage broker · Burbank, California</p>
+          <h1 class="hero__title">The bank said no.<br><em>That's where we start.</em></h1>
+          <p class="hero__lead">
+            Self-employed, investor, ITIN holder or a credit score with a story behind it:
+            for twenty years we have been finding the loan that fits the person, not the other way around.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--accent" href="#apply">Start my application <span aria-hidden="true">→</span></a>
+            <a class="btn btn--line" href="#apply">Free consultation</a>
+          </div>
+
+          <dl class="facts">
+            <div><dt>20</dt><dd>years in mortgage lending</dd></div>
+            <div><dt>8</dt><dd>loan programs under one roof</dd></div>
+            <div><dt>3</dt><dd>languages spoken in the office</dd></div>
+          </dl>
+        </div>
+
+        <!-- Payment calculator, styled as a ledger slip -->
+        <aside class="slip" id="calculator" aria-labelledby="calc-title">
+          <div class="slip__head">
+            <h2 id="calc-title">What would my payment be?</h2>
+            <div class="toggle" role="group" aria-label="Loan term">
+              <button type="button" class="is-active" data-term="30">30 yr</button>
+              <button type="button" data-term="15">15 yr</button>
+            </div>
+          </div>
+
+          <div class="slip__result">
+            <span class="slip__label">Estimated monthly payment</span>
+            <output class="slip__total" id="calc-total">$0</output>
+            <div class="split" id="calc-split" aria-hidden="true">
+              <i class="split__pi"></i><i class="split__tax"></i><i class="split__ins"></i><i class="split__pmi"></i>
+            </div>
+            <ul class="legend">
+              <li><b class="dot dot--pi"></b>Principal &amp; interest <span id="calc-pi">$0</span></li>
+              <li><b class="dot dot--tax"></b>Property tax <span id="calc-tax">$0</span></li>
+              <li><b class="dot dot--ins"></b>Insurance <span id="calc-ins">$0</span></li>
+              <li class="legend__pmi" id="pmi-row"><b class="dot dot--pmi"></b>Mortgage insurance <span id="calc-pmi">$0</span></li>
+            </ul>
+          </div>
+
+          <div class="field">
+            <label for="price">Home price <output id="price-out"></output></label>
+            <input type="range" id="price" min="200000" max="3000000" step="5000" value="850000">
+          </div>
+          <div class="field">
+            <label for="down">Down payment <output id="down-out"></output></label>
+            <input type="range" id="down" min="3.5" max="50" step="0.5" value="20">
+          </div>
+          <div class="field field--row">
+            <label for="rate">Interest rate</label>
+            <div class="rate">
+              <input type="number" id="rate" min="1" max="15" step="0.125" value="6.5" inputmode="decimal">
+              <span>%</span>
+            </div>
+          </div>
+
+          <p class="slip__note">Example rate for illustration only. Not a quote or a commitment to lend.</p>
+          <a class="slip__cta" href="#apply">Get my real numbers <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+
+      <!-- California skyline: rooflines and palms -->
+      <svg class="skyline" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 120H70L110 92 150 120H210V104H290L330 78 370 104V120H460L500 98 540 120H600V96H700V120H780L830 86 880 120H960V108H1040L1075 90 1110 108V120H1200L1240 94 1280 120H1360V110H1440"/>
+        <path d="M415 120C418 96 412 70 420 42M420 42C406 34 392 38 382 48M420 42C434 32 450 34 460 44M420 42C414 26 404 20 392 18M420 42C428 26 440 22 452 22M420 42C424 52 432 58 440 62"/>
+        <path d="M740 120C744 86 736 46 746 12M746 12C732 4 718 8 708 18M746 12C760 2 776 4 786 14M746 12C740-4 728-8 716-8M746 12C754-4 768-6 778-4M746 12C744 24 750 32 758 36"/>
+        <path d="M1160 120C1163 100 1158 80 1164 58M1164 58C1150 50 1138 54 1128 62M1164 58C1176 48 1190 50 1200 58M1164 58C1158 44 1148 40 1138 38M1164 58C1172 44 1184 40 1194 42"/>
+        <path class="skyline__ground" d="M0 139H1440"/>
+      </svg>
+    </section>
+
+    <!-- ============ DECLINED -> FUNDED ============ -->
+    <section class="section" id="programs">
+      <div class="container">
+        <header class="section__head">
+          <p class="index">01 / The other door</p>
+          <h2 class="section__title">Heard one of these<br>at the bank?</h2>
+          <p class="section__lead">A “no” from a bank usually means “not with this program”. Here is where each of these answers tends to lead.</p>
+        </header>
+
+        <ol class="declines">
+          <li class="decline" data-reveal>
+            <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“Your tax returns don't show enough income.”</span></p>
+            <span class="decline__arrow" aria-hidden="true">→</span>
+            <div class="decline__fix"><h3>Bank statement loan</h3><p>Income qualified from your deposits, not from your write-offs.</p></div>
+          </li>
+          <li class="decline" data-reveal>
+            <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“Your credit score is too low.”</span></p>
+            <span class="decline__arrow" aria-hidden="true">→</span>
+            <div class="decline__fix"><h3>FHA &amp; Non-QM</h3><p>Programs designed for credit that has had a difficult year.</p></div>
+          </li>
+          <li class="decline" data-reveal>
+            <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“We need a Social Security number.”</span></p>
+            <span class="decline__arrow" aria-hidden="true">→</span>
+            <div class="decline__fix"><h3>ITIN loan</h3><p>A path to owning a home with an Individual Taxpayer ID.</p></div>
+          </li>
+          <li class="decline" data-reveal>
+            <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“Your income can't support another property.”</span></p>
+            <span class="decline__arrow" aria-hidden="true">→</span>
+            <div class="decline__fix"><h3>DSCR loan</h3><p>The rental income of the property does the qualifying.</p></div>
+          </li>
+          <li class="decline" data-reveal>
+            <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“That amount is over our loan limit.”</span></p>
+            <span class="decline__arrow" aria-hidden="true">→</span>
+            <div class="decline__fix"><h3>Jumbo loan</h3><p>Financing above conforming limits, common in Los Angeles.</p></div>
+          </li>
+          <li class="decline" data-reveal>
+            <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“Refinancing will cost you your low rate.”</span></p>
+            <span class="decline__arrow" aria-hidden="true">→</span>
+            <div class="decline__fix"><h3>HELOC</h3><p>Borrow against your equity and keep your first mortgage.</p></div>
+          </li>
+        </ol>
+
+        <div class="also">
+          <span>Also available</span>
+          <a href="#apply">Conventional</a>
+          <a href="#apply">Refinance &amp; cash-out</a>
+          <a href="#apply">First-time buyers</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HELOC ============ -->
+    <section class="heloc" id="heloc">
+      <div class="container heloc__grid">
+        <div class="heloc__text">
+          <p class="index index--light">02 / Our main focus</p>
+          <h2 class="section__title">Your house has been<br><em>saving money for you.</em></h2>
+          <p>
+            A home equity line of credit turns the value you have built into cash for a renovation,
+            a down payment on an investment property or paying off expensive debt. Your first mortgage,
+            and its rate, stay exactly where they are.
+          </p>
+          <a class="btn btn--accent" href="#apply">Check my equity <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="equity" aria-labelledby="eq-title">
+          <h3 id="eq-title" class="equity__label">You could access up to</h3>
+          <output class="equity__value" id="eq-value">$0</output>
+
+          <div class="house-bar" aria-hidden="true">
+            <i class="house-bar__owed" id="eq-owed"></i>
+            <i class="house-bar__open" id="eq-open"></i>
+            <i class="house-bar__kept" id="eq-kept"></i>
+          </div>
+          <ul class="house-legend">
+            <li><b class="dot dot--owed"></b>Mortgage balance</li>
+            <li><b class="dot dot--open"></b>Available line</li>
+            <li><b class="dot dot--kept"></b>Equity you keep</li>
+          </ul>
+
+          <div class="field field--light">
+            <label for="home">Home value <output id="home-out"></output></label>
+            <input type="range" id="home" min="300000" max="3000000" step="10000" value="900000">
+          </div>
+          <div class="field field--light">
+            <label for="owed">Mortgage balance <output id="owed-out"></output></label>
+            <input type="range" id="owed" min="0" max="900000" step="5000" value="420000">
+          </div>
+          <p class="equity__note">Estimate based on up to 85% combined loan-to-value. The final amount depends on credit, income and appraisal.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section">
+      <div class="container">
+        <header class="section__head">
+          <p class="index">03 / How it works</p>
+          <h2 class="section__title">Three steps.<br>No call center.</h2>
+        </header>
+
+        <ol class="steps">
+          <li data-reveal>
+            <span class="steps__num">1</span>
+            <h3>A short application</h3>
+            <p>A few questions about your goal and your numbers. No documents at this stage.</p>
+          </li>
+          <li data-reveal>
+            <span class="steps__num">2</span>
+            <h3>A personal call</h3>
+            <p>Kirill looks at your situation and calls you himself, in English, Russian or Ukrainian.</p>
+          </li>
+          <li data-reveal>
+            <span class="steps__num">3</span>
+            <h3>Your plan</h3>
+            <p>Which program fits, what you will need and what the payment looks like. Then we take it from there.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+      <div class="container about__grid">
+        <figure class="portrait" data-reveal>
+          <div class="portrait__frame"><span>K</span></div>
+          <figcaption>Portrait · photo shoot in the Burbank office</figcaption>
+        </figure>
+
+        <div class="about__text">
+          <p class="index">04 / Who you will talk to</p>
+          <blockquote class="about__quote">“Every file is a person, not a credit score.”</blockquote>
+          <p>
+            Kirill founded Wize Funding Group after twenty years in mortgage lending. As an independent broker,
+            he works for the borrower, not for one bank, and compares programs across lenders until the numbers make sense.
+          </p>
+          <p class="hello" aria-label="Hello in English, Russian and Ukrainian">
+            <span>Hello.</span><span>Привет.</span><span>Привіт.</span>
+          </p>
+          <address class="about__office">
+            1010 W Magnolia Blvd, Suite 201<br>Burbank, CA 91506
+          </address>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APPLICATION ============ -->
+    <section class="section apply" id="apply">
+      <div class="container apply__grid">
+        <div class="apply__side">
+          <p class="index">05 / Apply</p>
+          <h2 class="section__title">Tell us where<br>you want to go.</h2>
+          <p>Takes about two minutes. Kirill reads every application himself and calls you back.</p>
+
+          <div class="contact-card">
+            <span class="contact-card__label">Prefer to talk first?</span>
+            <a href="tel:+18185550142" class="contact-card__phone">(818) 555-0142</a>
+            <p>Free consultation · Monday to Friday, 9 am to 5 pm</p>
+            <div class="contact-card__links">
+              <a href="tel:+18185550142" class="btn btn--line btn--sm">Call</a>
+              <a href="#apply" class="btn btn--line btn--sm">Email</a>
+              <a href="#apply" class="btn btn--line btn--sm">Book a call</a>
+            </div>
+          </div>
+        </div>
+
+        <form class="form" id="form" novalidate>
+          <div class="form__progress" aria-hidden="true"><i id="progress"></i></div>
+          <p class="form__count" id="step-count">Step 1 of 3</p>
+
+          <!-- Step 1: goal -->
+          <fieldset class="step is-active" data-step="1">
+            <legend>What are you looking to do?</legend>
+            <div class="tiles">
+              <label class="tile"><input type="radio" name="goal" value="buy" required><span>Buy a home</span></label>
+              <label class="tile"><input type="radio" name="goal" value="refi"><span>Refinance</span></label>
+              <label class="tile"><input type="radio" name="goal" value="heloc"><span>Get cash from my equity</span></label>
+              <label class="tile"><input type="radio" name="goal" value="invest"><span>Buy an investment property</span></label>
+            </div>
+            <label class="input">
+              <span>State / city</span>
+              <input type="text" name="city" placeholder="Los Angeles, CA" autocomplete="address-level2">
+            </label>
+          </fieldset>
+
+          <!-- Step 2: numbers -->
+          <fieldset class="step" data-step="2">
+            <legend>A few rough numbers</legend>
+            <div class="input-row">
+              <label class="input"><span>Home price / value</span><input type="text" name="price" placeholder="$850,000" inputmode="numeric"></label>
+              <label class="input"><span>Down payment</span><input type="text" name="down" placeholder="$170,000" inputmode="numeric"></label>
+            </div>
+            <p class="chips-label">Credit score, roughly</p>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="score" value="760+"><span>760+</span></label>
+              <label class="chip"><input type="radio" name="score" value="700-759"><span>700 to 759</span></label>
+              <label class="chip"><input type="radio" name="score" value="640-699"><span>640 to 699</span></label>
+              <label class="chip"><input type="radio" name="score" value="<640"><span>Below 640</span></label>
+              <label class="chip"><input type="radio" name="score" value="unknown"><span>Not sure</span></label>
+            </div>
+          </fieldset>
+
+          <!-- Step 3: contact -->
+          <fieldset class="step" data-step="3">
+            <legend>Where can Kirill reach you?</legend>
+            <label class="input"><span>Full name</span><input type="text" name="name" required autocomplete="name"></label>
+            <div class="input-row">
+              <label class="input"><span>Phone</span><input type="tel" name="phone" required autocomplete="tel"></label>
+              <label class="input"><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
+            </div>
+            <p class="chips-label">Best time to call</p>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="time" value="morning"><span>Morning</span></label>
+              <label class="chip"><input type="radio" name="time" value="afternoon"><span>Afternoon</span></label>
+              <label class="chip"><input type="radio" name="time" value="evening"><span>Evening</span></label>
+            </div>
+          </fieldset>
+
+          <!-- Success state -->
+          <div class="done" id="done" hidden>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg>
+            <h3>Thank you. Kirill will call you.</h3>
+            <p>Demo version: on the live site this application goes straight to Kirill's email.</p>
+          </div>
+
+          <p class="form__error" id="form-error" role="alert"></p>
+
+          <div class="form__nav" id="form-nav">
+            <button type="button" class="btn btn--ghost" id="back" hidden>← Back</button>
+            <button type="button" class="btn btn--dark" id="next">Continue <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <a href="#top" class="logo logo--light" aria-label="Wize Funding Group">
+          <svg class="logo__mark" viewBox="0 0 40 32" aria-hidden="true"><path d="M3 26 12 11l8 10 8-10 9 15"/></svg>
+          <span class="logo__name">Wize<small>Funding Group</small></span>
+        </a>
+        <nav class="footer__nav" aria-label="Footer">
+          <a href="#programs">Loan programs</a>
+          <a href="#heloc">HELOC</a>
+          <a href="#calculator">Calculator</a>
+          <a href="#about">About</a>
+          <a href="#apply">Apply</a>
+        </nav>
+        <address class="footer__contact">
+          1010 W Magnolia Blvd, Suite 201, Burbank, CA 91506<br>
+          <a href="tel:+18185550142">(818) 555-0142</a> · Mon to Fri, 9 am to 5 pm
+        </address>
+      </div>
+
+      <div class="footer__legal">
+        <svg class="eho" viewBox="0 0 64 64" aria-label="Equal Housing Opportunity" role="img">
+          <path d="M32 6 4 28h8v30h40V28h8z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="21" y="33" width="22" height="5" fill="currentColor"/>
+          <rect x="21" y="43" width="22" height="5" fill="currentColor"/>
+        </svg>
+        <p>
+          <strong>Wize Funding Group</strong> · NMLS #2851276 · California DRE #02445191 ·
+          <a href="https://www.nmlsconsumeraccess.org/" target="_blank" rel="noopener">NMLS Consumer Access</a> · Equal Housing Opportunity.
+          This is not a commitment to lend. All loans are subject to credit approval, underwriting guidelines and property appraisal.
+          Rates, terms and programs are subject to change without notice.
+        </p>
+      </div>
+
+      <p class="footer__credit">Concept by <a href="https://studiodiese.fr" target="_blank" rel="noopener">Studio Dièse</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
