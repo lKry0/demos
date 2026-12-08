@@ -6,53 +6,90 @@
   <!-- Demo concept: keep it out of search engines -->
   <meta name="robots" content="noindex, nofollow">
   <title>Wize Funding Group · Real estate &amp; business financing in California (demo)</title>
-  <meta name="description" content="Independent mortgage broker in Burbank, CA. Residential, investment, commercial and business financing. We speak English, Russian and Ukrainian.">
+  <meta name="description" content="Independent mortgage broker in Burbank, CA. Residential, investment, commercial and business financing in English, Russian and Ukrainian.">
 
   <!-- Link preview (Telegram, WhatsApp) -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Wize Funding Group · website concept">
-  <meta property="og:description" content="The bank said no. That's where we start.">
+  <meta property="og:description" content="Think Wize. Get Funded.">
   <meta property="og:image" content="https://lkry0.github.io/demos/wize/og.jpg">
   <meta property="og:url" content="https://lkry0.github.io/demos/wize/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A1A33'/%3E%3Cpath d='M5 21 11 12l5 6 5-6 6 9' fill='none' stroke='%23D4AF5E' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 
+  <svg class="sr-only" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F3DC9C"/><stop offset=".5" stop-color="#D4AF5E"/><stop offset="1" stop-color="#A27C33"/>
+      </linearGradient>
+      <!-- Moving light on the 3D emblem -->
+      <linearGradient id="g-gold-live" x1="0" y1="0" x2=".7" y2=".7" spreadMethod="repeat">
+        <stop offset="0" stop-color="#B08636"/><stop offset=".42" stop-color="#D4AF5E"/><stop offset=".5" stop-color="#FFF0C2"/>
+        <stop offset=".58" stop-color="#D4AF5E"/><stop offset="1" stop-color="#B08636"/>
+        <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to=".7 .7" dur="3.5s" repeatCount="indefinite"/>
+      </linearGradient>
+      <linearGradient id="g-ivory" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E9E4D8"/><stop offset="1" stop-color="#A9B5C8"/>
+      </linearGradient>
+      <linearGradient id="g-spark" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFF3CF"/><stop offset="1" stop-color="#E2BE6E"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
   <!-- Demo banner: remove when the site goes live -->
-  <div class="demo-bar">Концепт сайта · демо-версия для Кирилла · тексты и фото будут ваши</div>
+  <div class="demo-bar">Концепт сайта v2 · демо для Кирилла · тексты, телефон и фото будут ваши · <a href="brand.html">Брендбук</a></div>
 
   <!-- ============ LICENSE STRIP ============ -->
   <div class="strip">
     <div class="container strip__inner">
-      <span>Licensed mortgage broker in California</span>
-      <span>NMLS #2851276</span>
-      <span>DRE #02445191</span>
-      <span class="strip__langs">English · Русский · Українська</span>
+      <span><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-shield"/></svg>Licensed in California</span>
+      <span>NMLS #2851276 · DRE #02445191</span>
+      <span class="strip__langs"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-chat"/></svg>English · Русский · Українська</span>
     </div>
   </div>
 
   <!-- ============ HEADER ============ -->
   <header class="header" id="top">
     <div class="container header__inner">
-      <a href="#top" class="logo" aria-label="Wize Funding Group, home">
-        <svg class="logo__mark" viewBox="0 0 40 32" aria-hidden="true"><path d="M3 26 12 11l8 10 8-10 9 15"/></svg>
-        <span class="logo__name">WIZE<small>Funding Group</small></span>
+      <a href="index.html" class="brand" aria-label="Wize Funding Group, home">
+        <svg class="mark" viewBox="0 0 120 124" aria-hidden="true"><path class="mark__roof" d="M60 6 104 62H90L60 24 30 62H16Z"/><path class="mark__v" d="M8 70H30L60 100 90 70H112L60 122Z"/><path class="mark__spark" d="M60 52 68 64 60 76 52 64Z"/></svg>
+        <span class="brand__word">WIZE<small>Funding Group</small></span>
       </a>
 
       <nav class="nav" id="nav" aria-label="Main">
-        <a href="#programs">Programs</a>
-        <a href="#calculator">Calculator</a>
-        <a href="#heloc">HELOC</a>
-        <a href="#about">About</a>
+        <div class="nav__item">
+          <a class="nav__link" href="programs.html">Programs <i class="nav__chev" aria-hidden="true"></i></a>
+          <div class="mega">
+            <div class="mega__col">
+              <p class="mega__group">Real estate</p>
+              <a href="programs.html#residential"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-home"/></svg><b>Residential Mortgage</b><small>Conventional, FHA, VA, Jumbo, ITIN</small></a>
+              <a href="programs.html#investment"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-invest"/></svg><b>Investment Property</b><small>DSCR, hard money, bridge, fix &amp; flip</small></a>
+              <a href="programs.html#commercial"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-tower"/></svg><b>Commercial Real Estate</b><small>Multifamily, office, retail, construction</small></a>
+            </div>
+            <div class="mega__col">
+              <p class="mega__group">Business</p>
+              <a href="programs.html#business"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-case"/></svg><b>Business Loans &amp; Lines of Credit</b><small>SBA, term loans, working capital</small></a>
+              <a href="programs.html#equipment"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-gear"/></svg><b>Equipment &amp; Asset-Based</b><small>Equipment loans, leasing, factoring</small></a>
+              <a href="programs.html#practice"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-practice"/></svg><b>Professional Practice</b><small>Physicians, dentists, attorneys, CPAs</small></a>
+            </div>
+            <a class="mega__all" href="programs.html">See all programs side by side <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <a class="nav__link" href="index.html#calculators">Calculators</a>
+        <a class="nav__link" href="about.html">About</a>
+        <a class="nav__link" href="contact.html">Contact</a>
+        <a class="btn btn--gold nav__apply" href="contact.html#apply" data-apply="general">Apply now <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"/></svg></a>
       </nav>
 
-      <a class="header__phone" href="tel:+18185550142">(818) 555-0142</a>
-      <a class="btn btn--gold header__cta" href="#apply">Apply now</a>
+      <a class="header__phone" href="tel:+18185550142"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-phone"/></svg>(818) 555-0142</a>
+      <a class="btn btn--gold header__cta" href="contact.html#apply" data-apply="general">Apply now</a>
 
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
         <span></span><span></span>
@@ -62,142 +99,232 @@
 
   <main>
 
-    <!-- ============ HERO ============ -->
+    <!-- ============ HERO: phrase slider + 3D emblem ============ -->
     <section class="hero">
+      <div class="hero__floor" aria-hidden="true"></div>
       <div class="container hero__grid">
         <div class="hero__text">
-          <p class="eyebrow">Independent mortgage broker · Burbank, California</p>
-          <h1 class="hero__title">The bank said no.<br><span>That's where we start.</span></h1>
-          <p class="hero__for">Financing for
-            <span class="rotator" id="rotator">
-              <span class="is-active">self-employed borrowers</span>
-              <span>real estate investors</span>
-              <span>ITIN holders</span>
-              <span>business owners</span>
-              <span>credit with a story</span>
+          <span class="label label--left">Independent mortgage broker · California</span>
+
+          <h1 class="slides">
+            <span class="slide is-active">
+              <span class="slide__tag">For borrowers the bank turned down</span>
+              <span class="slide__title">
+                <span class="slide__line"><span>The bank said no.</span></span>
+                <span class="slide__line"><span>That's where we start.</span></span>
+              </span>
             </span>
+            <span class="slide" aria-hidden="true">
+              <span class="slide__tag">Wize Funding Group</span>
+              <span class="slide__title">
+                <span class="slide__line"><span>Think Wize.</span></span>
+                <span class="slide__line"><span>Get Funded.</span></span>
+              </span>
+            </span>
+            <span class="slide" aria-hidden="true">
+              <span class="slide__tag">HELOC · our main focus</span>
+              <span class="slide__title">
+                <span class="slide__line"><span>Your home's equity.</span></span>
+                <span class="slide__line"><span>Your next move.</span></span>
+              </span>
+            </span>
+            <span class="slide" aria-hidden="true">
+              <span class="slide__tag">Self-employed, investors, ITIN</span>
+              <span class="slide__title">
+                <span class="slide__line"><span>Not a typical file?</span></span>
+                <span class="slide__line"><span>We speak your numbers.</span></span>
+              </span>
+            </span>
+          </h1>
+
+          <p class="hero__lead">
+            Residential, investment, commercial and business financing across California.
+            One independent broker who compares lenders for you, in English, Russian or Ukrainian.
           </p>
-          <p class="hero__lead">Twenty years of finding the loan that fits the person, not the other way around. One broker, one phone call, a clear plan.</p>
+
           <div class="hero__actions">
-            <a class="btn btn--gold" href="#apply">Apply now <span aria-hidden="true">→</span></a>
-            <a class="btn btn--line" href="#calculator">Run the numbers</a>
+            <a class="btn btn--gold btn--lg" href="contact.html#apply" data-apply="general">Apply now <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"/></svg></a>
+            <a class="btn btn--line btn--lg" href="programs.html">Explore programs</a>
           </div>
 
-          <dl class="facts">
-            <div><dt>20</dt><dd>years in lending</dd></div>
-            <div><dt>12+</dt><dd>loan programs</dd></div>
-            <div><dt>3</dt><dd>languages spoken</dd></div>
-          </dl>
+          <div class="dots" aria-label="Choose a headline">
+            <button type="button" class="is-active"><i></i>01 · No</button>
+            <button type="button"><i></i>02 · Wize</button>
+            <button type="button"><i></i>03 · Equity</button>
+            <button type="button"><i></i>04 · Your story</button>
+          </div>
         </div>
 
-        <!-- Spinning gold coin with the logo. Edge layers are added by JS -->
-        <div class="coin-stage" aria-hidden="true">
-          <div class="orbit"></div>
-          <div class="orbit orbit--dot"><i></i></div>
-          <div class="coin" id="coin">
-            <div class="coin__face coin__face--front">
-              <svg viewBox="0 0 40 32"><path d="M3 26 12 11l8 10 8-10 9 15"/></svg>
-              <b>WIZE</b>
-            </div>
-            <div class="coin__face coin__face--back">
-              <small>Wize Funding Group</small>
-              <svg viewBox="0 0 40 32"><path d="M3 26 12 11l8 10 8-10 9 15"/></svg>
-              <small>NMLS #2851276</small>
+        <!-- Spinning logo mark: layers are added by JS -->
+        <div class="emblem-stage" aria-hidden="true">
+          <div class="ring ring--1"></div>
+          <div class="ring ring--2"><i></i></div>
+          <div class="emblem-float">
+            <div class="emblem" id="emblem">
+              <svg class="mark" viewBox="0 0 120 124" aria-hidden="true"><path class="mark__roof" d="M60 6 104 62H90L60 24 30 62H16Z"/><path class="mark__v" d="M8 70H30L60 100 90 70H112L60 122Z"/><path class="mark__spark" d="M60 52 68 64 60 76 52 64Z"/></svg>
             </div>
           </div>
-          <div class="coin-shadow"></div>
+          <div class="emblem-shadow"></div>
         </div>
       </div>
-
-      <!-- California skyline: rooflines and palms -->
-      <svg class="skyline" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 120H70L110 92 150 120H210V104H290L330 78 370 104V120H460L500 98 540 120H600V96H700V120H780L830 86 880 120H960V108H1040L1075 90 1110 108V120H1200L1240 94 1280 120H1360V110H1440"/>
-        <path d="M415 120C418 96 412 70 420 42M420 42C406 34 392 38 382 48M420 42C434 32 450 34 460 44M420 42C414 26 404 20 392 18M420 42C428 26 440 22 452 22M420 42C424 52 432 58 440 62"/>
-        <path d="M740 120C744 86 736 46 746 12M746 12C732 4 718 8 708 18M746 12C760 2 776 4 786 14M746 12C740-4 728-8 716-8M746 12C754-4 768-6 778-4M746 12C744 24 750 32 758 36"/>
-        <path d="M1160 120C1163 100 1158 80 1164 58M1164 58C1150 50 1138 54 1128 62M1164 58C1176 48 1190 50 1200 58M1164 58C1158 44 1148 40 1138 38M1164 58C1172 44 1184 40 1194 42"/>
-      </svg>
     </section>
 
+    <!-- ============ TICKER ============ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Conventional</span><span>FHA</span><span>VA</span><span>Jumbo</span><span>ITIN</span><span>Bank statement</span>
+        <span>HELOC</span><span>Cash-out refinance</span><span>DSCR</span><span>Hard money</span><span>Bridge</span><span>Fix &amp; Flip</span>
+        <span>Multifamily</span><span>Construction</span><span>SBA 7(a)</span><span>SBA 504</span><span>Equipment</span><span>Factoring</span><span>Practice loans</span>
+        <span>Conventional</span><span>FHA</span><span>VA</span><span>Jumbo</span><span>ITIN</span><span>Bank statement</span>
+        <span>HELOC</span><span>Cash-out refinance</span><span>DSCR</span><span>Hard money</span><span>Bridge</span><span>Fix &amp; Flip</span>
+        <span>Multifamily</span><span>Construction</span><span>SBA 7(a)</span><span>SBA 504</span><span>Equipment</span><span>Factoring</span><span>Practice loans</span>
+      </div>
+    </div>
+
     <!-- ============ PROGRAMS ============ -->
-    <section class="section programs" id="programs">
+    <section class="section" id="programs">
       <div class="container">
         <header class="section__head section__head--center">
-          <p class="eyebrow">Real estate &amp; business financing</p>
-          <h2 class="section__title">Capital for every opportunity.</h2>
+          <span class="label">Programs</span>
+          <h2 class="section__title">Capital for every <em>opportunity.</em></h2>
           <p class="section__lead">Tailored financing for homeowners, investors, businesses and professionals.</p>
         </header>
 
         <div class="programs__grid">
           <div class="programs__col">
-            <h3 class="programs__label">Real estate financing</h3>
+            <p class="programs__label"><span class="label">Real estate</span></p>
 
-            <a href="#apply" class="card" data-reveal>
-              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9.5 21v-6h5v6"/></svg>
-              <h4>Residential Mortgage</h4>
+            <article class="prog-card" data-reveal>
+              <div class="prog-card__icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-home"/></svg></div>
+              <h3><a href="programs.html#residential">Residential Mortgage</a></h3>
               <p>Conventional · FHA · VA · Jumbo · ITIN</p>
-              <span class="card__apply">Apply <span aria-hidden="true">→</span></span>
-            </a>
-            <a href="#apply" class="card" data-reveal>
-              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5h9v16"/><path d="M13 9h7v12"/><path d="M7 8h3M7 12h3M7 16h3M16 13h1M16 17h1"/><path d="M2 21h20"/></svg>
-              <h4>Investment Property Loans</h4>
+              <div class="prog-card__foot">
+                <span class="prog-card__more">Learn more →</span>
+                <a class="btn btn--gold btn--sm" href="contact.html#apply" data-apply="residential">Apply</a>
+              </div>
+            </article>
+
+            <article class="prog-card" data-reveal>
+              <div class="prog-card__icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-invest"/></svg></div>
+              <h3><a href="programs.html#investment">Investment Property</a></h3>
               <p>DSCR · Hard Money · Bridge · Fix &amp; Flip</p>
-              <span class="card__apply">Apply <span aria-hidden="true">→</span></span>
-            </a>
-            <a href="#apply" class="card" data-reveal>
-              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8l6-3v16"/><path d="M9 21V3h12v18"/><path d="M13 7h1M17 7h1M13 11h1M17 11h1M13 15h1M17 15h1"/><path d="M2 21h20"/></svg>
-              <h4>Commercial Real Estate</h4>
+              <div class="prog-card__foot">
+                <span class="prog-card__more">Learn more →</span>
+                <a class="btn btn--gold btn--sm" href="contact.html#apply" data-apply="investment">Apply</a>
+              </div>
+            </article>
+
+            <article class="prog-card" data-reveal>
+              <div class="prog-card__icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-tower"/></svg></div>
+              <h3><a href="programs.html#commercial">Commercial Real Estate</a></h3>
               <p>Multifamily · Office · Retail · Construction</p>
-              <span class="card__apply">Apply <span aria-hidden="true">→</span></span>
-            </a>
+              <div class="prog-card__foot">
+                <span class="prog-card__more">Learn more →</span>
+                <a class="btn btn--gold btn--sm" href="contact.html#apply" data-apply="commercial">Apply</a>
+              </div>
+            </article>
           </div>
 
           <div class="programs__col">
-            <h3 class="programs__label">Business financing</h3>
+            <p class="programs__label"><span class="label">Business</span></p>
 
-            <a href="#apply" class="card" data-reveal>
-              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2"/><path d="M3 12.5h18"/></svg>
-              <h4>Business Loans &amp; Lines of Credit</h4>
+            <article class="prog-card" data-reveal>
+              <div class="prog-card__icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-case"/></svg></div>
+              <h3><a href="programs.html#business">Business Loans &amp; Lines of Credit</a></h3>
               <p>SBA · Term Loans · Working Capital</p>
-              <span class="card__apply">Apply <span aria-hidden="true">→</span></span>
-            </a>
-            <a href="#apply" class="card" data-reveal>
-              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V11l5 3v-3l5 3v-3l5 3V4h3v17z"/><path d="M7 17h2M12 17h2M17 17h1"/></svg>
-              <h4>Equipment &amp; Asset-Based Financing</h4>
+              <div class="prog-card__foot">
+                <span class="prog-card__more">Learn more →</span>
+                <a class="btn btn--gold btn--sm" href="contact.html#apply" data-apply="business">Apply</a>
+              </div>
+            </article>
+
+            <article class="prog-card" data-reveal>
+              <div class="prog-card__icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-gear"/></svg></div>
+              <h3><a href="programs.html#equipment">Equipment &amp; Asset-Based</a></h3>
               <p>Equipment Loans · Leasing · Factoring</p>
-              <span class="card__apply">Apply <span aria-hidden="true">→</span></span>
-            </a>
-            <a href="#apply" class="card" data-reveal>
-              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg>
-              <h4>Professional Practice Financing</h4>
+              <div class="prog-card__foot">
+                <span class="prog-card__more">Learn more →</span>
+                <a class="btn btn--gold btn--sm" href="contact.html#apply" data-apply="equipment">Apply</a>
+              </div>
+            </article>
+
+            <article class="prog-card" data-reveal>
+              <div class="prog-card__icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-practice"/></svg></div>
+              <h3><a href="programs.html#practice">Professional Practice</a></h3>
               <p>Physicians · Dentists · Attorneys · CPAs</p>
-              <span class="card__apply">Apply <span aria-hidden="true">→</span></span>
-            </a>
+              <div class="prog-card__foot">
+                <span class="prog-card__more">Learn more →</span>
+                <a class="btn btn--gold btn--sm" href="contact.html#apply" data-apply="practice">Apply</a>
+              </div>
+            </article>
           </div>
         </div>
 
         <div class="programs__cta">
-          <a href="#apply" class="btn btn--gold btn--wide">Explore financing options <span aria-hidden="true">→</span></a>
+          <a class="btn btn--line btn--lg" href="programs.html">Explore all programs <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BROKER MARKET (ivory) ============ -->
+    <section class="section market on-light">
+      <div class="container market__grid">
+        <div>
+          <span class="label label--left">Why an independent broker</span>
+          <h2 class="section__title">A bank has one answer. <em>A broker has a market.</em></h2>
+          <p class="section__lead">
+            A bank can only offer its own programs. Kirill takes one application and compares lenders
+            across the market until one fits the way you actually earn, own and invest.
+          </p>
+          <ul class="market__points">
+            <li><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-doc"/></svg><span><b>One application.</b> You tell your story once, not to five different banks.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-invest"/></svg><span><b>Many lender types.</b> Banks, wholesale, Non-QM, private and SBA lenders.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-shield"/></svg><span><b>On your side.</b> Kirill represents your file, not one lender's product list.</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="market__map">
+            <svg class="market__lines" aria-hidden="true"></svg>
+            <div class="market__file">
+              <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-doc"/></svg>
+              <b>Your file</b>
+              <span class="js-story" aria-live="polite"></span>
+            </div>
+            <ul class="market__lenders">
+              <li>Retail bank</li>
+              <li>Credit union</li>
+              <li>Wholesale lender</li>
+              <li>Non-QM lender</li>
+              <li>DSCR investor lender</li>
+              <li>ITIN lender</li>
+              <li>Private / hard money</li>
+              <li>SBA lender</li>
+            </ul>
+          </div>
+          <p class="market__note">Lender types shown as examples. The right program depends on the lender, the property and your profile.</p>
         </div>
       </div>
     </section>
 
     <!-- ============ CALCULATORS ============ -->
-    <section class="section calc-section" id="calculator">
+    <section class="section section--alt" id="calculators">
       <div class="container">
         <header class="section__head section__head--center">
-          <p class="eyebrow">Calculators</p>
-          <h2 class="section__title">Run the numbers before you call.</h2>
-          <p class="section__lead">Four quick estimates for California borrowers. Kirill will give you the real numbers for your situation.</p>
+          <span class="label">Calculators</span>
+          <h2 class="section__title">Run the numbers <em>before you call.</em></h2>
+          <p class="section__lead">Five quick estimates for California borrowers. Every result has its own Apply button that carries your numbers into the application.</p>
         </header>
 
         <div class="tabs" role="tablist" aria-label="Calculators">
           <button type="button" role="tab" aria-selected="true" data-tab="payment">Monthly payment</button>
           <button type="button" role="tab" aria-selected="false" data-tab="afford">How much can I afford</button>
           <button type="button" role="tab" aria-selected="false" data-tab="refi">Refinance savings</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="heloc">HELOC</button>
           <button type="button" role="tab" aria-selected="false" data-tab="dscr">DSCR for investors</button>
         </div>
 
-        <div class="calc calc--wide">
+        <div class="calc">
 
           <!-- Monthly payment -->
           <div class="panel is-active" role="tabpanel" data-panel="payment">
@@ -219,7 +346,7 @@
                 <li><b class="dot dot--ins"></b>Insurance <span id="calc-ins">$0</span></li>
                 <li id="pmi-row"><b class="dot dot--pmi"></b>Mortgage insurance <span id="calc-pmi">$0</span></li>
               </ul>
-              <a class="btn btn--gold panel__apply" href="#apply">Apply with these numbers <span aria-hidden="true">→</span></a>
+              <button type="button" class="btn btn--gold" data-apply="payment">Apply with these numbers <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"/></svg></button>
             </div>
             <div class="panel__inputs">
               <div class="field">
@@ -228,12 +355,12 @@
               </div>
               <div class="field">
                 <label for="down">Down payment <output id="down-out"></output></label>
-                <input type="range" id="down" min="3.5" max="50" step="0.5" value="20">
+                <input type="range" id="down" min="3" max="50" step="0.5" value="20">
               </div>
-            <div class="field">
-              <label for="rate">Interest rate <output id="rate-out"></output></label>
-              <input type="range" id="rate" min="3" max="12" step="0.125" value="6.5">
-            </div>
+              <div class="field">
+                <label for="rate">Interest rate <output id="rate-out"></output></label>
+                <input type="range" id="rate" min="3" max="12" step="0.125" value="6.5">
+              </div>
               <p class="calc__note">Example rate for illustration only. Not a quote or a commitment to lend.</p>
             </div>
           </div>
@@ -248,25 +375,25 @@
                 <li><b class="dot dot--tax"></b>Down payment <span id="af-down-v">$0</span></li>
                 <li><b class="dot dot--ins"></b>Monthly payment, all in <span id="af-pay">$0</span></li>
               </ul>
-              <a class="btn btn--gold panel__apply" href="#apply">Get pre-approved <span aria-hidden="true">→</span></a>
+              <button type="button" class="btn btn--gold" data-apply="afford">Get pre-approved <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"/></svg></button>
             </div>
             <div class="panel__inputs">
-            <div class="field">
-              <label for="af-income">Annual income <output id="af-income-out"></output></label>
-              <input type="range" id="af-income" min="30000" max="1000000" step="5000" value="180000">
-            </div>
-            <div class="field">
-              <label for="af-debts">Monthly debts (car, cards, loans) <output id="af-debts-out"></output></label>
-              <input type="range" id="af-debts" min="0" max="10000" step="50" value="800">
-            </div>
-            <div class="field">
-              <label for="af-down">Down payment <output id="af-down-out"></output></label>
-              <input type="range" id="af-down" min="0" max="1000000" step="5000" value="150000">
-            </div>
-            <div class="field">
-              <label for="af-rate">Interest rate <output id="af-rate-out"></output></label>
-              <input type="range" id="af-rate" min="3" max="12" step="0.125" value="6.5">
-            </div>
+              <div class="field">
+                <label for="af-income">Annual income <output id="af-income-out"></output></label>
+                <input type="range" id="af-income" min="30000" max="1000000" step="5000" value="180000">
+              </div>
+              <div class="field">
+                <label for="af-debts">Monthly debts (car, cards, loans) <output id="af-debts-out"></output></label>
+                <input type="range" id="af-debts" min="0" max="10000" step="50" value="800">
+              </div>
+              <div class="field">
+                <label for="af-down">Down payment <output id="af-down-out"></output></label>
+                <input type="range" id="af-down" min="0" max="1000000" step="5000" value="150000">
+              </div>
+              <div class="field">
+                <label for="af-rate">Interest rate <output id="af-rate-out"></output></label>
+                <input type="range" id="af-rate" min="3" max="12" step="0.125" value="6.5">
+              </div>
               <p class="calc__note">Based on a 43% debt-to-income ratio and a 30-year term with California tax and insurance. Some programs allow more.</p>
             </div>
           </div>
@@ -282,30 +409,60 @@
                 <li><b class="dot dot--ins"></b>Closing costs paid back in <span id="rf-break">0 months</span></li>
               </ul>
               <p class="panel__hint" id="rf-hint"></p>
-              <a class="btn btn--gold panel__apply" href="#apply">Check my refinance <span aria-hidden="true">→</span></a>
+              <button type="button" class="btn btn--gold" data-apply="refi">Check my refinance <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"/></svg></button>
             </div>
             <div class="panel__inputs">
-            <div class="field">
-              <label for="rf-balance">Loan balance <output id="rf-balance-out"></output></label>
-              <input type="range" id="rf-balance" min="50000" max="3000000" step="5000" value="600000">
-            </div>
-            <div class="field">
-              <label for="rf-old-rate">Current rate <output id="rf-old-rate-out"></output></label>
-              <input type="range" id="rf-old-rate" min="2" max="12" step="0.125" value="7.5">
-            </div>
-            <div class="field">
-              <label for="rf-new-rate">New rate <output id="rf-new-rate-out"></output></label>
-              <input type="range" id="rf-new-rate" min="2" max="12" step="0.125" value="6.25">
-            </div>
-            <div class="field">
-              <label for="rf-years">Years left on the loan <output id="rf-years-out"></output></label>
-              <input type="range" id="rf-years" min="5" max="30" step="1" value="28">
-            </div>
-            <div class="field">
-              <label for="rf-costs">Closing costs <output id="rf-costs-out"></output></label>
-              <input type="range" id="rf-costs" min="0" max="30000" step="500" value="6000">
-            </div>
+              <div class="field">
+                <label for="rf-balance">Loan balance <output id="rf-balance-out"></output></label>
+                <input type="range" id="rf-balance" min="50000" max="3000000" step="5000" value="600000">
+              </div>
+              <div class="field">
+                <label for="rf-old-rate">Current rate <output id="rf-old-rate-out"></output></label>
+                <input type="range" id="rf-old-rate" min="2" max="12" step="0.125" value="7.5">
+              </div>
+              <div class="field">
+                <label for="rf-new-rate">New rate <output id="rf-new-rate-out"></output></label>
+                <input type="range" id="rf-new-rate" min="2" max="12" step="0.125" value="6.25">
+              </div>
+              <div class="field">
+                <label for="rf-years">Years left on the loan <output id="rf-years-out"></output></label>
+                <input type="range" id="rf-years" min="5" max="30" step="1" value="28">
+              </div>
+              <div class="field">
+                <label for="rf-costs">Closing costs <output id="rf-costs-out"></output></label>
+                <input type="range" id="rf-costs" min="0" max="30000" step="500" value="6000">
+              </div>
               <p class="calc__note">Same remaining term for both loans. Example rates only.</p>
+            </div>
+          </div>
+
+          <!-- HELOC -->
+          <div class="panel" role="tabpanel" data-panel="heloc">
+            <div class="panel__result">
+              <span class="calc__label">You could access up to</span>
+              <output class="calc__total calc__total--gold" id="eq-value">$0</output>
+              <div class="house-bar" aria-hidden="true">
+                <i class="house-bar__owed" id="eq-owed"></i>
+                <i class="house-bar__open" id="eq-open"></i>
+                <i class="house-bar__kept" id="eq-kept"></i>
+              </div>
+              <ul class="legend legend--row">
+                <li><b class="dot dot--owed"></b>Mortgage balance</li>
+                <li><b class="dot dot--open"></b>Available line</li>
+                <li><b class="dot dot--kept"></b>Equity you keep</li>
+              </ul>
+              <button type="button" class="btn btn--gold" data-apply="heloc">Apply for a HELOC <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"/></svg></button>
+            </div>
+            <div class="panel__inputs">
+              <div class="field">
+                <label for="home">Home value <output id="home-out"></output></label>
+                <input type="range" id="home" min="300000" max="3000000" step="10000" value="900000">
+              </div>
+              <div class="field">
+                <label for="owed">Mortgage balance <output id="owed-out"></output></label>
+                <input type="range" id="owed" min="0" max="900000" step="5000" value="420000">
+              </div>
+              <p class="calc__note">Your first mortgage and its rate stay as they are. Estimate based on up to 85% combined loan-to-value. The final amount depends on credit, income and appraisal.</p>
             </div>
           </div>
 
@@ -320,25 +477,25 @@
                 <li><b class="dot dot--slate"></b>Principal &amp; interest <span id="ds-pi">$0</span></li>
                 <li><b class="dot dot--ins"></b>Taxes, insurance, HOA <span id="ds-exp-v">$0</span></li>
               </ul>
-              <a class="btn btn--gold panel__apply" href="#apply">Apply for a DSCR loan <span aria-hidden="true">→</span></a>
+              <button type="button" class="btn btn--gold" data-apply="dscr">Apply for a DSCR loan <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"/></svg></button>
             </div>
             <div class="panel__inputs">
-            <div class="field">
-              <label for="ds-rent">Monthly rent <output id="ds-rent-out"></output></label>
-              <input type="range" id="ds-rent" min="1000" max="30000" step="100" value="4500">
-            </div>
-            <div class="field">
-              <label for="ds-loan">Loan amount <output id="ds-loan-out"></output></label>
-              <input type="range" id="ds-loan" min="100000" max="3000000" step="5000" value="520000">
-            </div>
-            <div class="field">
-              <label for="ds-rate">Interest rate <output id="ds-rate-out"></output></label>
-              <input type="range" id="ds-rate" min="4" max="12" step="0.125" value="7.25">
-            </div>
-            <div class="field">
-              <label for="ds-exp">Taxes, insurance, HOA per month <output id="ds-exp-out"></output></label>
-              <input type="range" id="ds-exp" min="0" max="5000" step="50" value="900">
-            </div>
+              <div class="field">
+                <label for="ds-rent">Monthly rent <output id="ds-rent-out"></output></label>
+                <input type="range" id="ds-rent" min="1000" max="30000" step="100" value="4500">
+              </div>
+              <div class="field">
+                <label for="ds-loan">Loan amount <output id="ds-loan-out"></output></label>
+                <input type="range" id="ds-loan" min="100000" max="3000000" step="5000" value="520000">
+              </div>
+              <div class="field">
+                <label for="ds-rate">Interest rate <output id="ds-rate-out"></output></label>
+                <input type="range" id="ds-rate" min="4" max="12" step="0.125" value="7.25">
+              </div>
+              <div class="field">
+                <label for="ds-exp">Taxes, insurance, HOA per month <output id="ds-exp-out"></output></label>
+                <input type="range" id="ds-exp" min="0" max="5000" step="50" value="900">
+              </div>
               <p class="calc__note">DSCR = rent divided by principal, interest, taxes, insurance and HOA. Most DSCR programs look for 1.0 or higher.</p>
             </div>
           </div>
@@ -347,113 +504,27 @@
       </div>
     </section>
 
-    <!-- ============ DECLINED -> FUNDED ============ -->
-    <section class="section" id="other-door">
-      <div class="container">
-        <header class="section__head section__head--center">
-          <p class="eyebrow">The other door</p>
-          <h2 class="section__title">Heard one of these at the bank?</h2>
-          <p class="section__lead">A “no” from a bank usually means “not with this program”. Here is where each of these answers tends to lead.</p>
-        </header>
-
-        <ol class="declines">
-          <li class="decline" data-reveal>
-            <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“Your tax returns don't show enough income.”</span></p>
-            <span class="decline__arrow" aria-hidden="true">→</span>
-            <div class="decline__fix"><h3>Bank statement loan</h3><p>Income qualified from your deposits, not from your write-offs.</p><a class="link-apply" href="#apply">Apply <span aria-hidden="true">→</span></a></div>
-          </li>
-          <li class="decline" data-reveal>
-            <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“Your credit score is too low.”</span></p>
-            <span class="decline__arrow" aria-hidden="true">→</span>
-            <div class="decline__fix"><h3>FHA &amp; Non-QM</h3><p>Programs designed for credit that has had a difficult year.</p><a class="link-apply" href="#apply">Apply <span aria-hidden="true">→</span></a></div>
-          </li>
-          <li class="decline" data-reveal>
-            <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“We need a Social Security number.”</span></p>
-            <span class="decline__arrow" aria-hidden="true">→</span>
-            <div class="decline__fix"><h3>ITIN loan</h3><p>A path to owning a home with an Individual Taxpayer ID.</p><a class="link-apply" href="#apply">Apply <span aria-hidden="true">→</span></a></div>
-          </li>
-          <li class="decline" data-reveal>
-            <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“Your income can't support another property.”</span></p>
-            <span class="decline__arrow" aria-hidden="true">→</span>
-            <div class="decline__fix"><h3>DSCR loan</h3><p>The rental income of the property does the qualifying.</p><a class="link-apply" href="#apply">Apply <span aria-hidden="true">→</span></a></div>
-          </li>
-          <li class="decline" data-reveal>
-            <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“That amount is over our loan limit.”</span></p>
-            <span class="decline__arrow" aria-hidden="true">→</span>
-            <div class="decline__fix"><h3>Jumbo loan</h3><p>Financing above conforming limits, common in Los Angeles.</p><a class="link-apply" href="#apply">Apply <span aria-hidden="true">→</span></a></div>
-          </li>
-          <li class="decline" data-reveal>
-            <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“Refinancing will cost you your low rate.”</span></p>
-            <span class="decline__arrow" aria-hidden="true">→</span>
-            <div class="decline__fix"><h3>HELOC</h3><p>Borrow against your equity and keep your first mortgage.</p><a class="link-apply" href="#apply">Apply <span aria-hidden="true">→</span></a></div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ HELOC ============ -->
-    <section class="section heloc" id="heloc">
-      <div class="container heloc__grid">
-        <div class="heloc__text">
-          <p class="eyebrow eyebrow--left">Our main focus · HELOC</p>
-          <h2 class="section__title">Your house has been <span>saving money for you.</span></h2>
-          <p class="section__lead">
-            A home equity line of credit turns the value you have built into cash for a renovation,
-            a down payment on an investment property or paying off expensive debt. Your first mortgage,
-            and its rate, stay exactly where they are.
-          </p>
-          <a class="btn btn--gold" href="#apply">Apply for a HELOC <span aria-hidden="true">→</span></a>
-        </div>
-
-        <div class="calc equity" aria-labelledby="eq-title">
-          <span class="calc__label" id="eq-title">You could access up to</span>
-          <output class="calc__total equity__value" id="eq-value">$0</output>
-
-          <div class="house-bar" aria-hidden="true">
-            <i class="house-bar__owed" id="eq-owed"></i>
-            <i class="house-bar__open" id="eq-open"></i>
-            <i class="house-bar__kept" id="eq-kept"></i>
-          </div>
-          <ul class="legend legend--row">
-            <li><b class="dot dot--owed"></b>Mortgage balance</li>
-            <li><b class="dot dot--open"></b>Available line</li>
-            <li><b class="dot dot--kept"></b>Equity you keep</li>
-          </ul>
-
-          <div class="field">
-            <label for="home">Home value <output id="home-out"></output></label>
-            <input type="range" id="home" min="300000" max="3000000" step="10000" value="900000">
-          </div>
-          <div class="field">
-            <label for="owed">Mortgage balance <output id="owed-out"></output></label>
-            <input type="range" id="owed" min="0" max="900000" step="5000" value="420000">
-          </div>
-          <p class="calc__note">Estimate based on up to 85% combined loan-to-value. The final amount depends on credit, income and appraisal.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ PROCESS ============ -->
     <section class="section">
       <div class="container">
         <header class="section__head section__head--center">
-          <p class="eyebrow">How it works</p>
-          <h2 class="section__title">Three steps. No call center.</h2>
+          <span class="label">How it works</span>
+          <h2 class="section__title">Three steps. <em>No call center.</em></h2>
         </header>
 
         <ol class="steps">
-          <li class="card card--static" data-reveal>
-            <span class="steps__num">01</span>
+          <li data-reveal>
+            <span class="steps__num">I</span>
             <h3>A short application</h3>
             <p>A few questions about your goal and your numbers. No documents at this stage.</p>
           </li>
-          <li class="card card--static" data-reveal>
-            <span class="steps__num">02</span>
+          <li data-reveal>
+            <span class="steps__num">II</span>
             <h3>A personal call</h3>
             <p>Kirill looks at your situation and calls you himself, in English, Russian or Ukrainian.</p>
           </li>
-          <li class="card card--static" data-reveal>
-            <span class="steps__num">03</span>
+          <li data-reveal>
+            <span class="steps__num">III</span>
             <h3>Your plan</h3>
             <p>Which program fits, what you will need and what the payment looks like. Then we take it from there.</p>
           </li>
@@ -461,146 +532,64 @@
       </div>
     </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="section about" id="about">
-      <div class="container about__grid">
-        <figure class="portrait" data-reveal>
-          <div class="portrait__frame"><span>K</span></div>
-          <figcaption>Portrait · photo shoot in the Burbank office</figcaption>
-        </figure>
-
-        <div class="about__text">
-          <p class="eyebrow eyebrow--left">Who you will talk to</p>
-          <blockquote class="about__quote">“Every file is a person, <span>not a credit score.”</span></blockquote>
-          <p>
-            Kirill founded Wize Funding Group after twenty years in lending. As an independent broker,
-            he works for the borrower, not for one bank, and compares programs across lenders until the numbers make sense.
-          </p>
-          <p class="hello" aria-label="Hello in English, Russian and Ukrainian">
-            <span>Hello</span><span>Привет</span><span>Привіт</span>
-          </p>
-          <a class="btn btn--gold about__cta" href="#apply">Apply with Kirill <span aria-hidden="true">→</span></a>
-          <address class="about__office">
-            1010 W Magnolia Blvd, Suite 201 · Burbank, CA 91506
-          </address>
+    <!-- ============ CTA BAND ============ -->
+    <section class="cta-band">
+      <div class="container" data-reveal>
+        <svg class="mark" viewBox="0 0 120 124" aria-hidden="true"><path class="mark__roof" d="M60 6 104 62H90L60 24 30 62H16Z"/><path class="mark__v" d="M8 70H30L60 100 90 70H112L60 122Z"/><path class="mark__spark" d="M60 52 68 64 60 76 52 64Z"/></svg>
+        <h2>Think Wize. <em>Get Funded.</em></h2>
+        <p>Tell us where you want to go. Kirill reads every application himself and calls you back.</p>
+        <div class="cta-band__actions">
+          <a class="btn btn--gold btn--lg" href="contact.html#apply" data-apply="general">Apply now <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"/></svg></a>
+          <a class="btn btn--line btn--lg" href="tel:+18185550142"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-phone"/></svg>(818) 555-0142</a>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ APPLICATION ============ -->
-    <section class="section apply" id="apply">
-      <div class="container apply__grid">
-        <div class="apply__side">
-          <p class="eyebrow eyebrow--left">Apply</p>
-          <h2 class="section__title">Tell us where you want to go.</h2>
-          <p class="section__lead">Takes about two minutes. Kirill reads every application himself and calls you back.</p>
-
-          <div class="contact-card">
-            <span class="contact-card__label">Prefer to talk first?</span>
-            <a href="tel:+18185550142" class="contact-card__phone">(818) 555-0142</a>
-            <p>Free consultation · Monday to Friday, 9 am to 5 pm</p>
-            <div class="contact-card__links">
-              <a href="tel:+18185550142" class="btn btn--line btn--sm">Call</a>
-              <a href="#apply" class="btn btn--line btn--sm">Email</a>
-              <a href="#apply" class="btn btn--line btn--sm">Book a call</a>
-            </div>
-          </div>
-        </div>
-
-        <form class="form" id="form" novalidate>
-          <div class="form__progress" aria-hidden="true"><i id="progress"></i></div>
-          <p class="form__count" id="step-count">Step 1 of 3</p>
-
-          <!-- Step 1: goal -->
-          <fieldset class="step is-active" data-step="1">
-            <legend>What are you looking to do?</legend>
-            <div class="tiles">
-              <label class="tile"><input type="radio" name="goal" value="buy" required><span>Buy a home</span></label>
-              <label class="tile"><input type="radio" name="goal" value="refi"><span>Refinance</span></label>
-              <label class="tile"><input type="radio" name="goal" value="heloc"><span>Get cash from my equity</span></label>
-              <label class="tile"><input type="radio" name="goal" value="invest"><span>Investment or commercial property</span></label>
-              <label class="tile tile--wide"><input type="radio" name="goal" value="business"><span>Financing for my business</span></label>
-            </div>
-            <label class="input">
-              <span>State / city</span>
-              <input type="text" name="city" placeholder="Los Angeles, CA" autocomplete="address-level2">
-            </label>
-          </fieldset>
-
-          <!-- Step 2: numbers -->
-          <fieldset class="step" data-step="2">
-            <legend>A few rough numbers</legend>
-            <div class="input-row">
-              <label class="input"><span>Home price / value</span><input type="text" name="price" placeholder="$850,000" inputmode="numeric"></label>
-              <label class="input"><span>Down payment</span><input type="text" name="down" placeholder="$170,000" inputmode="numeric"></label>
-            </div>
-            <p class="chips-label">Credit score, roughly</p>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="score" value="760+"><span>760+</span></label>
-              <label class="chip"><input type="radio" name="score" value="700-759"><span>700 to 759</span></label>
-              <label class="chip"><input type="radio" name="score" value="640-699"><span>640 to 699</span></label>
-              <label class="chip"><input type="radio" name="score" value="<640"><span>Below 640</span></label>
-              <label class="chip"><input type="radio" name="score" value="unknown"><span>Not sure</span></label>
-            </div>
-          </fieldset>
-
-          <!-- Step 3: contact -->
-          <fieldset class="step" data-step="3">
-            <legend>Where can Kirill reach you?</legend>
-            <label class="input"><span>Full name</span><input type="text" name="name" required autocomplete="name"></label>
-            <div class="input-row">
-              <label class="input"><span>Phone</span><input type="tel" name="phone" required autocomplete="tel"></label>
-              <label class="input"><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
-            </div>
-            <p class="chips-label">Best time to call</p>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="time" value="morning"><span>Morning</span></label>
-              <label class="chip"><input type="radio" name="time" value="afternoon"><span>Afternoon</span></label>
-              <label class="chip"><input type="radio" name="time" value="evening"><span>Evening</span></label>
-            </div>
-          </fieldset>
-
-          <!-- Success state -->
-          <div class="done" id="done" hidden>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg>
-            <h3>Thank you. Kirill will call you.</h3>
-            <p>Demo version: on the live site this application goes straight to Kirill's email.</p>
-          </div>
-
-          <p class="form__error" id="form-error" role="alert"></p>
-
-          <div class="form__nav" id="form-nav">
-            <button type="button" class="btn btn--ghost" id="back" hidden>← Back</button>
-            <button type="button" class="btn btn--gold" id="next">Continue <span aria-hidden="true">→</span></button>
-          </div>
-        </form>
       </div>
     </section>
 
   </main>
 
-  <!-- Floating Apply button: shown after the first screen, hidden near the form -->
-  <a href="#apply" class="float-apply" id="float-apply">Apply now <span aria-hidden="true">→</span></a>
+  <!-- Floating Apply button: shown after the first screen -->
+  <button type="button" class="float-apply" data-apply="general">Apply now <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"/></svg></button>
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="container">
       <div class="footer__top">
-        <a href="#top" class="logo" aria-label="Wize Funding Group">
-          <svg class="logo__mark" viewBox="0 0 40 32" aria-hidden="true"><path d="M3 26 12 11l8 10 8-10 9 15"/></svg>
-          <span class="logo__name">WIZE<small>Funding Group</small></span>
-        </a>
-        <nav class="footer__nav" aria-label="Footer">
-          <a href="#programs">Programs</a>
-          <a href="#calculator">Calculator</a>
-          <a href="#heloc">HELOC</a>
-          <a href="#about">About</a>
-          <a href="#apply">Apply</a>
-        </nav>
-        <address class="footer__contact">
-          1010 W Magnolia Blvd, Suite 201, Burbank, CA 91506<br>
-          <a href="tel:+18185550142">(818) 555-0142</a> · Mon to Fri, 9 am to 5 pm
-        </address>
+        <div class="footer__about">
+          <a href="index.html" class="brand" aria-label="Wize Funding Group, home">
+            <svg class="mark" viewBox="0 0 120 124" aria-hidden="true"><path class="mark__roof" d="M60 6 104 62H90L60 24 30 62H16Z"/><path class="mark__v" d="M8 70H30L60 100 90 70H112L60 122Z"/><path class="mark__spark" d="M60 52 68 64 60 76 52 64Z"/></svg>
+            <span class="brand__word">WIZE<small>Funding Group</small></span>
+          </a>
+          <p>Independent mortgage and business financing broker in Burbank, California. Twenty years in lending.</p>
+        </div>
+        <div>
+          <h4>Programs</h4>
+          <ul>
+            <li><a href="programs.html#residential">Residential Mortgage</a></li>
+            <li><a href="programs.html#investment">Investment Property</a></li>
+            <li><a href="programs.html#commercial">Commercial Real Estate</a></li>
+            <li><a href="programs.html#business">Business Loans &amp; Lines of Credit</a></li>
+            <li><a href="programs.html#equipment">Equipment &amp; Asset-Based</a></li>
+            <li><a href="programs.html#practice">Professional Practice</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="index.html#calculators">Calculators</a></li>
+            <li><a href="brand.html">Brand kit</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Office</h4>
+          <address>
+            1010 W Magnolia Blvd, Suite 201<br>
+            Burbank, CA 91506<br>
+            <a href="tel:+18185550142">(818) 555-0142</a><br>
+            Mon to Fri, 9 am to 5 pm
+          </address>
+        </div>
       </div>
 
       <div class="footer__legal">
@@ -613,11 +602,14 @@
           <strong>Wize Funding Group</strong> · NMLS #2851276 · California DRE #02445191 ·
           <a href="https://www.nmlsconsumeraccess.org/" target="_blank" rel="noopener">NMLS Consumer Access</a> · Equal Housing Opportunity.
           This is not a commitment to lend. All loans are subject to credit approval, underwriting guidelines and property appraisal.
-          Rates, terms and programs are subject to change without notice.
+          Rates, terms and programs are subject to change without notice. Calculators provide estimates for illustration only.
         </p>
       </div>
 
-      <p class="footer__credit">Concept by <a href="https://studiodiese.fr" target="_blank" rel="noopener">Studio Dièse</a></p>
+      <div class="footer__credit">
+        <span>&copy; 2026 Wize Funding Group</span>
+        <span>Concept by <a href="https://studiodiese.fr" target="_blank" rel="noopener">Studio Dièse</a></span>
+      </div>
     </div>
   </footer>
 

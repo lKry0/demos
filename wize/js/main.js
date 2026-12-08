@@ -1,15 +1,22 @@
 /* =========================================================
-   Wize Funding Group · demo scripts
+   Wize Funding Group · site scripts (shared by all pages)
    1. Header + mobile menu
-   2. Hero: rotating audience line, coin edge
-   3. Calculators: payment, affordability, refinance, DSCR + tabs
-   4. HELOC equity estimate
-   5. Reveal on scroll
-   6. Multi-step application form
-   7. Floating Apply button
+   2. Hero: phrase slider + 3D emblem
+   3. Broker market animation
+   4. Calculators
+   5. Apply form: one form, text changes with the button that opened it
+   6. Programs page: scroll spy
+   7. Reveal on scroll
+   8. Floating Apply button
+   Each block checks that its elements exist, so one file works on every page.
    ========================================================= */
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const ICONS = 'img/icons.svg';
+
+function icon(name) {
+  return '<svg class="icon" aria-hidden="true"><use href="' + ICONS + '#i-' + name + '"/></svg>';
+}
 
 // Paint the filled part of a range slider
 function paintRange(input) {
@@ -27,76 +34,160 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 burger.addEventListener('click', () => {
+  // The menu starts right under the header, wherever the header is now
+  nav.style.top = header.getBoundingClientRect().bottom + 'px';
   const open = nav.classList.toggle('is-open');
   burger.setAttribute('aria-expanded', open);
+  document.documentElement.style.overflow = open ? 'hidden' : '';
 });
 
-nav.querySelectorAll('a').forEach(link => {
+nav.querySelectorAll('a, button').forEach(link => {
   link.addEventListener('click', () => {
     nav.classList.remove('is-open');
     burger.setAttribute('aria-expanded', 'false');
+    document.documentElement.style.overflow = '';
   });
 });
 
 /* ---------- 2. Hero ---------- */
-// Audience line: every 2.4 s the current word slides up and the next one comes in
-const words = document.querySelectorAll('#rotator span');
-let wordIndex = 0;
+// Phrase slider. Each progress bar is a CSS animation: when it ends, the next slide starts.
+// Hovering the bars pauses the animation, so the timing always stays in sync.
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dots button');
+let activeSlide = 0;
 
-setInterval(() => {
-  const current = words[wordIndex];
-  wordIndex = (wordIndex + 1) % words.length;
-  current.classList.remove('is-active');
-  current.classList.add('is-out');
-  words[wordIndex].classList.remove('is-out');
-  words[wordIndex].classList.add('is-active');
-  // Reset the old word below, ready for its next turn
-  setTimeout(() => current.classList.remove('is-out'), 500);
-}, 2400);
-
-// Coin thickness: thin gold discs stacked between the two faces
-const coin = document.getElementById('coin');
-for (let z = -8; z <= 8; z += 1) {
-  const edge = document.createElement('div');
-  edge.className = 'coin__edge';
-  edge.style.transform = 'translateZ(' + z + 'px)';
-  coin.prepend(edge);
+function restartDot(dot) {
+  dot.classList.remove('is-active');
+  void dot.offsetWidth; // reflow, so the CSS animation starts again
+  dot.classList.add('is-active');
 }
 
-/* ---------- 3. Calculators ---------- */
-// Show a value next to its slider label and paint the slider
-function showValue(input, text) {
-  document.getElementById(input.id + '-out').textContent = text;
-  paintRange(input);
+function goToSlide(index) {
+  if (index === activeSlide) return;
+  const oldSlide = slides[activeSlide];
+  const newSlide = slides[index];
+
+  oldSlide.classList.remove('is-active');
+  oldSlide.classList.add('is-leaving');
+  oldSlide.setAttribute('aria-hidden', 'true');
+
+  // After leaving upwards, put the old slide back below without animation
+  setTimeout(() => {
+    if (oldSlide.classList.contains('is-active')) return;
+    oldSlide.classList.add('no-anim');
+    oldSlide.classList.remove('is-leaving');
+    void oldSlide.offsetWidth;
+    oldSlide.classList.remove('no-anim');
+  }, 1100);
+
+  newSlide.classList.remove('is-leaving');
+  newSlide.classList.add('is-active');
+  newSlide.removeAttribute('aria-hidden');
+
+  dots.forEach(dot => dot.classList.remove('is-active'));
+  restartDot(dots[index]);
+  activeSlide = index;
 }
+
+dots.forEach((dot, i) => {
+  dot.addEventListener('click', () => goToSlide(i));
+  dot.querySelector('i').addEventListener('animationend', () => goToSlide((i + 1) % slides.length));
+});
+
+// 3D emblem: the logo mark is copied into thin layers, which gives the metal its thickness
+const emblem = document.getElementById('emblem');
+if (emblem) {
+  const source = emblem.querySelector('svg');
+  const LAYERS = 16;
+  const GAP = 1.1; // px between layers
+  source.remove();
+
+  for (let i = 0; i < LAYERS; i++) {
+    const layer = source.cloneNode(true);
+    layer.classList.add('emblem__layer');
+    if (i === 0 || i === LAYERS - 1) layer.classList.add('is-face');
+    layer.style.transform = 'translateZ(' + (i - (LAYERS - 1) / 2) * GAP + 'px)';
+    emblem.appendChild(layer);
+  }
+}
+
+/* ---------- 3. Broker market animation ---------- */
+// "Your file" on the left, lender types on the right. Every few seconds a new borrower story
+// lights up the lender type that usually fits it.
+const market = document.querySelector('.market__map');
+if (market) {
+  const file = market.querySelector('.market__file');
+  const story = market.querySelector('.js-story');
+  const lenders = [...market.querySelectorAll('.market__lenders li')];
+  const lines = market.querySelector('.market__lines');
+
+  const STORIES = [
+    { text: 'W-2 buyer, good credit, 10% down', match: 2 },
+    { text: 'Self-employed, big write-offs on the tax return', match: 3 },
+    { text: 'Investor buying a fourth rental', match: 4 },
+    { text: 'Works and files taxes with an ITIN, no SSN', match: 5 },
+    { text: 'Fix and flip that has to close in ten days', match: 6 },
+    { text: 'Owner buying a building for the business', match: 7 }
+  ];
+  let storyIndex = 0;
+  let hot = STORIES[0].match;
+
+  // Curved line from the file to each lender, recalculated on resize
+  function drawLines() {
+    const box = market.getBoundingClientRect();
+    const f = file.getBoundingClientRect();
+    const x1 = f.right - box.left;
+    const y1 = f.top + f.height / 2 - box.top;
+
+    lines.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+    lines.innerHTML = lenders.map((li, i) => {
+      const r = li.getBoundingClientRect();
+      const x2 = r.left - box.left;
+      const y2 = r.top + r.height / 2 - box.top;
+      const mx = (x1 + x2) / 2;
+      return '<path class="' + (i === hot ? 'is-hot' : '') + '" d="M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2 + '"/>';
+    }).join('');
+  }
+
+  function showStory() {
+    const current = STORIES[storyIndex];
+    hot = current.match;
+    story.style.opacity = 0;
+    setTimeout(() => {
+      story.textContent = current.text;
+      story.style.opacity = 1;
+    }, 250);
+    lenders.forEach((li, i) => li.classList.toggle('is-hot', i === hot));
+    lines.querySelectorAll('path').forEach((path, i) => path.classList.toggle('is-hot', i === hot));
+    storyIndex = (storyIndex + 1) % STORIES.length;
+  }
+
+  drawLines();
+  showStory();
+  setInterval(showStory, 3200);
+  window.addEventListener('resize', drawLines);
+}
+
+/* ---------- 4. Calculators ---------- */
+const calcSection = document.getElementById('calculators');
 
 function val(id) {
   return Number(document.getElementById(id).value);
 }
 
-// Tabs
-document.querySelectorAll('.tabs button').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.tabs button').forEach(t => t.setAttribute('aria-selected', 'false'));
-    tab.setAttribute('aria-selected', 'true');
-    document.querySelectorAll('.panel').forEach(panel => {
-      panel.classList.toggle('is-active', panel.dataset.panel === tab.dataset.tab);
-    });
-  });
-});
+// Show a value next to its slider label and paint the slider
+function showValue(id, text) {
+  document.getElementById(id + '-out').textContent = text;
+  paintRange(document.getElementById(id));
+}
 
-/* Monthly payment */
-// Rough California estimates, for illustration only
-const TAX_RATE = 0.011;   // property tax per year, share of price
-const INS_RATE = 0.0025;  // homeowners insurance per year, share of price
-const PMI_RATE = 0.005;   // mortgage insurance per year, share of loan (down payment under 20%)
-
-const calc = {
-  price: document.getElementById('price'),
-  down: document.getElementById('down'),
-  rate: document.getElementById('rate'),
-  term: 30
-};
+// Pass the numbers to the Apply button under the result
+function setApplyNumbers(panel, text, amount1, amount2) {
+  const btn = document.querySelector('[data-panel="' + panel + '"] [data-apply]');
+  btn.dataset.numbers = text;
+  btn.dataset.amount1 = amount1;
+  btn.dataset.amount2 = amount2;
+}
 
 function monthlyPayment(loan, yearlyRate, years) {
   const r = yearlyRate / 100 / 12;
@@ -105,268 +196,469 @@ function monthlyPayment(loan, yearlyRate, years) {
   return loan * r / (1 - Math.pow(1 + r, -n));
 }
 
-function updateCalculator() {
-  const price = Number(calc.price.value);
-  const downPct = Number(calc.down.value);
-  const rate = Number(calc.rate.value);
-  const loan = price * (1 - downPct / 100);
+if (calcSection) {
+  // Tabs
+  const tabs = calcSection.querySelectorAll('.tabs button');
+  const panels = calcSection.querySelectorAll('.panel');
 
-  const pi = monthlyPayment(loan, rate, calc.term);
-  const tax = price * TAX_RATE / 12;
-  const ins = price * INS_RATE / 12;
-  const pmi = downPct < 20 ? loan * PMI_RATE / 12 : 0;
-  const total = pi + tax + ins + pmi;
+  function openTab(name) {
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.tab === name));
+    panels.forEach(p => p.classList.toggle('is-active', p.dataset.panel === name));
+  }
+  tabs.forEach(tab => tab.addEventListener('click', () => openTab(tab.dataset.tab)));
 
-  document.getElementById('price-out').textContent = usd.format(price);
-  document.getElementById('down-out').textContent = downPct + '% · ' + usd.format(price * downPct / 100);
-  document.getElementById('calc-total').innerHTML = usd.format(total) + '<small> /mo</small>';
-  document.getElementById('calc-pi').textContent = usd.format(pi);
-  document.getElementById('calc-tax').textContent = usd.format(tax);
-  document.getElementById('calc-ins').textContent = usd.format(ins);
-  document.getElementById('calc-pmi').textContent = usd.format(pmi);
-  document.getElementById('pmi-row').hidden = pmi === 0;
-
-  // Bar segments grow in proportion to each part of the payment
-  const split = document.getElementById('calc-split').children;
-  [pi, tax, ins, pmi].forEach((part, i) => {
-    split[i].style.flexGrow = part;
-    split[i].style.display = part > 0 ? 'block' : 'none';
-  });
-
-  paintRange(calc.price);
-  paintRange(calc.down);
-  showValue(calc.rate, rate + '%');
-}
-
-[calc.price, calc.down, calc.rate].forEach(el => el.addEventListener('input', updateCalculator));
-
-document.querySelectorAll('.toggle button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.toggle button').forEach(b => b.classList.remove('is-active'));
-    btn.classList.add('is-active');
-    calc.term = Number(btn.dataset.term);
-    updateCalculator();
-  });
-});
-
-updateCalculator();
-
-/* Affordability: the highest price where the full payment fits a 43% debt-to-income ratio */
-const MAX_DTI = 0.43;
-
-function updateAfford() {
-  const income = val('af-income');
-  const debts = val('af-debts');
-  const down = val('af-down');
-  const rate = val('af-rate');
-
-  const maxPayment = Math.max(income / 12 * MAX_DTI - debts, 0);
-  // Payment per dollar of loan, and tax + insurance per dollar of price
-  const k = monthlyPayment(1, rate, 30);
-  const t = (TAX_RATE + INS_RATE) / 12;
-  // maxPayment = (price - down) * k + price * t  ->  solve for price
-  const price = Math.max((maxPayment + down * k) / (k + t), down);
-
-  document.getElementById('af-total').textContent = usd.format(Math.round(price / 1000) * 1000);
-  document.getElementById('af-loan').textContent = usd.format(price - down);
-  document.getElementById('af-down-v').textContent = usd.format(down);
-  document.getElementById('af-pay').textContent = usd.format(maxPayment) + ' /mo';
-
-  showValue(document.getElementById('af-income'), usd.format(income));
-  showValue(document.getElementById('af-debts'), usd.format(debts) + ' /mo');
-  showValue(document.getElementById('af-down'), usd.format(down));
-  showValue(document.getElementById('af-rate'), rate + '%');
-}
-
-/* Refinance: same remaining term, new rate */
-function updateRefi() {
-  const balance = val('rf-balance');
-  const oldRate = val('rf-old-rate');
-  const newRate = val('rf-new-rate');
-  const years = val('rf-years');
-  const costs = val('rf-costs');
-
-  const oldPay = monthlyPayment(balance, oldRate, years);
-  const newPay = monthlyPayment(balance, newRate, years);
-  const savings = oldPay - newPay;
-
-  document.getElementById('rf-total').innerHTML = usd.format(Math.max(savings, 0)) + '<small> /mo</small>';
-  document.getElementById('rf-old').textContent = usd.format(oldPay);
-  document.getElementById('rf-new').textContent = usd.format(newPay);
-  document.getElementById('rf-break').textContent = savings > 0 ? Math.ceil(costs / savings) + ' months' : 'n/a';
-  document.getElementById('rf-hint').textContent = savings > 0
-    ? ''
-    : 'At these rates a refinance would not lower your payment. A HELOC may fit better.';
-
-  showValue(document.getElementById('rf-balance'), usd.format(balance));
-  showValue(document.getElementById('rf-old-rate'), oldRate + '%');
-  showValue(document.getElementById('rf-new-rate'), newRate + '%');
-  showValue(document.getElementById('rf-years'), years + ' years');
-  showValue(document.getElementById('rf-costs'), usd.format(costs));
-}
-
-/* DSCR: rent divided by the full monthly housing cost */
-function updateDscr() {
-  const rent = val('ds-rent');
-  const loan = val('ds-loan');
-  const rate = val('ds-rate');
-  const expenses = val('ds-exp');
-
-  const pi = monthlyPayment(loan, rate, 30);
-  const dscr = rent / (pi + expenses);
-  const verdict = document.getElementById('ds-verdict');
-
-  document.getElementById('ds-total').textContent = dscr.toFixed(2);
-  document.getElementById('ds-rent-v').textContent = usd.format(rent);
-  document.getElementById('ds-pi').textContent = usd.format(pi);
-  document.getElementById('ds-exp-v').textContent = usd.format(expenses);
-
-  if (dscr >= 1.25) {
-    verdict.textContent = 'Strong: the rent covers the property with room to spare';
-    verdict.className = 'verdict verdict--good';
-  } else if (dscr >= 1) {
-    verdict.textContent = 'Typical range for most DSCR programs';
-    verdict.className = 'verdict verdict--ok';
-  } else {
-    verdict.textContent = 'Below 1.0: some programs still work, let\'s talk';
-    verdict.className = 'verdict verdict--low';
+  // Links like index.html#calc-dscr open the right tab (used on the programs page)
+  if (location.hash.startsWith('#calc-')) {
+    openTab(location.hash.slice(6));
+    calcSection.scrollIntoView();
   }
 
-  showValue(document.getElementById('ds-rent'), usd.format(rent));
-  showValue(document.getElementById('ds-loan'), usd.format(loan));
-  showValue(document.getElementById('ds-rate'), rate + '%');
-  showValue(document.getElementById('ds-exp'), usd.format(expenses) + ' /mo');
+  // Rough California estimates, for illustration only
+  const TAX_RATE = 0.011;   // property tax per year, share of price
+  const INS_RATE = 0.0025;  // homeowners insurance per year, share of price
+  const PMI_RATE = 0.005;   // mortgage insurance per year, share of loan (down payment under 20%)
+  const MAX_DTI = 0.43;     // debt-to-income limit used for affordability
+  const MAX_CLTV = 0.85;    // HELOC: combined loan-to-value most lenders allow
+  let term = 30;
+
+  /* Monthly payment */
+  function updatePayment() {
+    const price = val('price');
+    const downPct = val('down');
+    const rate = val('rate');
+    const loan = price * (1 - downPct / 100);
+
+    const pi = monthlyPayment(loan, rate, term);
+    const tax = price * TAX_RATE / 12;
+    const ins = price * INS_RATE / 12;
+    const pmi = downPct < 20 ? loan * PMI_RATE / 12 : 0;
+    const total = pi + tax + ins + pmi;
+
+    document.getElementById('calc-total').innerHTML = usd.format(total) + '<small> /mo</small>';
+    document.getElementById('calc-pi').textContent = usd.format(pi);
+    document.getElementById('calc-tax').textContent = usd.format(tax);
+    document.getElementById('calc-ins').textContent = usd.format(ins);
+    document.getElementById('calc-pmi').textContent = usd.format(pmi);
+    document.getElementById('pmi-row').hidden = pmi === 0;
+
+    // Bar segments grow in proportion to each part of the payment
+    const split = document.getElementById('calc-split').children;
+    [pi, tax, ins, pmi].forEach((part, i) => {
+      split[i].style.flexGrow = part;
+      split[i].style.display = part > 0 ? 'block' : 'none';
+    });
+
+    showValue('price', usd.format(price));
+    showValue('down', downPct + '% · ' + usd.format(price * downPct / 100));
+    showValue('rate', rate + '%');
+    setApplyNumbers('payment',
+      usd.format(price) + ' home · ' + downPct + '% down · about ' + usd.format(total) + '/mo',
+      usd.format(price), usd.format(price * downPct / 100));
+  }
+
+  calcSection.querySelectorAll('.toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      calcSection.querySelectorAll('.toggle button').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      term = Number(btn.dataset.term);
+      updatePayment();
+    });
+  });
+
+  /* Affordability: the highest price where the full payment fits a 43% debt-to-income ratio */
+  function updateAfford() {
+    const income = val('af-income');
+    const debts = val('af-debts');
+    const down = val('af-down');
+    const rate = val('af-rate');
+
+    const maxPayment = Math.max(income / 12 * MAX_DTI - debts, 0);
+    // Payment per dollar of loan, and tax + insurance per dollar of price
+    const k = monthlyPayment(1, rate, 30);
+    const t = (TAX_RATE + INS_RATE) / 12;
+    // maxPayment = (price - down) * k + price * t  ->  solve for price
+    const price = Math.max((maxPayment + down * k) / (k + t), down);
+    const rounded = Math.round(price / 1000) * 1000;
+
+    document.getElementById('af-total').textContent = usd.format(rounded);
+    document.getElementById('af-loan').textContent = usd.format(price - down);
+    document.getElementById('af-down-v').textContent = usd.format(down);
+    document.getElementById('af-pay').textContent = usd.format(maxPayment) + ' /mo';
+
+    showValue('af-income', usd.format(income));
+    showValue('af-debts', usd.format(debts) + ' /mo');
+    showValue('af-down', usd.format(down));
+    showValue('af-rate', rate + '%');
+    setApplyNumbers('afford', 'Budget up to ' + usd.format(rounded) + ' · ' + usd.format(down) + ' down',
+      usd.format(rounded), usd.format(down));
+  }
+
+  /* Refinance: same remaining term, new rate */
+  function updateRefi() {
+    const balance = val('rf-balance');
+    const oldRate = val('rf-old-rate');
+    const newRate = val('rf-new-rate');
+    const years = val('rf-years');
+    const costs = val('rf-costs');
+
+    const oldPay = monthlyPayment(balance, oldRate, years);
+    const newPay = monthlyPayment(balance, newRate, years);
+    const savings = oldPay - newPay;
+
+    document.getElementById('rf-total').innerHTML = usd.format(Math.max(savings, 0)) + '<small> /mo</small>';
+    document.getElementById('rf-old').textContent = usd.format(oldPay);
+    document.getElementById('rf-new').textContent = usd.format(newPay);
+    document.getElementById('rf-break').textContent = savings > 0 ? Math.ceil(costs / savings) + ' months' : 'n/a';
+    document.getElementById('rf-hint').textContent = savings > 0
+      ? ''
+      : 'At these rates a refinance would not lower your payment. A HELOC may fit better.';
+
+    showValue('rf-balance', usd.format(balance));
+    showValue('rf-old-rate', oldRate + '%');
+    showValue('rf-new-rate', newRate + '%');
+    showValue('rf-years', years + ' years');
+    showValue('rf-costs', usd.format(costs));
+    setApplyNumbers('refi', usd.format(balance) + ' balance · ' + oldRate + '% to ' + newRate + '%',
+      '', usd.format(balance));
+  }
+
+  /* HELOC: up to 85% of the home value, minus what is still owed */
+  function updateHeloc() {
+    const home = document.getElementById('home');
+    const owed = document.getElementById('owed');
+    owed.max = home.value; // the balance can never be higher than the home value
+    const value = Number(home.value);
+    const balance = Math.min(Number(owed.value), value);
+    const available = Math.max(value * MAX_CLTV - balance, 0);
+    const kept = value - balance - available;
+    const rounded = Math.round(available / 1000) * 1000;
+
+    document.getElementById('eq-value').textContent = usd.format(rounded);
+    document.getElementById('eq-owed').style.width = balance / value * 100 + '%';
+    document.getElementById('eq-open').style.width = available / value * 100 + '%';
+    document.getElementById('eq-kept').style.width = kept / value * 100 + '%';
+
+    showValue('home', usd.format(value));
+    showValue('owed', usd.format(balance));
+    setApplyNumbers('heloc', usd.format(value) + ' home · up to ' + usd.format(rounded) + ' available',
+      usd.format(value), usd.format(balance));
+  }
+
+  /* DSCR: rent divided by the full monthly housing cost */
+  function updateDscr() {
+    const rent = val('ds-rent');
+    const loan = val('ds-loan');
+    const rate = val('ds-rate');
+    const expenses = val('ds-exp');
+
+    const pi = monthlyPayment(loan, rate, 30);
+    const dscr = rent / (pi + expenses);
+    const verdict = document.getElementById('ds-verdict');
+
+    document.getElementById('ds-total').textContent = dscr.toFixed(2);
+    document.getElementById('ds-rent-v').textContent = usd.format(rent);
+    document.getElementById('ds-pi').textContent = usd.format(pi);
+    document.getElementById('ds-exp-v').textContent = usd.format(expenses);
+
+    if (dscr >= 1.25) {
+      verdict.textContent = 'Strong: the rent covers the property with room to spare';
+      verdict.className = 'verdict verdict--good';
+    } else if (dscr >= 1) {
+      verdict.textContent = 'Typical range for most DSCR programs';
+      verdict.className = 'verdict verdict--ok';
+    } else {
+      verdict.textContent = 'Below 1.0: some programs still work, let\'s talk';
+      verdict.className = 'verdict verdict--low';
+    }
+
+    showValue('ds-rent', usd.format(rent));
+    showValue('ds-loan', usd.format(loan));
+    showValue('ds-rate', rate + '%');
+    showValue('ds-exp', usd.format(expenses) + ' /mo');
+    setApplyNumbers('dscr', 'Rent ' + usd.format(rent) + ' · loan ' + usd.format(loan) + ' · DSCR ' + dscr.toFixed(2),
+      '', usd.format(rent));
+  }
+
+  const updaters = { payment: updatePayment, afford: updateAfford, refi: updateRefi, heloc: updateHeloc, dscr: updateDscr };
+  Object.keys(updaters).forEach(name => {
+    calcSection.querySelectorAll('[data-panel="' + name + '"] input').forEach(el => el.addEventListener('input', updaters[name]));
+    updaters[name]();
+  });
 }
 
-document.querySelectorAll('[data-panel="afford"] input').forEach(el => el.addEventListener('input', updateAfford));
-document.querySelectorAll('[data-panel="refi"] input').forEach(el => el.addEventListener('input', updateRefi));
-document.querySelectorAll('[data-panel="dscr"] input').forEach(el => el.addEventListener('input', updateDscr));
-updateAfford();
-updateRefi();
-updateDscr();
+/* ---------- 5. Apply form ---------- */
+// Every Apply button has data-apply="<context>". It opens the same form,
+// but the title, text, selected goal and field labels follow that context.
+const CONTEXTS = {
+  general: { tag: 'Free consultation', title: 'Let\'s build your plan.', text: 'Three short steps, about two minutes. No documents at this stage. Kirill reads every application himself and calls you back.' },
+  residential: { tag: 'Residential mortgage', title: 'Let\'s find the right home loan.', text: 'Conventional, FHA, VA, Jumbo, ITIN or bank statement. Tell us about your situation and we compare the options for you.', goal: 'buy' },
+  investment: { tag: 'Investment property', title: 'Let\'s make the numbers work.', text: 'DSCR, hard money, bridge or fix and flip. Many programs qualify you on the property, not on your tax return.', goal: 'invest' },
+  commercial: { tag: 'Commercial real estate', title: 'Let\'s finance your next building.', text: 'Multifamily, office, retail or ground-up construction. Share the basics and we look for the right lender.', goal: 'commercial' },
+  business: { tag: 'Business financing', title: 'Let\'s fund your next move.', text: 'SBA, term loans, working capital or a line of credit. Tell us what the money is for.', goal: 'business' },
+  equipment: { tag: 'Equipment & asset-based', title: 'Let\'s put your assets to work.', text: 'Equipment loans, leasing or invoice factoring. The asset itself often does most of the work.', goal: 'business' },
+  practice: { tag: 'Professional practice', title: 'Let\'s grow your practice.', text: 'Buying, starting or expanding a practice. Financing built around how professionals actually earn.', goal: 'business' },
+  heloc: { tag: 'HELOC · our main focus', title: 'Let\'s unlock your equity.', text: 'Keep your first mortgage and its rate. We check how much of your equity you could access.', goal: 'heloc' },
+  payment: { tag: 'From the payment calculator', title: 'Let\'s turn this into a real quote.', text: 'We take your numbers and check them against live programs for your situation.', goal: 'buy' },
+  afford: { tag: 'From the affordability calculator', title: 'Let\'s turn this budget into a pre-approval.', text: 'A pre-approval shows sellers you are serious. We start with the numbers you just entered.', goal: 'buy' },
+  refi: { tag: 'From the refinance calculator', title: 'Let\'s check your refinance.', text: 'We compare a new loan, a cash-out refinance and a HELOC, and show you which one actually saves money.', goal: 'refi' },
+  dscr: { tag: 'From the DSCR calculator', title: 'Let\'s price this rental.', text: 'DSCR programs qualify you on the rent. We match your numbers with lenders who fit them.', goal: 'invest' },
+  contact: { tag: 'Contact', title: 'Send us a message.', text: '', goal: '' }
+};
 
-/* ---------- 4. HELOC equity estimate ---------- */
-const MAX_CLTV = 0.85; // lenders usually allow up to 85% combined loan-to-value
+// Step 2 labels per goal: [first field, second field, first placeholder, second placeholder]
+const GOAL_FIELDS = {
+  buy: ['Home price', 'Down payment', '$850,000', '$170,000'],
+  refi: ['Home value', 'Loan balance', '$900,000', '$520,000'],
+  heloc: ['Home value', 'Mortgage balance', '$900,000', '$420,000'],
+  invest: ['Purchase price', 'Expected monthly rent', '$650,000', '$4,500'],
+  commercial: ['Property value', 'Loan amount needed', '$2,500,000', '$1,800,000'],
+  business: ['Amount needed', 'Annual revenue', '$250,000', '$1,200,000']
+};
 
-const home = document.getElementById('home');
-const owed = document.getElementById('owed');
+const GOALS = [
+  ['buy', 'Buy a home', 'home'],
+  ['refi', 'Refinance', 'calc'],
+  ['heloc', 'Cash from my equity', 'equity'],
+  ['invest', 'Investment property', 'invest'],
+  ['commercial', 'Commercial property', 'tower'],
+  ['business', 'Business financing', 'case']
+];
 
-function updateEquity() {
-  // The balance can never be higher than the home value
-  owed.max = home.value;
-  const value = Number(home.value);
-  const balance = Math.min(Number(owed.value), value);
-  const available = Math.max(value * MAX_CLTV - balance, 0);
-  const kept = value - balance - available;
+function formHTML() {
+  const tiles = GOALS.map(g =>
+    '<label class="tile"><input type="radio" name="goal" value="' + g[0] + '"><span>' + icon(g[2]) + g[1] + '</span></label>'
+  ).join('');
 
-  document.getElementById('home-out').textContent = usd.format(value);
-  document.getElementById('owed-out').textContent = usd.format(balance);
-  document.getElementById('eq-value').textContent = usd.format(Math.round(available / 1000) * 1000);
+  return '' +
+    '<div class="form__progress" aria-hidden="true"><i class="js-progress"></i></div>' +
+    '<p class="form__count js-count">Step 1 of 3</p>' +
+    '<input type="hidden" name="source">' +
 
-  document.getElementById('eq-owed').style.width = balance / value * 100 + '%';
-  document.getElementById('eq-open').style.width = available / value * 100 + '%';
-  document.getElementById('eq-kept').style.width = kept / value * 100 + '%';
+    '<fieldset class="step is-active" data-step="1">' +
+      '<legend>What are you looking to do?</legend>' +
+      '<div class="tiles">' + tiles + '</div>' +
+      '<label class="input"><span>City</span><input type="text" name="city" placeholder="Los Angeles, CA" autocomplete="address-level2"></label>' +
+    '</fieldset>' +
 
-  paintRange(home);
-  paintRange(owed);
+    '<fieldset class="step" data-step="2">' +
+      '<legend>A few rough numbers</legend>' +
+      '<div class="input-row">' +
+        '<label class="input"><span class="js-label1">Home price</span><input type="text" name="amount1" inputmode="numeric"></label>' +
+        '<label class="input"><span class="js-label2">Down payment</span><input type="text" name="amount2" inputmode="numeric"></label>' +
+      '</div>' +
+      '<p class="chips-label">Credit score, roughly</p>' +
+      '<div class="chips">' +
+        ['760+', '700 to 759', '640 to 699', 'Below 640', 'Not sure'].map(s =>
+          '<label class="chip"><input type="radio" name="score" value="' + s + '"><span>' + s + '</span></label>').join('') +
+      '</div>' +
+    '</fieldset>' +
+
+    '<fieldset class="step" data-step="3">' +
+      '<legend>Where can Kirill reach you?</legend>' +
+      '<label class="input"><span>Full name</span><input type="text" name="name" required autocomplete="name"></label>' +
+      '<div class="input-row">' +
+        '<label class="input"><span>Phone</span><input type="tel" name="phone" required autocomplete="tel"></label>' +
+        '<label class="input"><span>Email</span><input type="email" name="email" required autocomplete="email"></label>' +
+      '</div>' +
+      '<p class="chips-label">Best time to call</p>' +
+      '<div class="chips">' +
+        ['Morning', 'Afternoon', 'Evening'].map(t =>
+          '<label class="chip"><input type="radio" name="time" value="' + t + '"><span>' + t + '</span></label>').join('') +
+      '</div>' +
+    '</fieldset>' +
+
+    '<div class="done js-done" hidden>' +
+      '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg>' +
+      '<h3 class="js-done-title">Thank you. Kirill will call you.</h3>' +
+      '<p>Demo version: on the live site this application goes straight to Kirill\'s inbox, with the page and button it came from.</p>' +
+    '</div>' +
+
+    '<p class="form__error js-error" role="alert"></p>' +
+    '<div class="form__nav js-nav">' +
+      '<button type="button" class="btn btn--ghost js-back" hidden>&larr; Back</button>' +
+      '<button type="button" class="btn btn--gold js-next">Continue ' + icon('arrow') + '</button>' +
+    '</div>';
 }
 
-[home, owed].forEach(el => el.addEventListener('input', updateEquity));
-updateEquity();
+// Wire up one form. Returns a function that resets it for a new context.
+function initApplyForm(form) {
+  form.innerHTML = formHTML();
+  const steps = form.querySelectorAll('.step');
+  const next = form.querySelector('.js-next');
+  const back = form.querySelector('.js-back');
+  const error = form.querySelector('.js-error');
+  let current = 0;
 
-/* ---------- 5. Reveal on scroll ---------- */
-const observer = new IntersectionObserver(entries => {
+  function showStep(index) {
+    current = index;
+    steps.forEach((step, i) => step.classList.toggle('is-active', i === index));
+    form.querySelector('.js-progress').style.width = (index + 1) / steps.length * 100 + '%';
+    form.querySelector('.js-count').textContent = 'Step ' + (index + 1) + ' of ' + steps.length;
+    back.hidden = index === 0;
+    next.innerHTML = (index === steps.length - 1 ? 'Send my application ' : 'Continue ') + icon('arrow');
+    error.textContent = '';
+  }
+
+  // Field labels follow the chosen goal
+  function updateLabels() {
+    const goal = form.querySelector('input[name="goal"]:checked');
+    const fields = GOAL_FIELDS[goal ? goal.value : 'buy'];
+    form.querySelector('.js-label1').textContent = fields[0];
+    form.querySelector('.js-label2').textContent = fields[1];
+    form.amount1.placeholder = fields[2];
+    form.amount2.placeholder = fields[3];
+  }
+
+  function stepIsValid(step) {
+    if (step.dataset.step === '1' && !form.querySelector('input[name="goal"]:checked')) {
+      error.textContent = 'Please choose what you are looking to do.';
+      return false;
+    }
+    let valid = true;
+    step.querySelectorAll('input[required]').forEach(input => {
+      const ok = input.checkValidity() && input.value.trim() !== '';
+      input.classList.toggle('is-invalid', !ok);
+      if (!ok) valid = false;
+    });
+    if (!valid) error.textContent = 'Please fill in your name, phone and a valid email.';
+    return valid;
+  }
+
+  next.addEventListener('click', () => {
+    if (!stepIsValid(steps[current])) return;
+    if (current < steps.length - 1) {
+      showStep(current + 1);
+      return;
+    }
+    // Demo: nothing is sent. On the live site a PHP script emails the lead to Kirill.
+    steps.forEach(step => step.classList.remove('is-active'));
+    form.querySelector('.js-nav').hidden = true;
+    form.querySelector('.js-count').hidden = true;
+    form.querySelector('.js-progress').style.width = '100%';
+    form.querySelector('.js-done-title').textContent = 'Thank you, ' + form.name.value.trim().split(' ')[0] + '. Kirill will call you.';
+    form.querySelector('.js-done').hidden = false;
+  });
+
+  back.addEventListener('click', () => showStep(current - 1));
+  form.addEventListener('input', e => e.target.classList.remove('is-invalid'));
+  form.addEventListener('change', e => { if (e.target.name === 'goal') updateLabels(); });
+
+  // Reset the form for a context: preselect the goal, prefill numbers from a calculator
+  return function setContext(key, amount1, amount2) {
+    form.reset();
+    form.querySelector('.js-done').hidden = true;
+    form.querySelector('.js-nav').hidden = false;
+    form.querySelector('.js-count').hidden = false;
+    form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+    const goal = CONTEXTS[key] && CONTEXTS[key].goal;
+    if (goal) form.querySelector('input[name="goal"][value="' + goal + '"]').checked = true;
+    form.source.value = key + ' · ' + (location.pathname.split('/').pop() || 'index.html');
+    updateLabels();
+    if (amount1) form.amount1.value = amount1;
+    if (amount2) form.amount2.value = amount2;
+    showStep(0);
+  };
+}
+
+// Dialog markup, created once per page
+function buildDialog() {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'apply-dialog';
+  dialog.setAttribute('aria-labelledby', 'apply-title');
+  dialog.innerHTML =
+    '<button type="button" class="apply-dialog__close" aria-label="Close">&times;</button>' +
+    '<aside class="apply-side">' +
+      '<span class="label label--left js-ctx-tag"></span>' +
+      '<h2 class="apply-side__title" id="apply-title"></h2>' +
+      '<p class="apply-side__text js-ctx-text"></p>' +
+      '<p class="apply-side__numbers js-ctx-numbers" hidden><b>Your numbers</b><span></span></p>' +
+      '<ul class="apply-side__trust">' +
+        '<li>' + icon('shield') + 'Licensed in California · NMLS #2851276</li>' +
+        '<li>' + icon('doc') + 'No documents needed to start</li>' +
+        '<li>' + icon('chat') + 'English · Русский · Українська</li>' +
+      '</ul>' +
+      '<svg class="mark" viewBox="0 0 120 124" aria-hidden="true"><path class="mark__roof" d="M60 6 104 62H90L60 24 30 62H16Z"/><path class="mark__v" d="M8 70H30L60 100 90 70H112L60 122Z"/><path class="mark__spark" d="M60 52 68 64 60 76 52 64Z"/></svg>' +
+    '</aside>' +
+    '<form class="apply-form" novalidate></form>';
+  document.body.appendChild(dialog);
+  return dialog;
+}
+
+const dialog = buildDialog();
+const setDialogContext = initApplyForm(dialog.querySelector('form'));
+
+function openApply(key, numbers, amount1, amount2) {
+  const ctx = CONTEXTS[key] || CONTEXTS.general;
+  dialog.querySelector('.js-ctx-tag').textContent = ctx.tag;
+  dialog.querySelector('#apply-title').textContent = ctx.title;
+  dialog.querySelector('.js-ctx-text').textContent = ctx.text;
+  const box = dialog.querySelector('.js-ctx-numbers');
+  box.hidden = !numbers;
+  box.querySelector('span').textContent = numbers || '';
+  setDialogContext(key, amount1, amount2);
+  dialog.showModal();
+  document.documentElement.style.overflow = 'hidden';
+}
+
+dialog.querySelector('.apply-dialog__close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); }); // click on the backdrop
+dialog.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-apply]');
+  if (!btn) return;
+  e.preventDefault();
+  openApply(btn.dataset.apply, btn.dataset.numbers, btn.dataset.amount1, btn.dataset.amount2);
+});
+
+// Inline form (contact page): same form, no dialog
+document.querySelectorAll('.apply-form[data-inline]').forEach(form => {
+  initApplyForm(form)(form.dataset.inline);
+});
+
+/* ---------- 6. Programs page: scroll spy ---------- */
+const subnav = document.querySelector('.subnav__inner');
+if (subnav) {
+  const links = subnav.querySelectorAll('a');
+  // A section counts as current when it crosses the middle of the screen
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      links.forEach(link => {
+        const on = link.hash === '#' + entry.target.id;
+        link.classList.toggle('is-current', on);
+        if (on) subnav.scrollTo({ left: link.offsetLeft - 24, behavior: 'smooth' });
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.program').forEach(section => spy.observe(section));
+}
+
+/* ---------- 7. Reveal on scroll ---------- */
+const revealer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('is-in');
-      observer.unobserve(entry.target);
+      revealer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.35 });
+}, { threshold: 0.2 });
 
-document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+document.querySelectorAll('[data-reveal]').forEach(el => revealer.observe(el));
 
-/* ---------- 6. Multi-step application form ---------- */
-const form = document.getElementById('form');
-const steps = form.querySelectorAll('.step');
-const nextBtn = document.getElementById('next');
-const backBtn = document.getElementById('back');
-const errorBox = document.getElementById('form-error');
-let current = 0;
+/* ---------- 8. Floating Apply button ---------- */
+// Shown once the first screen is scrolled past, hidden while a form is on screen
+const floatBtn = document.querySelector('.float-apply');
+const firstScreen = document.querySelector('.hero, .page-hero');
+if (floatBtn && firstScreen) {
+  let pastHero = false;
+  let formInView = false;
+  const update = () => floatBtn.classList.toggle('is-visible', pastHero && !formInView);
 
-function showStep(index) {
-  steps.forEach((step, i) => step.classList.toggle('is-active', i === index));
-  document.getElementById('progress').style.width = (index + 1) / steps.length * 100 + '%';
-  document.getElementById('step-count').textContent = 'Step ' + (index + 1) + ' of ' + steps.length;
-  backBtn.hidden = index === 0;
-  nextBtn.innerHTML = index === steps.length - 1
-    ? 'Send my application <span aria-hidden="true">→</span>'
-    : 'Continue <span aria-hidden="true">→</span>';
-  errorBox.textContent = '';
-}
+  new IntersectionObserver(([entry]) => { pastHero = !entry.isIntersecting; update(); }).observe(firstScreen);
 
-// Check the required fields of the current step only
-function stepIsValid(step) {
-  let valid = true;
-
-  if (step.dataset.step === '1' && !form.querySelector('input[name="goal"]:checked')) {
-    errorBox.textContent = 'Please choose what you are looking to do.';
-    return false;
+  const inlineForm = document.querySelector('.apply-form[data-inline]');
+  if (inlineForm) {
+    new IntersectionObserver(([entry]) => { formInView = entry.isIntersecting; update(); }, { threshold: 0.15 }).observe(inlineForm);
   }
-
-  step.querySelectorAll('input[required]:not([type="radio"])').forEach(input => {
-    const ok = input.checkValidity() && input.value.trim() !== '';
-    input.classList.toggle('is-invalid', !ok);
-    if (!ok) valid = false;
-  });
-
-  if (!valid) errorBox.textContent = 'Please fill in your name, phone and a valid email.';
-  return valid;
 }
-
-nextBtn.addEventListener('click', () => {
-  if (!stepIsValid(steps[current])) return;
-
-  if (current < steps.length - 1) {
-    current++;
-    showStep(current);
-    return;
-  }
-
-  // Demo: no sending, just show the success state
-  steps.forEach(step => step.classList.remove('is-active'));
-  document.getElementById('form-nav').hidden = true;
-  document.getElementById('step-count').hidden = true;
-  document.getElementById('progress').style.width = '100%';
-  errorBox.textContent = '';
-  document.getElementById('done').hidden = false;
-});
-
-backBtn.addEventListener('click', () => {
-  if (current > 0) {
-    current--;
-    showStep(current);
-  }
-});
-
-form.addEventListener('input', e => e.target.classList.remove('is-invalid'));
-
-/* ---------- 7. Floating Apply button ---------- */
-// Visible once the first screen is scrolled past, hidden while the form is on screen
-const floatBtn = document.getElementById('float-apply');
-let pastHero = false;
-let formInView = false;
-
-function updateFloat() {
-  floatBtn.classList.toggle('is-visible', pastHero && !formInView);
-}
-
-new IntersectionObserver(([entry]) => {
-  pastHero = !entry.isIntersecting;
-  updateFloat();
-}).observe(document.querySelector('.hero'));
-
-new IntersectionObserver(([entry]) => {
-  formInView = entry.isIntersecting;
-  updateFloat();
-}, { threshold: 0.15 }).observe(document.getElementById('apply'));
