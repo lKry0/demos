@@ -21,9 +21,10 @@ function icon(name) {
 
 // Logo mark, the same paths as in the HTML
 const MARK_SVG = '<svg class="mark" viewBox="0 0 120 124" aria-hidden="true">' +
-  '<path class="mark__roof" d="M60 6 104 62H90L60 24 30 62H16Z"/>' +
-  '<path class="mark__v" d="M8 70H30L60 100 90 70H112L60 122Z"/>' +
-  '<path class="mark__spark" d="M60 52 68 64 60 76 52 64Z"/></svg>';
+  '<path class="mark__compass" d="M60 6 92.4 66 84.4 74.1 60 29 35.6 74.1 27.6 66ZM18.9 82.1 23.4 86.6 4.6 108.5ZM101.1 82.1 96.6 86.6 115.4 108.5Z"/>' +
+  '<path class="mark__square" d="M5.6 65.6 23.9 65.6 60 101.7 96.1 65.6 114.4 65.6 60 120Z"/>' +
+  '<path class="mark__eye" fill-rule="evenodd" d="M45.4 66.7Q60 51 74.6 66.7Q60 82.4 45.4 66.7ZM49 66.7Q60 55.8 71 66.7Q60 77.5 49 66.7ZM54.56 66.7a5.44 5.44 0 1 0 10.88 0a5.44 5.44 0 1 0 -10.88 0ZM57.8 66.7a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM44.3 62Q60 44.2 75.7 62Q60 48.4 44.3 62Z"/>' +
+  '</svg>';
 
 // Paint the filled part of a range slider
 function paintRange(input) {
@@ -105,11 +106,18 @@ dots.forEach((dot, i) => {
 // The walls make it look like one solid piece of metal, even when it turns sideways.
 const emblem = document.getElementById('emblem');
 if (emblem) {
-  // Same points as the three paths of the mark (viewBox 0 0 120 124)
+  // Outlines of the mark parts (viewBox 0 0 120 124): compass top, its two tips, the square,
+  // then the eye: lids, inner lid line, brow, iris, pupil
   const SHAPES = [
-    { part: 'roof', points: [[60, 6], [104, 62], [90, 62], [60, 24], [30, 62], [16, 62]] },
-    { part: 'v', points: [[8, 70], [30, 70], [60, 100], [90, 70], [112, 70], [60, 122]] },
-    { part: 'spark', points: [[60, 52], [68, 64], [60, 76], [52, 64]] }
+    { part: 'compass', points: [[60, 6], [92.4, 66], [84.4, 74.1], [60, 29], [35.6, 74.1], [27.6, 66]] },
+    { part: 'compass', points: [[18.9, 82.1], [23.4, 86.6], [4.6, 108.5]] },
+    { part: 'compass', points: [[101.1, 82.1], [96.6, 86.6], [115.4, 108.5]] },
+    { part: 'square', points: [[5.6, 65.6], [23.9, 65.6], [60, 101.7], [96.1, 65.6], [114.4, 65.6], [60, 120]] },
+    { part: 'eye', points: [[45.4, 66.7], [49, 63.2], [52.7, 60.8], [56.3, 59.3], [60, 58.8], [63.7, 59.3], [67.3, 60.8], [71, 63.2], [74.6, 66.7], [71, 70.1], [67.3, 72.6], [63.7, 74], [60, 74.5], [56.3, 74], [52.7, 72.6], [49, 70.1]] },
+    { part: 'eye', points: [[49, 66.7], [52.7, 63.6], [56.3, 61.8], [60, 61.2], [63.7, 61.8], [67.3, 63.6], [71, 66.7], [67.3, 69.7], [63.7, 71.5], [60, 72.1], [56.3, 71.5], [52.7, 69.7]] },
+    { part: 'eye', points: [[44.3, 62], [48.2, 58.1], [52.2, 55.3], [56.1, 53.6], [60, 53.1], [63.9, 53.6], [67.8, 55.3], [71.8, 58.1], [75.7, 62], [71.8, 59], [67.8, 56.9], [63.9, 55.6], [60, 55.2], [56.1, 55.6], [52.2, 56.9], [48.2, 59]] },
+    { part: 'eye', points: [[65.4, 66.7], [64.9, 69], [63.4, 70.9], [61.2, 72], [58.8, 72], [56.6, 70.9], [55.1, 69], [54.6, 66.7], [55.1, 64.3], [56.6, 62.4], [58.8, 61.4], [61.2, 61.4], [63.4, 62.4], [64.9, 64.3]] },
+    { part: 'eye', points: [[62.2, 66.7], [61.6, 68.2], [60, 68.9], [58.4, 68.2], [57.8, 66.7], [58.4, 65.1], [60, 64.5], [61.6, 65.1]] }
   ];
   const front = emblem.querySelector('svg');
   const back = front.cloneNode(true);

@@ -130,10 +130,11 @@ button { font: inherit; cursor: pointer; color: inherit; }
 
 /* ---------- 3. Brand (logo) ---------- */
 .mark { width: 44px; height: auto; overflow: visible; }
-.mark__roof { fill: var(--text); }
-.mark__v { fill: url(#g-gold); }
-.mark__spark { fill: var(--gold-light); }
-.on-light .mark__roof { fill: var(--navy-text); }
+.mark__compass { fill: var(--text); }
+.mark__square { fill: url(#g-gold); }
+.mark__eye { fill: var(--gold-light); }
+.on-light .mark__compass { fill: var(--navy-text); }
+.on-light .mark__eye { fill: var(--gold-dark); }
 
 .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; }
 .brand .mark { width: 38px; }
@@ -316,17 +317,17 @@ button { font: inherit; cursor: pointer; color: inherit; }
 }
 .emblem__layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 /* Inner layers form the thickness of the metal */
-.emblem__layer .mark__roof { fill: #2B4A7A; }
-.emblem__layer .mark__v, .emblem__layer .mark__spark { fill: #7E5E24; }
-.emblem__layer.is-face .mark__roof { fill: url(#g-ivory); }
-.emblem__layer.is-face .mark__v { fill: url(#g-gold-live); }
-.emblem__layer.is-face .mark__spark { fill: url(#g-spark); }
+.emblem__layer .mark__compass { fill: #2B4A7A; }
+.emblem__layer .mark__square, .emblem__layer .mark__eye { fill: #7E5E24; }
+.emblem__layer.is-face .mark__compass { fill: url(#g-ivory); }
+.emblem__layer.is-face .mark__square { fill: url(#g-gold-live); }
+.emblem__layer.is-face .mark__eye { fill: url(#g-spark); }
 /* Side walls along every edge of the mark (built in JS), so the metal looks solid at any angle.
    The gradient runs through the thickness: light edges, darker middle. */
 .emblem__wall { position: absolute; left: 0; top: 0; display: block; }
-.emblem__wall--roof { background: linear-gradient(#E4E9F1, #8A99B2 50%, #E4E9F1); }
-.emblem__wall--v { background: linear-gradient(#EBCB82, #9A7430 50%, #EBCB82); }
-.emblem__wall--spark { background: linear-gradient(#FFF0C2, #C79E4C 50%, #FFF0C2); }
+.emblem__wall--compass { background: linear-gradient(#E4E9F1, #8A99B2 50%, #E4E9F1); }
+.emblem__wall--square { background: linear-gradient(#EBCB82, #9A7430 50%, #EBCB82); }
+.emblem__wall--eye { background: linear-gradient(#FFF0C2, #C79E4C 50%, #FFF0C2); }
 
 .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(212, 175, 94, .26); transform: rotateX(76deg); }
 .ring--1 { inset: 12%; }
@@ -801,7 +802,7 @@ a.contact-item:hover { border-color: rgba(212, 175, 94, .5); transform: translat
 .board__panel--dark { background: radial-gradient(70% 70% at 50% 40%, rgba(212, 175, 94, .12), transparent 70%), var(--bg); }
 .board__panel--light { background: var(--ivory); color: var(--navy-text); }
 .board__panel--gold { background: var(--gold); color: var(--ink); min-height: 180px; }
-.board__panel--gold .mark__roof, .board__panel--gold .mark__v, .board__panel--gold .mark__spark { fill: var(--ink); }
+.board__panel--gold .mark__compass, .board__panel--gold .mark__square, .board__panel--gold .mark__eye { fill: var(--ink); }
 .board__tag { position: absolute; left: 18px; top: 16px; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; opacity: .55; }
 .board__stack { display: grid; gap: 18px; }
 
