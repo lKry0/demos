@@ -545,8 +545,10 @@ input[type="range"]:focus-visible { outline: 2px solid var(--gold); outline-offs
 .apply-dialog[open] { display: grid; grid-template-columns: .82fr 1.18fr; animation: dialogIn .45s var(--ease); }
 .apply-dialog::backdrop { background: rgba(3, 9, 22, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 @keyframes dialogIn { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
-.apply-dialog__close { position: absolute; top: 14px; right: 14px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .06); font-size: 22px; line-height: 1; color: var(--muted); transition: background .2s, color .2s; }
+.apply-dialog__close { position: absolute; top: 22px; right: 22px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .06); font-size: 22px; line-height: 1; color: var(--muted); transition: background .2s, color .2s; }
 .apply-dialog__close:hover { background: rgba(255, 255, 255, .12); color: var(--text); }
+/* The progress bar is level with the close button and stops before it */
+.apply-dialog .form__progress { margin-right: 50px; }
 .apply-dialog .apply-form { border: 0; border-radius: 0; box-shadow: none; overflow-y: auto; max-height: calc(100dvh - 34px); }
 
 /* Context side: text changes with the button that opened the form */
@@ -964,6 +966,8 @@ a.contact-item:hover { border-color: rgba(212, 175, 94, .5); transform: translat
   .apply-side__trust, .apply-side .mark { display: none; }
   .apply-side__numbers { margin-top: 14px; }
   .apply-dialog .apply-form { max-height: none; min-height: 0; }
+  .apply-dialog__close { top: 14px; right: 14px; }
+  .apply-dialog .form__progress { margin-right: 0; }
 
   .page-hero { padding: 70px 0 60px; }
   .page-hero__mark { display: none; }
