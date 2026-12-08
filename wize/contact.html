@@ -15,6 +15,9 @@
   <meta property="og:image" content="https://lkry0.github.io/demos/wize/og.jpg">
   <meta property="og:url" content="https://lkry0.github.io/demos/wize/contact.html">
 
+  <!-- Page transition: arriving from another page of the site, keep the screen covered until the curtain lifts -->
+  <script>try { if (sessionStorage.getItem("wize-phrase") !== null) document.documentElement.classList.add("is-entering"); } catch (e) {}</script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">

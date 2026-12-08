@@ -243,17 +243,29 @@ button { font: inherit; cursor: pointer; color: inherit; }
   bottom: 0;
   height: 55%;
   z-index: -1;
-  background-image:
-    linear-gradient(rgba(212, 175, 94, .22) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(212, 175, 94, .22) 1px, transparent 1px);
-  background-size: 72px 72px;
+  overflow: hidden;
   transform: perspective(520px) rotateX(68deg);
   transform-origin: 50% 100%;
-  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 80%);
-  mask-image: linear-gradient(to top, #000 10%, transparent 80%);
-  animation: floor 3.2s linear infinite;
+  -webkit-mask-image: linear-gradient(to top, #000 5%, transparent 70%);
+  mask-image: linear-gradient(to top, #000 5%, transparent 70%);
 }
-@keyframes floor { to { background-position: 0 72px, 0 0; } }
+/* The grid moves with transform (drawn by the GPU) instead of background-position,
+   so it glides smoothly. It is one cell taller than the floor and loops after one cell. */
+.hero__floor::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -72px;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(212, 175, 94, .2) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(212, 175, 94, .2) 1.5px, transparent 1.5px);
+  background-size: 72px 72px;
+  will-change: transform;
+  animation: floor 7s linear infinite;
+}
+@keyframes floor { to { transform: translateY(72px); } }
 .hero__grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: center; }
 
 /* Phrase slider: all slides share one grid cell, so the height never jumps */
@@ -309,6 +321,12 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .emblem__layer.is-face .mark__roof { fill: url(#g-ivory); }
 .emblem__layer.is-face .mark__v { fill: url(#g-gold-live); }
 .emblem__layer.is-face .mark__spark { fill: url(#g-spark); }
+/* Side walls along every edge of the mark (built in JS), so the metal looks solid at any angle.
+   The gradient runs through the thickness: light edges, darker middle. */
+.emblem__wall { position: absolute; left: 0; top: 0; display: block; }
+.emblem__wall--roof { background: linear-gradient(#E4E9F1, #8A99B2 50%, #E4E9F1); }
+.emblem__wall--v { background: linear-gradient(#EBCB82, #9A7430 50%, #EBCB82); }
+.emblem__wall--spark { background: linear-gradient(#FFF0C2, #C79E4C 50%, #FFF0C2); }
 
 .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(212, 175, 94, .26); transform: rotateX(76deg); }
 .ring--1 { inset: 12%; }
@@ -1015,3 +1033,34 @@ a.contact-item:hover { border-color: rgba(212, 175, 94, .5); transform: translat
 /* Grid children may shrink below their content (wide tables, long emails) */
 .program__head > *, .contact-grid > *, .contact-item > * { min-width: 0; }
 .contact-item b { overflow-wrap: anywhere; }
+
+/* ---------- 15. Page transition curtain ---------- */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(45% 45% at 50% 50%, rgba(212, 175, 94, .16), transparent 70%), var(--ink);
+  clip-path: inset(100% 0 0 0);
+  pointer-events: none;
+  transition: clip-path .75s var(--ease);
+}
+.curtain.is-covering { clip-path: inset(0 0 0 0); pointer-events: auto; }
+.curtain.is-lifting { clip-path: inset(0 0 100% 0); }
+.curtain.no-anim, .curtain.no-anim * { transition: none !important; }
+
+.curtain__inner { display: grid; justify-items: center; gap: 30px; text-align: center; transition: transform .7s var(--ease), opacity .5s; }
+.curtain.is-lifting .curtain__inner { transform: translateY(-60px); opacity: 0; }
+.curtain .mark { width: 96px; filter: drop-shadow(0 10px 30px rgba(212, 175, 94, .35)); opacity: 0; transform: perspective(500px) rotateY(-100deg) scale(.8); transition: transform 1s var(--ease), opacity .4s; }
+.curtain.is-shown .mark { opacity: 1; transform: none; }
+.curtain__phrase { font-size: clamp(28px, 4.6vw, 60px); font-weight: 700; line-height: 1.04; letter-spacing: -.035em; }
+.curtain.is-shown .slide__line > span { transform: none; }
+.curtain__bar { position: relative; width: 140px; height: 2px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.curtain__bar::after { content: ""; position: absolute; inset: 0; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .9s ease; }
+.curtain.is-shown .curtain__bar::after { transform: scaleX(1); }
+
+/* Covers the next page until main.js puts the curtain in place. Falls away by itself if the script ever fails. */
+html.is-entering::before { content: ""; position: fixed; inset: 0; z-index: 299; background: var(--ink); animation: enterFallback .3s 2.5s forwards; }
+@keyframes enterFallback { to { opacity: 0; visibility: hidden; } }

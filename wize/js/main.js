@@ -8,6 +8,7 @@
    6. Programs page: scroll spy
    7. Reveal on scroll
    8. Floating Apply button
+   9. Page transitions: curtain with the logo and a random hero phrase
    Each block checks that its elements exist, so one file works on every page.
    ========================================================= */
 
@@ -17,6 +18,12 @@ const ICONS = 'img/icons.svg';
 function icon(name) {
   return '<svg class="icon" aria-hidden="true"><use href="' + ICONS + '#i-' + name + '"/></svg>';
 }
+
+// Logo mark, the same paths as in the HTML
+const MARK_SVG = '<svg class="mark" viewBox="0 0 120 124" aria-hidden="true">' +
+  '<path class="mark__roof" d="M60 6 104 62H90L60 24 30 62H16Z"/>' +
+  '<path class="mark__v" d="M8 70H30L60 100 90 70H112L60 122Z"/>' +
+  '<path class="mark__spark" d="M60 52 68 64 60 76 52 64Z"/></svg>';
 
 // Paint the filled part of a range slider
 function paintRange(input) {
@@ -94,21 +101,64 @@ dots.forEach((dot, i) => {
   dot.querySelector('i').addEventListener('animationend', () => goToSlide((i + 1) % slides.length));
 });
 
-// 3D emblem: the logo mark is copied into thin layers, which gives the metal its thickness
+// 3D emblem: a front and a back face of the logo mark, joined by thin walls along every edge.
+// The walls make it look like one solid piece of metal, even when it turns sideways.
 const emblem = document.getElementById('emblem');
 if (emblem) {
-  const source = emblem.querySelector('svg');
-  const LAYERS = 16;
-  const GAP = 1.1; // px between layers
-  source.remove();
+  // Same points as the three paths of the mark (viewBox 0 0 120 124)
+  const SHAPES = [
+    { part: 'roof', points: [[60, 6], [104, 62], [90, 62], [60, 24], [30, 62], [16, 62]] },
+    { part: 'v', points: [[8, 70], [30, 70], [60, 100], [90, 70], [112, 70], [60, 122]] },
+    { part: 'spark', points: [[60, 52], [68, 64], [60, 76], [52, 64]] }
+  ];
+  const front = emblem.querySelector('svg');
+  const back = front.cloneNode(true);
+  front.classList.add('emblem__layer', 'is-face');
+  back.classList.add('emblem__layer', 'is-face');
+  emblem.appendChild(back);
 
-  for (let i = 0; i < LAYERS; i++) {
-    const layer = source.cloneNode(true);
-    layer.classList.add('emblem__layer');
-    if (i === 0 || i === LAYERS - 1) layer.classList.add('is-face');
-    layer.style.transform = 'translateZ(' + (i - (LAYERS - 1) / 2) * GAP + 'px)';
-    emblem.appendChild(layer);
+  function buildEmblem() {
+    emblem.querySelectorAll('.emblem__wall').forEach(wall => wall.remove());
+
+    // Size of the mark inside the box (the SVG keeps its proportions and is centered)
+    const w = emblem.offsetWidth;
+    const h = emblem.offsetHeight;
+    const scale = Math.min(w / 120, h / 124);
+    const ox = (w - 120 * scale) / 2;
+    const oy = (h - 124 * scale) / 2;
+    const depth = Math.round(w * 0.06); // thickness of the metal
+
+    front.style.transform = 'translateZ(' + depth / 2 + 'px)';
+    back.style.transform = 'translateZ(' + -depth / 2 + 'px)';
+
+    SHAPES.forEach(shape => {
+      shape.points.forEach((p, i) => {
+        const q = shape.points[(i + 1) % shape.points.length];
+        const x1 = ox + p[0] * scale;
+        const y1 = oy + p[1] * scale;
+        const x2 = ox + q[0] * scale;
+        const y2 = oy + q[1] * scale;
+        const length = Math.hypot(x2 - x1, y2 - y1) + 1; // +1 px closes the seams at the corners
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+
+        // A strip as long as the edge and as tall as the thickness,
+        // centered on the edge, turned along it, then stood up into depth
+        const wall = document.createElement('i');
+        wall.className = 'emblem__wall emblem__wall--' + shape.part;
+        wall.style.width = length + 'px';
+        wall.style.height = depth + 'px';
+        wall.style.transform =
+          'translate(' + ((x1 + x2) / 2 - length / 2) + 'px, ' + ((y1 + y2) / 2 - depth / 2) + 'px) ' +
+          'rotate(' + angle + 'rad) rotateX(90deg)';
+        // Simple light: walls facing the top left are brighter
+        wall.style.filter = 'brightness(' + (0.65 + 0.45 * Math.abs(Math.cos(angle - 0.7))).toFixed(2) + ')';
+        emblem.appendChild(wall);
+      });
+    });
   }
+
+  buildEmblem();
+  window.addEventListener('resize', buildEmblem);
 }
 
 /* ---------- 3. Broker market animation ---------- */
@@ -577,7 +627,7 @@ function buildDialog() {
         '<li>' + icon('doc') + 'No documents needed to start</li>' +
         '<li>' + icon('chat') + 'English · Русский · Українська</li>' +
       '</ul>' +
-      '<svg class="mark" viewBox="0 0 120 124" aria-hidden="true"><path class="mark__roof" d="M60 6 104 62H90L60 24 30 62H16Z"/><path class="mark__v" d="M8 70H30L60 100 90 70H112L60 122Z"/><path class="mark__spark" d="M60 52 68 64 60 76 52 64Z"/></svg>' +
+      MARK_SVG +
     '</aside>' +
     '<form class="apply-form" novalidate></form>';
   document.body.appendChild(dialog);
@@ -662,3 +712,85 @@ if (floatBtn && firstScreen) {
     new IntersectionObserver(([entry]) => { formInView = entry.isIntersecting; update(); }, { threshold: 0.15 }).observe(inlineForm);
   }
 }
+
+/* ---------- 9. Page transitions ---------- */
+// The effect of Barba.js, but with normal page loads: a curtain covers the screen with the logo
+// and a random hero phrase, the next page opens under it and the curtain lifts.
+// Links stay plain links, so nothing on the site has to be re-initialised after a page change.
+const PHRASES = [
+  ['The bank said no.', 'That\'s where we start.'],
+  ['Think Wize.', 'Get Funded.'],
+  ['Your home\'s equity.', 'Your next move.'],
+  ['Not a typical file?', 'We speak your numbers.']
+];
+
+const curtain = document.createElement('div');
+curtain.className = 'curtain';
+curtain.setAttribute('aria-hidden', 'true');
+curtain.innerHTML =
+  '<div class="curtain__inner">' + MARK_SVG +
+    '<p class="curtain__phrase"><span class="slide__line"><span></span></span><span class="slide__line"><span></span></span></p>' +
+    '<i class="curtain__bar"></i>' +
+  '</div>';
+document.body.appendChild(curtain);
+
+function setPhrase(index) {
+  const lines = curtain.querySelectorAll('.slide__line > span');
+  lines[0].textContent = PHRASES[index][0];
+  lines[1].textContent = PHRASES[index][1];
+}
+
+// Put the curtain into a state at once, without animation
+function setCurtain(classes) {
+  curtain.className = 'curtain no-anim ' + classes;
+  void curtain.offsetWidth; // reflow, so the next change animates again
+  curtain.classList.remove('no-anim');
+}
+
+// index.html and the folder itself are the same page
+function isSamePage(url) {
+  const clean = path => path.replace(/index\.html$/, '');
+  return clean(url.pathname) === clean(location.pathname);
+}
+
+// Arriving from another page: start covered with the same phrase, then lift the curtain
+let savedPhrase = null;
+try {
+  savedPhrase = sessionStorage.getItem('wize-phrase');
+  sessionStorage.removeItem('wize-phrase');
+} catch (err) { /* storage blocked: no transition */ }
+
+if (savedPhrase !== null) {
+  setPhrase(Number(savedPhrase) || 0);
+  setCurtain('is-covering is-shown');
+  document.documentElement.classList.remove('is-entering');
+  setTimeout(() => curtain.classList.add('is-lifting'), 450);
+  setTimeout(() => setCurtain(''), 1400);
+}
+
+// Leaving: cover the screen, show the phrase, then open the next page
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href]');
+  if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (link.target === '_blank' || link.hasAttribute('download')) return;
+  const url = new URL(link.href, location.href);
+  // Other sites, tel:, mailto: and anchors on this page work as usual
+  if (url.origin !== location.origin || isSamePage(url)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  e.preventDefault();
+  const index = Math.floor(Math.random() * PHRASES.length);
+  setPhrase(index);
+  try { sessionStorage.setItem('wize-phrase', index); } catch (err) { /* the next page just opens without the curtain */ }
+  setCurtain('');
+  curtain.classList.add('is-covering');
+  setTimeout(() => curtain.classList.add('is-shown'), 250);
+  setTimeout(() => { location.href = url.href; }, 1150);
+});
+
+// Back button: the browser can restore this page from memory with the curtain still down
+window.addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  setCurtain('');
+  try { sessionStorage.removeItem('wize-phrase'); } catch (err) { /* nothing to clean */ }
+});
