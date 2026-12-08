@@ -1,10 +1,12 @@
 /* =========================================================
    Wize Funding Group · demo scripts
    1. Header + mobile menu
-   2. Payment calculator
-   3. HELOC equity estimate
-   4. Reveal on scroll
-   5. Multi-step application form
+   2. Hero: rotating audience line, coin edge
+   3. Calculators: payment, affordability, refinance, DSCR + tabs
+   4. HELOC equity estimate
+   5. Reveal on scroll
+   6. Multi-step application form
+   7. Floating Apply button
    ========================================================= */
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
@@ -36,7 +38,54 @@ nav.querySelectorAll('a').forEach(link => {
   });
 });
 
-/* ---------- 2. Payment calculator ---------- */
+/* ---------- 2. Hero ---------- */
+// Audience line: every 2.4 s the current word slides up and the next one comes in
+const words = document.querySelectorAll('#rotator span');
+let wordIndex = 0;
+
+setInterval(() => {
+  const current = words[wordIndex];
+  wordIndex = (wordIndex + 1) % words.length;
+  current.classList.remove('is-active');
+  current.classList.add('is-out');
+  words[wordIndex].classList.remove('is-out');
+  words[wordIndex].classList.add('is-active');
+  // Reset the old word below, ready for its next turn
+  setTimeout(() => current.classList.remove('is-out'), 500);
+}, 2400);
+
+// Coin thickness: thin gold discs stacked between the two faces
+const coin = document.getElementById('coin');
+for (let z = -8; z <= 8; z += 1) {
+  const edge = document.createElement('div');
+  edge.className = 'coin__edge';
+  edge.style.transform = 'translateZ(' + z + 'px)';
+  coin.prepend(edge);
+}
+
+/* ---------- 3. Calculators ---------- */
+// Show a value next to its slider label and paint the slider
+function showValue(input, text) {
+  document.getElementById(input.id + '-out').textContent = text;
+  paintRange(input);
+}
+
+function val(id) {
+  return Number(document.getElementById(id).value);
+}
+
+// Tabs
+document.querySelectorAll('.tabs button').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(t => t.setAttribute('aria-selected', 'false'));
+    tab.setAttribute('aria-selected', 'true');
+    document.querySelectorAll('.panel').forEach(panel => {
+      panel.classList.toggle('is-active', panel.dataset.panel === tab.dataset.tab);
+    });
+  });
+});
+
+/* Monthly payment */
 // Rough California estimates, for illustration only
 const TAX_RATE = 0.011;   // property tax per year, share of price
 const INS_RATE = 0.0025;  // homeowners insurance per year, share of price
@@ -59,7 +108,7 @@ function monthlyPayment(loan, yearlyRate, years) {
 function updateCalculator() {
   const price = Number(calc.price.value);
   const downPct = Number(calc.down.value);
-  const rate = Math.min(Math.max(Number(calc.rate.value) || 0, 0), 20);
+  const rate = Number(calc.rate.value);
   const loan = price * (1 - downPct / 100);
 
   const pi = monthlyPayment(loan, rate, calc.term);
@@ -86,6 +135,7 @@ function updateCalculator() {
 
   paintRange(calc.price);
   paintRange(calc.down);
+  showValue(calc.rate, rate + '%');
 }
 
 [calc.price, calc.down, calc.rate].forEach(el => el.addEventListener('input', updateCalculator));
@@ -101,7 +151,101 @@ document.querySelectorAll('.toggle button').forEach(btn => {
 
 updateCalculator();
 
-/* ---------- 3. HELOC equity estimate ---------- */
+/* Affordability: the highest price where the full payment fits a 43% debt-to-income ratio */
+const MAX_DTI = 0.43;
+
+function updateAfford() {
+  const income = val('af-income');
+  const debts = val('af-debts');
+  const down = val('af-down');
+  const rate = val('af-rate');
+
+  const maxPayment = Math.max(income / 12 * MAX_DTI - debts, 0);
+  // Payment per dollar of loan, and tax + insurance per dollar of price
+  const k = monthlyPayment(1, rate, 30);
+  const t = (TAX_RATE + INS_RATE) / 12;
+  // maxPayment = (price - down) * k + price * t  ->  solve for price
+  const price = Math.max((maxPayment + down * k) / (k + t), down);
+
+  document.getElementById('af-total').textContent = usd.format(Math.round(price / 1000) * 1000);
+  document.getElementById('af-loan').textContent = usd.format(price - down);
+  document.getElementById('af-down-v').textContent = usd.format(down);
+  document.getElementById('af-pay').textContent = usd.format(maxPayment) + ' /mo';
+
+  showValue(document.getElementById('af-income'), usd.format(income));
+  showValue(document.getElementById('af-debts'), usd.format(debts) + ' /mo');
+  showValue(document.getElementById('af-down'), usd.format(down));
+  showValue(document.getElementById('af-rate'), rate + '%');
+}
+
+/* Refinance: same remaining term, new rate */
+function updateRefi() {
+  const balance = val('rf-balance');
+  const oldRate = val('rf-old-rate');
+  const newRate = val('rf-new-rate');
+  const years = val('rf-years');
+  const costs = val('rf-costs');
+
+  const oldPay = monthlyPayment(balance, oldRate, years);
+  const newPay = monthlyPayment(balance, newRate, years);
+  const savings = oldPay - newPay;
+
+  document.getElementById('rf-total').innerHTML = usd.format(Math.max(savings, 0)) + '<small> /mo</small>';
+  document.getElementById('rf-old').textContent = usd.format(oldPay);
+  document.getElementById('rf-new').textContent = usd.format(newPay);
+  document.getElementById('rf-break').textContent = savings > 0 ? Math.ceil(costs / savings) + ' months' : 'n/a';
+  document.getElementById('rf-hint').textContent = savings > 0
+    ? ''
+    : 'At these rates a refinance would not lower your payment. A HELOC may fit better.';
+
+  showValue(document.getElementById('rf-balance'), usd.format(balance));
+  showValue(document.getElementById('rf-old-rate'), oldRate + '%');
+  showValue(document.getElementById('rf-new-rate'), newRate + '%');
+  showValue(document.getElementById('rf-years'), years + ' years');
+  showValue(document.getElementById('rf-costs'), usd.format(costs));
+}
+
+/* DSCR: rent divided by the full monthly housing cost */
+function updateDscr() {
+  const rent = val('ds-rent');
+  const loan = val('ds-loan');
+  const rate = val('ds-rate');
+  const expenses = val('ds-exp');
+
+  const pi = monthlyPayment(loan, rate, 30);
+  const dscr = rent / (pi + expenses);
+  const verdict = document.getElementById('ds-verdict');
+
+  document.getElementById('ds-total').textContent = dscr.toFixed(2);
+  document.getElementById('ds-rent-v').textContent = usd.format(rent);
+  document.getElementById('ds-pi').textContent = usd.format(pi);
+  document.getElementById('ds-exp-v').textContent = usd.format(expenses);
+
+  if (dscr >= 1.25) {
+    verdict.textContent = 'Strong: the rent covers the property with room to spare';
+    verdict.className = 'verdict verdict--good';
+  } else if (dscr >= 1) {
+    verdict.textContent = 'Typical range for most DSCR programs';
+    verdict.className = 'verdict verdict--ok';
+  } else {
+    verdict.textContent = 'Below 1.0: some programs still work, let\'s talk';
+    verdict.className = 'verdict verdict--low';
+  }
+
+  showValue(document.getElementById('ds-rent'), usd.format(rent));
+  showValue(document.getElementById('ds-loan'), usd.format(loan));
+  showValue(document.getElementById('ds-rate'), rate + '%');
+  showValue(document.getElementById('ds-exp'), usd.format(expenses) + ' /mo');
+}
+
+document.querySelectorAll('[data-panel="afford"] input').forEach(el => el.addEventListener('input', updateAfford));
+document.querySelectorAll('[data-panel="refi"] input').forEach(el => el.addEventListener('input', updateRefi));
+document.querySelectorAll('[data-panel="dscr"] input').forEach(el => el.addEventListener('input', updateDscr));
+updateAfford();
+updateRefi();
+updateDscr();
+
+/* ---------- 4. HELOC equity estimate ---------- */
 const MAX_CLTV = 0.85; // lenders usually allow up to 85% combined loan-to-value
 
 const home = document.getElementById('home');
@@ -130,7 +274,7 @@ function updateEquity() {
 [home, owed].forEach(el => el.addEventListener('input', updateEquity));
 updateEquity();
 
-/* ---------- 4. Reveal on scroll ---------- */
+/* ---------- 5. Reveal on scroll ---------- */
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -142,7 +286,7 @@ const observer = new IntersectionObserver(entries => {
 
 document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
 
-/* ---------- 5. Multi-step application form ---------- */
+/* ---------- 6. Multi-step application form ---------- */
 const form = document.getElementById('form');
 const steps = form.querySelectorAll('.step');
 const nextBtn = document.getElementById('next');
@@ -206,3 +350,23 @@ backBtn.addEventListener('click', () => {
 });
 
 form.addEventListener('input', e => e.target.classList.remove('is-invalid'));
+
+/* ---------- 7. Floating Apply button ---------- */
+// Visible once the first screen is scrolled past, hidden while the form is on screen
+const floatBtn = document.getElementById('float-apply');
+let pastHero = false;
+let formInView = false;
+
+function updateFloat() {
+  floatBtn.classList.toggle('is-visible', pastHero && !formInView);
+}
+
+new IntersectionObserver(([entry]) => {
+  pastHero = !entry.isIntersecting;
+  updateFloat();
+}).observe(document.querySelector('.hero'));
+
+new IntersectionObserver(([entry]) => {
+  formInView = entry.isIntersecting;
+  updateFloat();
+}, { threshold: 0.15 }).observe(document.getElementById('apply'));

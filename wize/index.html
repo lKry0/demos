@@ -52,7 +52,7 @@
       </nav>
 
       <a class="header__phone" href="tel:+18185550142">(818) 555-0142</a>
-      <a class="btn btn--gold header__cta" href="#apply">Get my plan</a>
+      <a class="btn btn--gold header__cta" href="#apply">Apply now</a>
 
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
         <span></span><span></span>
@@ -64,23 +64,49 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero">
-      <div class="container hero__inner">
-        <p class="eyebrow">Independent mortgage broker · Burbank, California</p>
-        <h1 class="hero__title">The bank said no.<br><span>That's where we start.</span></h1>
-        <p class="hero__lead">
-          Self-employed, investor, ITIN holder or a credit score with a story behind it:
-          for twenty years we have been finding the loan that fits the person, not the other way around.
-        </p>
-        <div class="hero__actions">
-          <a class="btn btn--gold" href="#apply">Start my application <span aria-hidden="true">→</span></a>
-          <a class="btn btn--line" href="#apply">Free consultation</a>
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">Independent mortgage broker · Burbank, California</p>
+          <h1 class="hero__title">The bank said no.<br><span>That's where we start.</span></h1>
+          <p class="hero__for">Financing for
+            <span class="rotator" id="rotator">
+              <span class="is-active">self-employed borrowers</span>
+              <span>real estate investors</span>
+              <span>ITIN holders</span>
+              <span>business owners</span>
+              <span>credit with a story</span>
+            </span>
+          </p>
+          <p class="hero__lead">Twenty years of finding the loan that fits the person, not the other way around. One broker, one phone call, a clear plan.</p>
+          <div class="hero__actions">
+            <a class="btn btn--gold" href="#apply">Apply now <span aria-hidden="true">→</span></a>
+            <a class="btn btn--line" href="#calculator">Run the numbers</a>
+          </div>
+
+          <dl class="facts">
+            <div><dt>20</dt><dd>years in lending</dd></div>
+            <div><dt>12+</dt><dd>loan programs</dd></div>
+            <div><dt>3</dt><dd>languages spoken</dd></div>
+          </dl>
         </div>
 
-        <dl class="facts">
-          <div><dt>20</dt><dd>years in lending</dd></div>
-          <div><dt>12+</dt><dd>loan programs</dd></div>
-          <div><dt>3</dt><dd>languages spoken</dd></div>
-        </dl>
+        <!-- Spinning gold coin with the logo. Edge layers are added by JS -->
+        <div class="coin-stage" aria-hidden="true">
+          <div class="orbit"></div>
+          <div class="orbit orbit--dot"><i></i></div>
+          <div class="coin" id="coin">
+            <div class="coin__face coin__face--front">
+              <svg viewBox="0 0 40 32"><path d="M3 26 12 11l8 10 8-10 9 15"/></svg>
+              <b>WIZE</b>
+            </div>
+            <div class="coin__face coin__face--back">
+              <small>Wize Funding Group</small>
+              <svg viewBox="0 0 40 32"><path d="M3 26 12 11l8 10 8-10 9 15"/></svg>
+              <small>NMLS #2851276</small>
+            </div>
+          </div>
+          <div class="coin-shadow"></div>
+        </div>
       </div>
 
       <!-- California skyline: rooflines and palms -->
@@ -109,16 +135,19 @@
               <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9.5 21v-6h5v6"/></svg>
               <h4>Residential Mortgage</h4>
               <p>Conventional · FHA · VA · Jumbo · ITIN</p>
+              <span class="card__apply">Apply <span aria-hidden="true">→</span></span>
             </a>
             <a href="#apply" class="card" data-reveal>
               <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5h9v16"/><path d="M13 9h7v12"/><path d="M7 8h3M7 12h3M7 16h3M16 13h1M16 17h1"/><path d="M2 21h20"/></svg>
               <h4>Investment Property Loans</h4>
               <p>DSCR · Hard Money · Bridge · Fix &amp; Flip</p>
+              <span class="card__apply">Apply <span aria-hidden="true">→</span></span>
             </a>
             <a href="#apply" class="card" data-reveal>
               <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8l6-3v16"/><path d="M9 21V3h12v18"/><path d="M13 7h1M17 7h1M13 11h1M17 11h1M13 15h1M17 15h1"/><path d="M2 21h20"/></svg>
               <h4>Commercial Real Estate</h4>
               <p>Multifamily · Office · Retail · Construction</p>
+              <span class="card__apply">Apply <span aria-hidden="true">→</span></span>
             </a>
           </div>
 
@@ -129,16 +158,19 @@
               <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2"/><path d="M3 12.5h18"/></svg>
               <h4>Business Loans &amp; Lines of Credit</h4>
               <p>SBA · Term Loans · Working Capital</p>
+              <span class="card__apply">Apply <span aria-hidden="true">→</span></span>
             </a>
             <a href="#apply" class="card" data-reveal>
               <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V11l5 3v-3l5 3v-3l5 3V4h3v17z"/><path d="M7 17h2M12 17h2M17 17h1"/></svg>
               <h4>Equipment &amp; Asset-Based Financing</h4>
               <p>Equipment Loans · Leasing · Factoring</p>
+              <span class="card__apply">Apply <span aria-hidden="true">→</span></span>
             </a>
             <a href="#apply" class="card" data-reveal>
               <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg>
               <h4>Professional Practice Financing</h4>
               <p>Physicians · Dentists · Attorneys · CPAs</p>
+              <span class="card__apply">Apply <span aria-hidden="true">→</span></span>
             </a>
           </div>
         </div>
@@ -149,51 +181,168 @@
       </div>
     </section>
 
-    <!-- ============ CALCULATOR ============ -->
+    <!-- ============ CALCULATORS ============ -->
     <section class="section calc-section" id="calculator">
-      <div class="container calc-section__grid">
-        <div class="calc-section__text">
-          <p class="eyebrow eyebrow--left">Mortgage calculator</p>
-          <h2 class="section__title">What would my payment be?</h2>
-          <p class="section__lead">Move the sliders to see a monthly estimate with property tax and insurance for California. Kirill will give you the real numbers for your situation.</p>
-          <a class="btn btn--line" href="#apply">Get my real numbers <span aria-hidden="true">→</span></a>
+      <div class="container">
+        <header class="section__head section__head--center">
+          <p class="eyebrow">Calculators</p>
+          <h2 class="section__title">Run the numbers before you call.</h2>
+          <p class="section__lead">Four quick estimates for California borrowers. Kirill will give you the real numbers for your situation.</p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Calculators">
+          <button type="button" role="tab" aria-selected="true" data-tab="payment">Monthly payment</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="afford">How much can I afford</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="refi">Refinance savings</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="dscr">DSCR for investors</button>
         </div>
 
-        <div class="calc" aria-label="Payment calculator">
-          <div class="calc__head">
-            <span class="calc__label">Estimated monthly payment</span>
-            <div class="toggle" role="group" aria-label="Loan term">
-              <button type="button" class="is-active" data-term="30">30 yr</button>
-              <button type="button" data-term="15">15 yr</button>
-            </div>
-          </div>
-          <output class="calc__total" id="calc-total">$0</output>
-          <div class="split" id="calc-split" aria-hidden="true">
-            <i class="split__pi"></i><i class="split__tax"></i><i class="split__ins"></i><i class="split__pmi"></i>
-          </div>
-          <ul class="legend">
-            <li><b class="dot dot--pi"></b>Principal &amp; interest <span id="calc-pi">$0</span></li>
-            <li><b class="dot dot--tax"></b>Property tax <span id="calc-tax">$0</span></li>
-            <li><b class="dot dot--ins"></b>Insurance <span id="calc-ins">$0</span></li>
-            <li id="pmi-row"><b class="dot dot--pmi"></b>Mortgage insurance <span id="calc-pmi">$0</span></li>
-          </ul>
+        <div class="calc calc--wide">
 
-          <div class="field">
-            <label for="price">Home price <output id="price-out"></output></label>
-            <input type="range" id="price" min="200000" max="3000000" step="5000" value="850000">
-          </div>
-          <div class="field">
-            <label for="down">Down payment <output id="down-out"></output></label>
-            <input type="range" id="down" min="3.5" max="50" step="0.5" value="20">
-          </div>
-          <div class="field field--row">
-            <label for="rate">Interest rate</label>
-            <div class="rate">
-              <input type="number" id="rate" min="1" max="15" step="0.125" value="6.5" inputmode="decimal">
-              <span>%</span>
+          <!-- Monthly payment -->
+          <div class="panel is-active" role="tabpanel" data-panel="payment">
+            <div class="panel__result">
+              <div class="calc__head">
+                <span class="calc__label">Estimated monthly payment</span>
+                <div class="toggle" role="group" aria-label="Loan term">
+                  <button type="button" class="is-active" data-term="30">30 yr</button>
+                  <button type="button" data-term="15">15 yr</button>
+                </div>
+              </div>
+              <output class="calc__total" id="calc-total">$0</output>
+              <div class="split" id="calc-split" aria-hidden="true">
+                <i class="split__pi"></i><i class="split__tax"></i><i class="split__ins"></i><i class="split__pmi"></i>
+              </div>
+              <ul class="legend">
+                <li><b class="dot dot--pi"></b>Principal &amp; interest <span id="calc-pi">$0</span></li>
+                <li><b class="dot dot--tax"></b>Property tax <span id="calc-tax">$0</span></li>
+                <li><b class="dot dot--ins"></b>Insurance <span id="calc-ins">$0</span></li>
+                <li id="pmi-row"><b class="dot dot--pmi"></b>Mortgage insurance <span id="calc-pmi">$0</span></li>
+              </ul>
+              <a class="btn btn--gold panel__apply" href="#apply">Apply with these numbers <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="panel__inputs">
+              <div class="field">
+                <label for="price">Home price <output id="price-out"></output></label>
+                <input type="range" id="price" min="200000" max="3000000" step="5000" value="850000">
+              </div>
+              <div class="field">
+                <label for="down">Down payment <output id="down-out"></output></label>
+                <input type="range" id="down" min="3.5" max="50" step="0.5" value="20">
+              </div>
+            <div class="field">
+              <label for="rate">Interest rate <output id="rate-out"></output></label>
+              <input type="range" id="rate" min="3" max="12" step="0.125" value="6.5">
+            </div>
+              <p class="calc__note">Example rate for illustration only. Not a quote or a commitment to lend.</p>
             </div>
           </div>
-          <p class="calc__note">Example rate for illustration only. Not a quote or a commitment to lend.</p>
+
+          <!-- Affordability -->
+          <div class="panel" role="tabpanel" data-panel="afford">
+            <div class="panel__result">
+              <span class="calc__label">You could afford a home up to</span>
+              <output class="calc__total" id="af-total">$0</output>
+              <ul class="legend">
+                <li><b class="dot dot--pi"></b>Loan amount <span id="af-loan">$0</span></li>
+                <li><b class="dot dot--tax"></b>Down payment <span id="af-down-v">$0</span></li>
+                <li><b class="dot dot--ins"></b>Monthly payment, all in <span id="af-pay">$0</span></li>
+              </ul>
+              <a class="btn btn--gold panel__apply" href="#apply">Get pre-approved <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="panel__inputs">
+            <div class="field">
+              <label for="af-income">Annual income <output id="af-income-out"></output></label>
+              <input type="range" id="af-income" min="30000" max="1000000" step="5000" value="180000">
+            </div>
+            <div class="field">
+              <label for="af-debts">Monthly debts (car, cards, loans) <output id="af-debts-out"></output></label>
+              <input type="range" id="af-debts" min="0" max="10000" step="50" value="800">
+            </div>
+            <div class="field">
+              <label for="af-down">Down payment <output id="af-down-out"></output></label>
+              <input type="range" id="af-down" min="0" max="1000000" step="5000" value="150000">
+            </div>
+            <div class="field">
+              <label for="af-rate">Interest rate <output id="af-rate-out"></output></label>
+              <input type="range" id="af-rate" min="3" max="12" step="0.125" value="6.5">
+            </div>
+              <p class="calc__note">Based on a 43% debt-to-income ratio and a 30-year term with California tax and insurance. Some programs allow more.</p>
+            </div>
+          </div>
+
+          <!-- Refinance -->
+          <div class="panel" role="tabpanel" data-panel="refi">
+            <div class="panel__result">
+              <span class="calc__label">You could save every month</span>
+              <output class="calc__total" id="rf-total">$0</output>
+              <ul class="legend">
+                <li><b class="dot dot--slate"></b>Current payment <span id="rf-old">$0</span></li>
+                <li><b class="dot dot--pi"></b>New payment <span id="rf-new">$0</span></li>
+                <li><b class="dot dot--ins"></b>Closing costs paid back in <span id="rf-break">0 months</span></li>
+              </ul>
+              <p class="panel__hint" id="rf-hint"></p>
+              <a class="btn btn--gold panel__apply" href="#apply">Check my refinance <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="panel__inputs">
+            <div class="field">
+              <label for="rf-balance">Loan balance <output id="rf-balance-out"></output></label>
+              <input type="range" id="rf-balance" min="50000" max="3000000" step="5000" value="600000">
+            </div>
+            <div class="field">
+              <label for="rf-old-rate">Current rate <output id="rf-old-rate-out"></output></label>
+              <input type="range" id="rf-old-rate" min="2" max="12" step="0.125" value="7.5">
+            </div>
+            <div class="field">
+              <label for="rf-new-rate">New rate <output id="rf-new-rate-out"></output></label>
+              <input type="range" id="rf-new-rate" min="2" max="12" step="0.125" value="6.25">
+            </div>
+            <div class="field">
+              <label for="rf-years">Years left on the loan <output id="rf-years-out"></output></label>
+              <input type="range" id="rf-years" min="5" max="30" step="1" value="28">
+            </div>
+            <div class="field">
+              <label for="rf-costs">Closing costs <output id="rf-costs-out"></output></label>
+              <input type="range" id="rf-costs" min="0" max="30000" step="500" value="6000">
+            </div>
+              <p class="calc__note">Same remaining term for both loans. Example rates only.</p>
+            </div>
+          </div>
+
+          <!-- DSCR -->
+          <div class="panel" role="tabpanel" data-panel="dscr">
+            <div class="panel__result">
+              <span class="calc__label">Debt service coverage ratio</span>
+              <output class="calc__total" id="ds-total">0.00</output>
+              <span class="verdict" id="ds-verdict"></span>
+              <ul class="legend">
+                <li><b class="dot dot--pi"></b>Monthly rent <span id="ds-rent-v">$0</span></li>
+                <li><b class="dot dot--slate"></b>Principal &amp; interest <span id="ds-pi">$0</span></li>
+                <li><b class="dot dot--ins"></b>Taxes, insurance, HOA <span id="ds-exp-v">$0</span></li>
+              </ul>
+              <a class="btn btn--gold panel__apply" href="#apply">Apply for a DSCR loan <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="panel__inputs">
+            <div class="field">
+              <label for="ds-rent">Monthly rent <output id="ds-rent-out"></output></label>
+              <input type="range" id="ds-rent" min="1000" max="30000" step="100" value="4500">
+            </div>
+            <div class="field">
+              <label for="ds-loan">Loan amount <output id="ds-loan-out"></output></label>
+              <input type="range" id="ds-loan" min="100000" max="3000000" step="5000" value="520000">
+            </div>
+            <div class="field">
+              <label for="ds-rate">Interest rate <output id="ds-rate-out"></output></label>
+              <input type="range" id="ds-rate" min="4" max="12" step="0.125" value="7.25">
+            </div>
+            <div class="field">
+              <label for="ds-exp">Taxes, insurance, HOA per month <output id="ds-exp-out"></output></label>
+              <input type="range" id="ds-exp" min="0" max="5000" step="50" value="900">
+            </div>
+              <p class="calc__note">DSCR = rent divided by principal, interest, taxes, insurance and HOA. Most DSCR programs look for 1.0 or higher.</p>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -211,32 +360,32 @@
           <li class="decline" data-reveal>
             <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“Your tax returns don't show enough income.”</span></p>
             <span class="decline__arrow" aria-hidden="true">→</span>
-            <div class="decline__fix"><h3>Bank statement loan</h3><p>Income qualified from your deposits, not from your write-offs.</p></div>
+            <div class="decline__fix"><h3>Bank statement loan</h3><p>Income qualified from your deposits, not from your write-offs.</p><a class="link-apply" href="#apply">Apply <span aria-hidden="true">→</span></a></div>
           </li>
           <li class="decline" data-reveal>
             <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“Your credit score is too low.”</span></p>
             <span class="decline__arrow" aria-hidden="true">→</span>
-            <div class="decline__fix"><h3>FHA &amp; Non-QM</h3><p>Programs designed for credit that has had a difficult year.</p></div>
+            <div class="decline__fix"><h3>FHA &amp; Non-QM</h3><p>Programs designed for credit that has had a difficult year.</p><a class="link-apply" href="#apply">Apply <span aria-hidden="true">→</span></a></div>
           </li>
           <li class="decline" data-reveal>
             <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“We need a Social Security number.”</span></p>
             <span class="decline__arrow" aria-hidden="true">→</span>
-            <div class="decline__fix"><h3>ITIN loan</h3><p>A path to owning a home with an Individual Taxpayer ID.</p></div>
+            <div class="decline__fix"><h3>ITIN loan</h3><p>A path to owning a home with an Individual Taxpayer ID.</p><a class="link-apply" href="#apply">Apply <span aria-hidden="true">→</span></a></div>
           </li>
           <li class="decline" data-reveal>
             <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“Your income can't support another property.”</span></p>
             <span class="decline__arrow" aria-hidden="true">→</span>
-            <div class="decline__fix"><h3>DSCR loan</h3><p>The rental income of the property does the qualifying.</p></div>
+            <div class="decline__fix"><h3>DSCR loan</h3><p>The rental income of the property does the qualifying.</p><a class="link-apply" href="#apply">Apply <span aria-hidden="true">→</span></a></div>
           </li>
           <li class="decline" data-reveal>
             <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“That amount is over our loan limit.”</span></p>
             <span class="decline__arrow" aria-hidden="true">→</span>
-            <div class="decline__fix"><h3>Jumbo loan</h3><p>Financing above conforming limits, common in Los Angeles.</p></div>
+            <div class="decline__fix"><h3>Jumbo loan</h3><p>Financing above conforming limits, common in Los Angeles.</p><a class="link-apply" href="#apply">Apply <span aria-hidden="true">→</span></a></div>
           </li>
           <li class="decline" data-reveal>
             <p class="decline__quote"><span class="stamp">Declined</span><span class="q">“Refinancing will cost you your low rate.”</span></p>
             <span class="decline__arrow" aria-hidden="true">→</span>
-            <div class="decline__fix"><h3>HELOC</h3><p>Borrow against your equity and keep your first mortgage.</p></div>
+            <div class="decline__fix"><h3>HELOC</h3><p>Borrow against your equity and keep your first mortgage.</p><a class="link-apply" href="#apply">Apply <span aria-hidden="true">→</span></a></div>
           </li>
         </ol>
       </div>
@@ -253,7 +402,7 @@
             a down payment on an investment property or paying off expensive debt. Your first mortgage,
             and its rate, stay exactly where they are.
           </p>
-          <a class="btn btn--gold" href="#apply">Check my equity <span aria-hidden="true">→</span></a>
+          <a class="btn btn--gold" href="#apply">Apply for a HELOC <span aria-hidden="true">→</span></a>
         </div>
 
         <div class="calc equity" aria-labelledby="eq-title">
@@ -330,6 +479,7 @@
           <p class="hello" aria-label="Hello in English, Russian and Ukrainian">
             <span>Hello</span><span>Привет</span><span>Привіт</span>
           </p>
+          <a class="btn btn--gold about__cta" href="#apply">Apply with Kirill <span aria-hidden="true">→</span></a>
           <address class="about__office">
             1010 W Magnolia Blvd, Suite 201 · Burbank, CA 91506
           </address>
@@ -428,6 +578,9 @@
     </section>
 
   </main>
+
+  <!-- Floating Apply button: shown after the first screen, hidden near the form -->
+  <a href="#apply" class="float-apply" id="float-apply">Apply now <span aria-hidden="true">→</span></a>
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
