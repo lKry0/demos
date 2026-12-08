@@ -797,8 +797,11 @@ input[type="range"]:focus-visible { outline: 2px solid var(--gold); outline-offs
 .license a { color: var(--gold); font-size: 18px; }
 
 /* Contact */
-.contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: start; }
-.contact-list { list-style: none; display: grid; gap: 12px; }
+/* Both columns get the same height: the cards share it equally, the form buttons stay at the bottom of the card */
+.contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: stretch; }
+.contact-list { list-style: none; display: grid; grid-auto-rows: 1fr; gap: 12px; }
+.contact-grid .apply-form { display: flex; flex-direction: column; }
+.contact-grid .form__nav { margin-top: auto; }
 .contact-item { display: grid; grid-template-columns: 48px 1fr; gap: 18px; align-items: center; padding: 20px 22px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; text-decoration: none; transition: border-color .25s, transform .25s; }
 a.contact-item:hover { border-color: rgba(212, 175, 94, .5); transform: translateX(4px); }
 .contact-item .contact-item__icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 10px; background: var(--gold-tint); }
@@ -882,6 +885,7 @@ a.contact-item:hover { border-color: rgba(212, 175, 94, .5); transform: translat
   .header__phone { display: none; }
   .hero__grid { grid-template-columns: 1fr 380px; }
   .market__grid, .program__head, .statement, .contact-grid { grid-template-columns: 1fr; gap: 50px; }
+  .contact-list { grid-auto-rows: auto; }
   .market__map { max-width: 720px; }
   .footer__top { grid-template-columns: 1fr 1fr; }
   .products--4 { grid-template-columns: repeat(2, 1fr); }
