@@ -8,6 +8,8 @@
    5. Hero                12. About, contact
    6. Ticker, programs    13. Floating button, reveal
    7. Broker market       14. Responsive
+                          15. Page transition curtain
+                          16. 404 page
    ========================================================= */
 
 /* ---------- 1. Tokens + base ---------- */
@@ -1019,3 +1021,22 @@ a.contact-item:hover { border-color: rgba(212, 175, 94, .5); transform: translat
 /* Covers the next page until main.js puts the curtain in place. Falls away by itself if the script ever fails. */
 html.is-entering::before { content: ""; position: fixed; inset: 0; z-index: 299; background: var(--ink); animation: enterFallback .3s 2.5s forwards; }
 @keyframes enterFallback { to { opacity: 0; visibility: hidden; } }
+
+/* ---------- 16. 404 page ---------- */
+.nf { display: grid; align-items: center; min-height: min(900px, calc(100svh - 110px)); padding: 60px 0 90px; text-align: center; }
+/* Outlined gold fours, the logo in the middle is the zero */
+.nf__code { display: flex; justify-content: center; align-items: center; gap: .1em; margin-bottom: 30px; font: 600 clamp(110px, 15vw, 200px)/1 var(--serif); color: transparent; -webkit-text-stroke: 1.5px rgba(212, 175, 94, .6); }
+.nf__code .mark { width: .8em; filter: drop-shadow(0 24px 50px rgba(212, 175, 94, .28)); }
+.nf__title { margin: 22px auto 0; }
+.nf__title em { display: block; } /* the gold answer always on its own line */
+@media (max-width: 600px) { .nf__title { font-size: 34px; } }
+.nf__lead { margin: 22px auto 0; }
+.nf__actions { justify-content: center; }
+.nf__jump { max-width: 1000px; margin: 64px auto 0; text-align: left; }
+
+/* The eye: the iris follows the cursor, the lids blink, with no mouse it looks around by itself */
+.nf__iris { transition: transform .3s ease-out; }
+.nf__blink { transform-box: view-box; transform-origin: 60px 66.7px; animation: blink 6s infinite; }
+@keyframes blink { 0%, 93%, 100% { transform: none; } 95% { transform: scaleY(.1); } }
+.nf__mark.is-idle .nf__iris { animation: look 7s ease-in-out infinite; }
+@keyframes look { 0%, 100% { transform: none; } 20%, 38% { transform: translate(-5px, 1px); } 58%, 76% { transform: translate(5px, -1px); } }

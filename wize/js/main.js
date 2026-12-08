@@ -9,6 +9,7 @@
    7. Reveal on scroll
    8. Floating Apply button
    9. Page transitions: curtain with the logo and a random hero phrase
+   10. 404 page: the eye of the logo follows the cursor
    Each block checks that its elements exist, so one file works on every page.
    ========================================================= */
 
@@ -802,3 +803,20 @@ window.addEventListener('pageshow', e => {
   setCurtain('');
   try { sessionStorage.removeItem('wize-phrase'); } catch (err) { /* nothing to clean */ }
 });
+
+/* ---------- 10. 404 page: the eye follows the cursor ---------- */
+const iris = document.querySelector('.js-iris');
+if (iris) {
+  const eyeMark = iris.closest('svg');
+  window.addEventListener('pointermove', e => {
+    const box = eyeMark.getBoundingClientRect();
+    // Center of the eye in the mark: 60, 66.7 of the 120 x 124 viewBox
+    const cx = box.left + box.width * 60 / 120;
+    const cy = box.top + box.height * 66.7 / 124;
+    const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
+    const reach = Math.min(1, Math.hypot(e.clientX - cx, e.clientY - cy) / 300); // closer cursor, smaller move
+    // The almond is wide and low: the iris moves up to 5 units sideways and 2.5 up or down
+    iris.style.transform = 'translate(' + (Math.cos(angle) * 5 * reach).toFixed(2) + 'px, ' + (Math.sin(angle) * 2.5 * reach).toFixed(2) + 'px)';
+    eyeMark.classList.remove('is-idle');
+  });
+}
