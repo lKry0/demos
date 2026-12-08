@@ -5,7 +5,7 @@
    2. Buttons + labels     9. Steps, CTA band, footer
    3. Brand (logo)        10. Apply dialog + form
    4. Header + dropdown   11. Inner pages: page hero, programs
-   5. Hero                12. About, contact, brand kit
+   5. Hero                12. About, contact
    6. Ticker, programs    13. Floating button, reveal
    7. Broker market       14. Responsive
    ========================================================= */
@@ -739,7 +739,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--gold); outline-offs
 .uses b { display: block; font-size: 15px; font-weight: 600; }
 .uses small { display: block; margin-top: 4px; font-size: 13px; color: var(--dim); }
 
-/* ---------- 12. About, contact, brand kit ---------- */
+/* ---------- 12. About, contact ---------- */
 .statement { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
 .statement__quote { font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; line-height: 1.18; letter-spacing: -.02em; text-wrap: balance; }
 .statement__quote em { font-style: normal; color: var(--gold); }
@@ -798,49 +798,6 @@ a.contact-item:hover { border-color: rgba(212, 175, 94, .5); transform: translat
 .expect h3 { margin: 10px 0 8px; font-size: 18px; font-weight: 600; }
 .expect p { font-size: 14.5px; color: var(--muted); }
 
-/* Brand kit */
-.board { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
-.board__panel { position: relative; display: grid; place-items: center; min-height: 380px; padding: 40px; border-radius: 16px; border: 1px solid var(--border); }
-.board__panel--dark { background: radial-gradient(70% 70% at 50% 40%, rgba(212, 175, 94, .12), transparent 70%), var(--bg); }
-.board__panel--light { background: var(--ivory); color: var(--navy-text); }
-.board__panel--gold { background: var(--gold); color: var(--ink); min-height: 180px; }
-.board__panel--gold .mark__compass, .board__panel--gold .mark__square, .board__panel--gold .mark__eye { fill: var(--ink); }
-.board__tag { position: absolute; left: 18px; top: 16px; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; opacity: .55; }
-.board__stack { display: grid; gap: 18px; }
-
-.lockup { display: flex; flex-direction: column; align-items: center; }
-.lockup .mark { width: 120px; }
-.lockup__word { margin-top: 26px; font: 600 54px/1 var(--serif); letter-spacing: .34em; margin-right: -.34em; }
-.lockup__sub { display: flex; align-items: center; gap: 14px; margin-top: 14px; font-size: 13px; font-weight: 500; letter-spacing: .42em; margin-right: -.42em; text-transform: uppercase; color: var(--gold); }
-.lockup__sub::before, .lockup__sub::after { content: ""; width: 40px; height: 1px; background: currentColor; }
-.on-light .lockup__sub { color: var(--gold-dark); }
-
-.anatomy { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
-.anatomy div { padding: 26px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
-.anatomy svg { width: 64px; margin-bottom: 18px; }
-.anatomy h3 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
-.anatomy p { font-size: 14.5px; color: var(--muted); }
-.anatomy .part-off { opacity: .14; }
-
-.swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-.swatch { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--card); }
-.swatch i { display: block; height: 120px; }
-.swatch div { padding: 14px 16px; }
-.swatch b { display: block; font-size: 15px; font-weight: 600; }
-.swatch code { font: 500 13px/1.6 ui-monospace, Consolas, monospace; color: var(--muted); }
-
-.type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.type-card { padding: 34px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
-.type-card small { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
-.type-card__sample { margin: 18px 0 12px; font-size: 64px; line-height: 1; }
-.type-card p { color: var(--muted); font-size: 14.5px; }
-
-.icon-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; list-style: none; }
-.icon-grid li { display: grid; place-items: center; gap: 10px; padding: 24px 10px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); font-size: 12px; color: var(--dim); text-align: center; }
-.icon-grid .icon { width: 32px; height: 32px; }
-
-.components { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 34px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
-
 /* ---------- 13. Floating button + reveal ---------- */
 .float-apply {
   position: fixed;
@@ -893,8 +850,6 @@ a.contact-item:hover { border-color: rgba(212, 175, 94, .5); transform: translat
   .market__map { max-width: 720px; }
   .footer__top { grid-template-columns: 1fr 1fr; }
   .products--4 { grid-template-columns: repeat(2, 1fr); }
-  .icon-grid { grid-template-columns: repeat(4, 1fr); }
-  .swatches { grid-template-columns: repeat(3, 1fr); }
   .license { grid-template-columns: 1fr 1fr; }
 }
 
@@ -978,8 +933,6 @@ a.contact-item:hover { border-color: rgba(212, 175, 94, .5); transform: translat
   .numbers div { padding: 30px 20px; }
   .numbers div:nth-child(n+3) { border-top: 1px solid var(--border); }
   .principles { grid-template-columns: 1fr; }
-  .board { grid-template-columns: 1fr; }
-  .anatomy, .type-grid { grid-template-columns: 1fr; }
   .map { height: 460px; }
   .map__card { left: 12px; right: 12px; bottom: 12px; max-width: none; }
   .compare-wrap { overflow-x: auto; }
@@ -1023,9 +976,6 @@ a.contact-item:hover { border-color: rgba(212, 175, 94, .5); transform: translat
   .numbers { grid-template-columns: 1fr; }
   .numbers div { border-left: 0 !important; padding-left: 0 !important; border-top: 1px solid var(--border); }
   .license { grid-template-columns: 1fr; padding: 26px; }
-  .swatches { grid-template-columns: 1fr 1fr; }
-  .icon-grid { grid-template-columns: repeat(3, 1fr); }
-  .lockup__word { font-size: 40px; }
   .cta-band h2 { font-size: 44px; }
 }
 
