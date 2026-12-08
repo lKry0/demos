@@ -1045,7 +1045,7 @@ a.contact-item:hover { border-color: rgba(212, 175, 94, .5); transform: translat
 .curtain.is-lifting .curtain__inner { transform: translateY(-60px); opacity: 0; }
 .curtain .mark { width: 96px; filter: drop-shadow(0 10px 30px rgba(212, 175, 94, .35)); opacity: 0; transform: perspective(500px) rotateY(-100deg) scale(.8); transition: transform .45s var(--ease), opacity .25s; }
 .curtain.is-shown .mark { opacity: 1; transform: none; }
-.curtain__phrase { font-size: clamp(28px, 4.6vw, 60px); font-weight: 700; line-height: 1.04; letter-spacing: -.035em; }
+.curtain__word .brand__wize { display: block; height: clamp(30px, 4vw, 46px); color: var(--text); }
 .curtain .slide__line > span { transition-duration: .4s; }
 .curtain.is-shown .slide__line > span { transform: none; }
 .curtain__bar { position: relative; width: 140px; height: 2px; background: rgba(255, 255, 255, .12); overflow: hidden; }

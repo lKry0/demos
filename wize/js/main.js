@@ -8,7 +8,7 @@
    6. Programs page: scroll spy
    7. Reveal on scroll
    8. Floating Apply button
-   9. Page transitions: curtain with the logo and a random hero phrase
+   9. Page transitions: curtain with the logo and the WIZE wordmark
    10. 404 page: the eye of the logo follows the cursor
    Before section 1: analytics (track() for Google Tag Manager) and where the visitor came from.
    Each block checks that its elements exist, so one file works on every page.
@@ -838,30 +838,21 @@ if (floatBtn && firstScreen) {
 
 /* ---------- 9. Page transitions ---------- */
 // The effect of Barba.js, but with normal page loads: a curtain covers the screen with the logo
-// and a random hero phrase, the next page opens under it and the curtain lifts.
+// and the WIZE wordmark, the next page opens under it and the curtain lifts.
 // Links stay plain links, so nothing on the site has to be re-initialised after a page change.
-const PHRASES = [
-  ['The bank said no.', 'That\'s where we start.'],
-  ['Think Wize.', 'Get Funded.'],
-  ['Your home\'s equity.', 'Your next move.'],
-  ['Not a typical file?', 'We speak your numbers.']
-];
-
 const curtain = document.createElement('div');
 curtain.className = 'curtain';
 curtain.setAttribute('aria-hidden', 'true');
 curtain.innerHTML =
   '<div class="curtain__inner">' + MARK_SVG +
-    '<p class="curtain__phrase"><span class="slide__line"><span></span></span><span class="slide__line"><span></span></span></p>' +
+    '<span class="curtain__word slide__line"><span></span></span>' +
     '<i class="curtain__bar"></i>' +
   '</div>';
 document.body.appendChild(curtain);
 
-function setPhrase(index) {
-  const lines = curtain.querySelectorAll('.slide__line > span');
-  lines[0].textContent = PHRASES[index][0];
-  lines[1].textContent = PHRASES[index][1];
-}
+// The WIZE wordmark (SVG made by build.py) is already in the header: copy it
+const wordmark = document.querySelector('.brand__wize');
+if (wordmark) curtain.querySelector('.curtain__word > span').appendChild(wordmark.cloneNode(true));
 
 // Put the curtain into a state at once, without animation
 function setCurtain(classes) {
@@ -876,22 +867,21 @@ function isSamePage(url) {
   return clean(url.pathname) === clean(location.pathname);
 }
 
-// Arriving from another page: start covered with the same phrase, then lift the curtain
-let savedPhrase = null;
+// Arriving from another page: start covered, then lift the curtain
+let cameFromSite = false;
 try {
-  savedPhrase = sessionStorage.getItem('wize-phrase');
-  sessionStorage.removeItem('wize-phrase');
+  cameFromSite = sessionStorage.getItem('wize-curtain') !== null;
+  sessionStorage.removeItem('wize-curtain');
 } catch (err) { /* storage blocked: no transition */ }
 
-if (savedPhrase !== null) {
-  setPhrase(Number(savedPhrase) || 0);
+if (cameFromSite) {
   setCurtain('is-covering is-shown');
   document.documentElement.classList.remove('is-entering');
   setTimeout(() => curtain.classList.add('is-lifting'), 100);
   setTimeout(() => setCurtain(''), 600);
 }
 
-// Leaving: cover the screen, show the phrase, then open the next page
+// Leaving: cover the screen, show the logo, then open the next page
 document.addEventListener('click', e => {
   const link = e.target.closest('a[href]');
   if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -902,9 +892,7 @@ document.addEventListener('click', e => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   e.preventDefault();
-  const index = Math.floor(Math.random() * PHRASES.length);
-  setPhrase(index);
-  try { sessionStorage.setItem('wize-phrase', index); } catch (err) { /* the next page just opens without the curtain */ }
+  try { sessionStorage.setItem('wize-curtain', '1'); } catch (err) { /* the next page just opens without the curtain */ }
   setCurtain('');
   curtain.classList.add('is-covering');
   setTimeout(() => curtain.classList.add('is-shown'), 100);
@@ -915,7 +903,7 @@ document.addEventListener('click', e => {
 window.addEventListener('pageshow', e => {
   if (!e.persisted) return;
   setCurtain('');
-  try { sessionStorage.removeItem('wize-phrase'); } catch (err) { /* nothing to clean */ }
+  try { sessionStorage.removeItem('wize-curtain'); } catch (err) { /* nothing to clean */ }
 });
 
 /* ---------- 10. 404 page: the eye follows the cursor ---------- */
