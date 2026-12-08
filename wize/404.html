@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-demo>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,21 +8,37 @@
   <title>Page not found · Wize Funding Group (demo)</title>
   <meta name="description" content="This page does not exist. Find a loan program, a calculator or contact Wize Funding Group.">
 
-  <!-- Link preview (Telegram, WhatsApp) -->
+  <!-- Link preview (Telegram, WhatsApp, Facebook, X) -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Wize Funding Group · website concept">
-  <meta property="og:description" content="Think Wize. Get Funded.">
-  <meta property="og:image" content="https://lkry0.github.io/demos/wize/og.jpg">
+  <meta property="og:site_name" content="Wize Funding Group">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Page not found · Wize Funding Group (demo)">
+  <meta property="og:description" content="This page does not exist. Find a loan program, a calculator or contact Wize Funding Group.">
   <meta property="og:url" content="https://lkry0.github.io/demos/wize/404.html">
+  <meta property="og:image" content="https://lkry0.github.io/demos/wize/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wize Funding Group: The bank said no. That's where we start.">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Page transition: arriving from another page of the site, keep the screen covered until the curtain lifts -->
-  <script>try { if (sessionStorage.getItem("wize-phrase") !== null) document.documentElement.classList.add("is-entering"); } catch (e) {}</script>
+  <!-- Icons: browser tab (SVG, PNG for older browsers), iPhone home screen -->
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta name="theme-color" content="#0A1A33">
+
+  <!-- Runs before the page is drawn: "js" = scripts work (blocks may hide until they scroll in);
+       "is-entering" = we came from another page of the site, keep the screen covered until the curtain lifts -->
+  <script>
+    document.documentElement.classList.add("js");
+    try { if (sessionStorage.getItem("wize-phrase") !== null) document.documentElement.classList.add("is-entering"); } catch (e) {}
+  </script>
+  <!-- Google Tag Manager: set GTM_ID in build.py. Site events: generate_lead, phone_click, calc_apply (js/main.js, track()) -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=11">
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
 
@@ -63,7 +79,7 @@
     <div class="container header__inner">
       <a href="index.html" class="brand" aria-label="Wize Funding Group, home">
         <svg class="mark" viewBox="0 0 120 124" aria-hidden="true"><path class="mark__compass" d="M60 6 92.4 66 84.4 74.1 60 29 35.6 74.1 27.6 66ZM18.9 82.1 23.4 86.6 4.6 108.5ZM101.1 82.1 96.6 86.6 115.4 108.5Z"/><path class="mark__square" d="M5.6 65.6 23.9 65.6 60 101.7 96.1 65.6 114.4 65.6 60 120Z"/><path class="mark__eye" fill-rule="evenodd" d="M45.4 66.7Q60 51 74.6 66.7Q60 82.4 45.4 66.7ZM49 66.7Q60 55.8 71 66.7Q60 77.5 49 66.7ZM54.56 66.7a5.44 5.44 0 1 0 10.88 0a5.44 5.44 0 1 0 -10.88 0ZM57.8 66.7a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM44.3 62Q60 44.2 75.7 62Q60 48.4 44.3 62Z"/></svg>
-        <span class="brand__word">WIZE<small>Funding Group</small></span>
+        <span class="brand__word"><svg class="brand__wize" viewBox="-26 -740 3511 790" aria-hidden="true"><path d="M46 -694H181L350 -194L304 16ZM528 -716 543 -623 337 -95Q337 -95 331 -78Q325 -61 320 -35Q314 -10 313 16H304L280 -93L519 -716ZM528 -715 745 -195 706 16 471 -546ZM922 -694 734 -95Q734 -95 729 -77Q724 -59 719 -34Q715 -8 715 16H706L683 -83L857 -694ZM838 -628Q846 -658 833 -674Q820 -690 800 -690H791V-700H997V-690Q997 -690 993 -690Q989 -690 989 -690Q966 -690 939 -676Q912 -661 901 -628ZM205 -628H70Q57 -661 31 -676Q5 -690 -18 -690Q-18 -690 -22 -690Q-26 -690 -26 -690V-700H251V-690H242Q223 -690 209 -674Q194 -658 205 -628ZM1522 -700V0H1400V-700ZM1403 -73V0H1323V-10Q1323 -10 1329 -10Q1336 -10 1336 -10Q1362 -10 1380 -28Q1399 -47 1400 -73ZM1403 -627H1400Q1399 -653 1380 -672Q1362 -690 1336 -690Q1336 -690 1329 -690Q1323 -690 1323 -690V-700H1403ZM1519 -73H1522Q1523 -47 1541 -28Q1560 -10 1586 -10Q1586 -10 1592 -10Q1598 -10 1599 -10V0H1519ZM1519 -627V-700H1599V-690Q1598 -690 1592 -690Q1586 -690 1586 -690Q1560 -690 1541 -672Q1523 -653 1522 -627ZM2542 -714Q2542 -714 2542 -710Q2542 -705 2542 -705L2130 0H1995V-9L2379 -663H2009V-701H2436Q2456 -701 2478 -703Q2501 -705 2518 -708Q2536 -711 2542 -714ZM2536 -38 2530 0H2063V-38ZM2573 -186 2538 0H2372L2383 -30L2397 -38Q2460 -38 2502 -79Q2545 -120 2563 -186ZM2106 -663Q2067 -662 2043 -638Q2019 -614 2019 -575V-561H2009V-666H2106ZM2009 -719Q2019 -715 2039 -711Q2060 -707 2085 -704Q2110 -701 2131 -701L2009 -690ZM3150 -700V0H3028V-700ZM3415 -39 3432 0H3147V-39ZM3377 -364V-326H3147V-364ZM3424 -700V-661H3147V-700ZM3485 -190 3435 0H3248L3284 -39Q3335 -39 3372 -58Q3409 -76 3434 -110Q3459 -145 3475 -190ZM3377 -328V-242H3367V-253Q3367 -284 3346 -305Q3325 -326 3294 -326V-328ZM3377 -448V-362H3294V-364Q3325 -365 3346 -386Q3367 -407 3367 -438V-448ZM3424 -664V-560H3414V-574Q3414 -612 3390 -637Q3366 -661 3326 -662V-664ZM3424 -718V-689L3302 -700Q3324 -700 3348 -703Q3373 -706 3394 -710Q3415 -714 3424 -718ZM3031 -73V0H2951V-10Q2951 -10 2957 -10Q2964 -10 2964 -10Q2990 -10 3008 -28Q3027 -47 3028 -73ZM3031 -627H3028Q3027 -653 3009 -672Q2990 -690 2964 -690Q2964 -690 2958 -690Q2951 -690 2951 -690L2951 -700H3031Z"/></svg><small>Funding Group</small></span>
       </a>
 
       <nav class="nav" id="nav" aria-label="Main">
@@ -108,7 +124,7 @@
       <div class="container">
         <!-- "4 0 4" where the zero is the logo. The eye follows the cursor and blinks (js/main.js, section 10). -->
         <p class="nf__code" aria-label="Error 404">
-          <span aria-hidden="true">4</span>
+          <svg class="serif serif--outline" viewBox="18 -740 549 790" aria-hidden="true"><defs><mask id="serif-7"><rect x="-82" y="-900" width="749" height="1100" fill="white"/><path d="M333 -567 444 -714H454V-1H333ZM444 -714 454 -662 131 -300H497Q525 -300 536 -307Q548 -314 557 -328H567L541 -225H18V-235ZM454 -64Q454 -42 471 -26Q487 -10 509 -10H520V0H266L267 -10H277Q300 -10 316 -26Q333 -41 333 -64Z" fill="black"/></mask></defs><path class="serif__line" d="M333 -567 444 -714H454V-1H333ZM444 -714 454 -662 131 -300H497Q525 -300 536 -307Q548 -314 557 -328H567L541 -225H18V-235ZM454 -64Q454 -42 471 -26Q487 -10 509 -10H520V0H266L267 -10H277Q300 -10 316 -26Q333 -41 333 -64Z" mask="url(#serif-7)"/></svg>
           <svg class="mark nf__mark is-idle" viewBox="0 0 120 124" aria-hidden="true">
             <defs>
               <clipPath id="nf-eye-clip"><path d="M49 66.7Q60 55.8 71 66.7Q60 77.5 49 66.7Z"/></clipPath>
@@ -123,7 +139,7 @@
               </g>
             </g>
           </svg>
-          <span aria-hidden="true">4</span>
+          <svg class="serif serif--outline" viewBox="18 -740 549 790" aria-hidden="true"><defs><mask id="serif-8"><rect x="-82" y="-900" width="749" height="1100" fill="white"/><path d="M333 -567 444 -714H454V-1H333ZM444 -714 454 -662 131 -300H497Q525 -300 536 -307Q548 -314 557 -328H567L541 -225H18V-235ZM454 -64Q454 -42 471 -26Q487 -10 509 -10H520V0H266L267 -10H277Q300 -10 316 -26Q333 -41 333 -64Z" fill="black"/></mask></defs><path class="serif__line" d="M333 -567 444 -714H454V-1H333ZM444 -714 454 -662 131 -300H497Q525 -300 536 -307Q548 -314 557 -328H567L541 -225H18V-235ZM454 -64Q454 -42 471 -26Q487 -10 509 -10H520V0H266L267 -10H277Q300 -10 316 -26Q333 -41 333 -64Z" mask="url(#serif-8)"/></svg>
         </p>
 
         <span class="label">Page not found</span>
@@ -158,7 +174,7 @@
         <div class="footer__about">
           <a href="index.html" class="brand" aria-label="Wize Funding Group, home">
             <svg class="mark" viewBox="0 0 120 124" aria-hidden="true"><path class="mark__compass" d="M60 6 92.4 66 84.4 74.1 60 29 35.6 74.1 27.6 66ZM18.9 82.1 23.4 86.6 4.6 108.5ZM101.1 82.1 96.6 86.6 115.4 108.5Z"/><path class="mark__square" d="M5.6 65.6 23.9 65.6 60 101.7 96.1 65.6 114.4 65.6 60 120Z"/><path class="mark__eye" fill-rule="evenodd" d="M45.4 66.7Q60 51 74.6 66.7Q60 82.4 45.4 66.7ZM49 66.7Q60 55.8 71 66.7Q60 77.5 49 66.7ZM54.56 66.7a5.44 5.44 0 1 0 10.88 0a5.44 5.44 0 1 0 -10.88 0ZM57.8 66.7a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM44.3 62Q60 44.2 75.7 62Q60 48.4 44.3 62Z"/></svg>
-            <span class="brand__word">WIZE<small>Funding Group</small></span>
+            <span class="brand__word"><svg class="brand__wize" viewBox="-26 -740 3511 790" aria-hidden="true"><path d="M46 -694H181L350 -194L304 16ZM528 -716 543 -623 337 -95Q337 -95 331 -78Q325 -61 320 -35Q314 -10 313 16H304L280 -93L519 -716ZM528 -715 745 -195 706 16 471 -546ZM922 -694 734 -95Q734 -95 729 -77Q724 -59 719 -34Q715 -8 715 16H706L683 -83L857 -694ZM838 -628Q846 -658 833 -674Q820 -690 800 -690H791V-700H997V-690Q997 -690 993 -690Q989 -690 989 -690Q966 -690 939 -676Q912 -661 901 -628ZM205 -628H70Q57 -661 31 -676Q5 -690 -18 -690Q-18 -690 -22 -690Q-26 -690 -26 -690V-700H251V-690H242Q223 -690 209 -674Q194 -658 205 -628ZM1522 -700V0H1400V-700ZM1403 -73V0H1323V-10Q1323 -10 1329 -10Q1336 -10 1336 -10Q1362 -10 1380 -28Q1399 -47 1400 -73ZM1403 -627H1400Q1399 -653 1380 -672Q1362 -690 1336 -690Q1336 -690 1329 -690Q1323 -690 1323 -690V-700H1403ZM1519 -73H1522Q1523 -47 1541 -28Q1560 -10 1586 -10Q1586 -10 1592 -10Q1598 -10 1599 -10V0H1519ZM1519 -627V-700H1599V-690Q1598 -690 1592 -690Q1586 -690 1586 -690Q1560 -690 1541 -672Q1523 -653 1522 -627ZM2542 -714Q2542 -714 2542 -710Q2542 -705 2542 -705L2130 0H1995V-9L2379 -663H2009V-701H2436Q2456 -701 2478 -703Q2501 -705 2518 -708Q2536 -711 2542 -714ZM2536 -38 2530 0H2063V-38ZM2573 -186 2538 0H2372L2383 -30L2397 -38Q2460 -38 2502 -79Q2545 -120 2563 -186ZM2106 -663Q2067 -662 2043 -638Q2019 -614 2019 -575V-561H2009V-666H2106ZM2009 -719Q2019 -715 2039 -711Q2060 -707 2085 -704Q2110 -701 2131 -701L2009 -690ZM3150 -700V0H3028V-700ZM3415 -39 3432 0H3147V-39ZM3377 -364V-326H3147V-364ZM3424 -700V-661H3147V-700ZM3485 -190 3435 0H3248L3284 -39Q3335 -39 3372 -58Q3409 -76 3434 -110Q3459 -145 3475 -190ZM3377 -328V-242H3367V-253Q3367 -284 3346 -305Q3325 -326 3294 -326V-328ZM3377 -448V-362H3294V-364Q3325 -365 3346 -386Q3367 -407 3367 -438V-448ZM3424 -664V-560H3414V-574Q3414 -612 3390 -637Q3366 -661 3326 -662V-664ZM3424 -718V-689L3302 -700Q3324 -700 3348 -703Q3373 -706 3394 -710Q3415 -714 3424 -718ZM3031 -73V0H2951V-10Q2951 -10 2957 -10Q2964 -10 2964 -10Q2990 -10 3008 -28Q3027 -47 3028 -73ZM3031 -627H3028Q3027 -653 3009 -672Q2990 -690 2964 -690Q2964 -690 2958 -690Q2951 -690 2951 -690L2951 -700H3031Z"/></svg><small>Funding Group</small></span>
           </a>
           <p>Independent mortgage and business financing broker in Burbank, California. Twenty years in lending.</p>
         </div>
@@ -179,6 +195,7 @@
             <li><a href="about.html">About</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li><a href="index.html#calculators">Calculators</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
           </ul>
         </div>
         <div>
@@ -200,7 +217,7 @@
         </svg>
         <p>
           <strong>Wize Funding Group</strong> · NMLS #2851276 · California DRE #02445191 ·
-          <a href="https://www.nmlsconsumeraccess.org/" target="_blank" rel="noopener">NMLS Consumer Access</a> · Equal Housing Opportunity.
+          <a href="https://www.nmlsconsumeraccess.org/" target="_blank" rel="noopener">NMLS Consumer Access</a> · <a href="privacy.html">Privacy Policy</a> · Equal Housing Opportunity.
           This is not a commitment to lend. All loans are subject to credit approval, underwriting guidelines and property appraisal.
           Rates, terms and programs are subject to change without notice. Calculators provide estimates for illustration only.
         </p>
@@ -213,6 +230,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=11"></script>
+  <script src="js/main.js?v=14"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-demo>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,22 +7,39 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Loan programs · Wize Funding Group (demo)</title>
   <meta name="description" content="Residential, investment, commercial, business, equipment and professional practice financing in California.">
+  <link rel="canonical" href="https://lkry0.github.io/demos/wize/programs.html">
 
-  <!-- Link preview (Telegram, WhatsApp) -->
+  <!-- Link preview (Telegram, WhatsApp, Facebook, X) -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Wize Funding Group · website concept">
-  <meta property="og:description" content="Think Wize. Get Funded.">
-  <meta property="og:image" content="https://lkry0.github.io/demos/wize/og.jpg">
+  <meta property="og:site_name" content="Wize Funding Group">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Loan programs · Wize Funding Group (demo)">
+  <meta property="og:description" content="Residential, investment, commercial, business, equipment and professional practice financing in California.">
   <meta property="og:url" content="https://lkry0.github.io/demos/wize/programs.html">
+  <meta property="og:image" content="https://lkry0.github.io/demos/wize/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wize Funding Group: The bank said no. That's where we start.">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Page transition: arriving from another page of the site, keep the screen covered until the curtain lifts -->
-  <script>try { if (sessionStorage.getItem("wize-phrase") !== null) document.documentElement.classList.add("is-entering"); } catch (e) {}</script>
+  <!-- Icons: browser tab (SVG, PNG for older browsers), iPhone home screen -->
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta name="theme-color" content="#0A1A33">
+
+  <!-- Runs before the page is drawn: "js" = scripts work (blocks may hide until they scroll in);
+       "is-entering" = we came from another page of the site, keep the screen covered until the curtain lifts -->
+  <script>
+    document.documentElement.classList.add("js");
+    try { if (sessionStorage.getItem("wize-phrase") !== null) document.documentElement.classList.add("is-entering"); } catch (e) {}
+  </script>
+  <!-- Google Tag Manager: set GTM_ID in build.py. Site events: generate_lead, phone_click, calc_apply (js/main.js, track()) -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=11">
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
 
@@ -63,7 +80,7 @@
     <div class="container header__inner">
       <a href="index.html" class="brand" aria-label="Wize Funding Group, home">
         <svg class="mark" viewBox="0 0 120 124" aria-hidden="true"><path class="mark__compass" d="M60 6 92.4 66 84.4 74.1 60 29 35.6 74.1 27.6 66ZM18.9 82.1 23.4 86.6 4.6 108.5ZM101.1 82.1 96.6 86.6 115.4 108.5Z"/><path class="mark__square" d="M5.6 65.6 23.9 65.6 60 101.7 96.1 65.6 114.4 65.6 60 120Z"/><path class="mark__eye" fill-rule="evenodd" d="M45.4 66.7Q60 51 74.6 66.7Q60 82.4 45.4 66.7ZM49 66.7Q60 55.8 71 66.7Q60 77.5 49 66.7ZM54.56 66.7a5.44 5.44 0 1 0 10.88 0a5.44 5.44 0 1 0 -10.88 0ZM57.8 66.7a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM44.3 62Q60 44.2 75.7 62Q60 48.4 44.3 62Z"/></svg>
-        <span class="brand__word">WIZE<small>Funding Group</small></span>
+        <span class="brand__word"><svg class="brand__wize" viewBox="-26 -740 3511 790" aria-hidden="true"><path d="M46 -694H181L350 -194L304 16ZM528 -716 543 -623 337 -95Q337 -95 331 -78Q325 -61 320 -35Q314 -10 313 16H304L280 -93L519 -716ZM528 -715 745 -195 706 16 471 -546ZM922 -694 734 -95Q734 -95 729 -77Q724 -59 719 -34Q715 -8 715 16H706L683 -83L857 -694ZM838 -628Q846 -658 833 -674Q820 -690 800 -690H791V-700H997V-690Q997 -690 993 -690Q989 -690 989 -690Q966 -690 939 -676Q912 -661 901 -628ZM205 -628H70Q57 -661 31 -676Q5 -690 -18 -690Q-18 -690 -22 -690Q-26 -690 -26 -690V-700H251V-690H242Q223 -690 209 -674Q194 -658 205 -628ZM1522 -700V0H1400V-700ZM1403 -73V0H1323V-10Q1323 -10 1329 -10Q1336 -10 1336 -10Q1362 -10 1380 -28Q1399 -47 1400 -73ZM1403 -627H1400Q1399 -653 1380 -672Q1362 -690 1336 -690Q1336 -690 1329 -690Q1323 -690 1323 -690V-700H1403ZM1519 -73H1522Q1523 -47 1541 -28Q1560 -10 1586 -10Q1586 -10 1592 -10Q1598 -10 1599 -10V0H1519ZM1519 -627V-700H1599V-690Q1598 -690 1592 -690Q1586 -690 1586 -690Q1560 -690 1541 -672Q1523 -653 1522 -627ZM2542 -714Q2542 -714 2542 -710Q2542 -705 2542 -705L2130 0H1995V-9L2379 -663H2009V-701H2436Q2456 -701 2478 -703Q2501 -705 2518 -708Q2536 -711 2542 -714ZM2536 -38 2530 0H2063V-38ZM2573 -186 2538 0H2372L2383 -30L2397 -38Q2460 -38 2502 -79Q2545 -120 2563 -186ZM2106 -663Q2067 -662 2043 -638Q2019 -614 2019 -575V-561H2009V-666H2106ZM2009 -719Q2019 -715 2039 -711Q2060 -707 2085 -704Q2110 -701 2131 -701L2009 -690ZM3150 -700V0H3028V-700ZM3415 -39 3432 0H3147V-39ZM3377 -364V-326H3147V-364ZM3424 -700V-661H3147V-700ZM3485 -190 3435 0H3248L3284 -39Q3335 -39 3372 -58Q3409 -76 3434 -110Q3459 -145 3475 -190ZM3377 -328V-242H3367V-253Q3367 -284 3346 -305Q3325 -326 3294 -326V-328ZM3377 -448V-362H3294V-364Q3325 -365 3346 -386Q3367 -407 3367 -438V-448ZM3424 -664V-560H3414V-574Q3414 -612 3390 -637Q3366 -661 3326 -662V-664ZM3424 -718V-689L3302 -700Q3324 -700 3348 -703Q3373 -706 3394 -710Q3415 -714 3424 -718ZM3031 -73V0H2951V-10Q2951 -10 2957 -10Q2964 -10 2964 -10Q2990 -10 3008 -28Q3027 -47 3028 -73ZM3031 -627H3028Q3027 -653 3009 -672Q2990 -690 2964 -690Q2964 -690 2958 -690Q2951 -690 2951 -690L2951 -700H3031Z"/></svg><small>Funding Group</small></span>
       </a>
 
       <nav class="nav" id="nav" aria-label="Main">
@@ -139,7 +156,7 @@
       <div class="container">
         <div class="program__head">
           <div>
-            <div class="program__num"><b>01</b><span class="label label--left">Real estate</span></div>
+            <div class="program__num"><b><svg class="serif serif--outline" viewBox="52 -740 911 790" aria-hidden="true"><defs><mask id="serif-1"><rect x="-48" y="-900" width="1111" height="1100" fill="white"/><path d="M317 -714Q400 -714 459 -669Q519 -625 550 -543Q582 -462 582 -350Q582 -239 550 -157Q519 -75 459 -31Q400 14 317 14Q234 14 175 -31Q116 -75 84 -157Q52 -239 52 -350Q52 -462 84 -543Q116 -625 175 -669Q234 -714 317 -714ZM317 -676Q251 -676 215 -592Q178 -507 178 -350Q178 -193 215 -108Q251 -24 317 -24Q384 -24 420 -108Q456 -193 456 -350Q456 -507 420 -592Q384 -676 317 -676ZM963 0V-10H942Q920 -10 903 -26Q887 -41 887 -63V-714H877Q857 -697 832 -686Q806 -674 780 -668Q753 -661 728 -656Q702 -652 682 -650V-640H712Q738 -640 752 -626Q766 -613 766 -583V-64Q766 -42 750 -26Q734 -10 711 -10H690L689 0Z" fill="black"/></mask></defs><path class="serif__line" d="M317 -714Q400 -714 459 -669Q519 -625 550 -543Q582 -462 582 -350Q582 -239 550 -157Q519 -75 459 -31Q400 14 317 14Q234 14 175 -31Q116 -75 84 -157Q52 -239 52 -350Q52 -462 84 -543Q116 -625 175 -669Q234 -714 317 -714ZM317 -676Q251 -676 215 -592Q178 -507 178 -350Q178 -193 215 -108Q251 -24 317 -24Q384 -24 420 -108Q456 -193 456 -350Q456 -507 420 -592Q384 -676 317 -676ZM963 0V-10H942Q920 -10 903 -26Q887 -41 887 -63V-714H877Q857 -697 832 -686Q806 -674 780 -668Q753 -661 728 -656Q702 -652 682 -650V-640H712Q738 -640 752 -626Q766 -613 766 -583V-64Q766 -42 750 -26Q734 -10 711 -10H690L689 0Z" mask="url(#serif-1)"/></svg></b><span class="label label--left">Real estate</span></div>
             <h2 class="program__title">Residential Mortgage</h2>
             <p class="program__lead">Buy or refinance the home you live in. From first-time buyers to jumbo loans, from W-2 income to bank statements and ITIN.</p>
             <div class="program__for">
@@ -212,7 +229,7 @@
       <div class="container">
         <div class="program__head">
           <div>
-            <div class="program__num"><b>02</b><span class="label label--left">Real estate</span></div>
+            <div class="program__num"><b><svg class="serif serif--outline" viewBox="52 -740 1143 790" aria-hidden="true"><defs><mask id="serif-2"><rect x="-48" y="-900" width="1343" height="1100" fill="white"/><path d="M317 -714Q400 -714 459 -669Q519 -625 550 -543Q582 -462 582 -350Q582 -239 550 -157Q519 -75 459 -31Q400 14 317 14Q234 14 175 -31Q116 -75 84 -157Q52 -239 52 -350Q52 -462 84 -543Q116 -625 175 -669Q234 -714 317 -714ZM317 -676Q251 -676 215 -592Q178 -507 178 -350Q178 -193 215 -108Q251 -24 317 -24Q384 -24 420 -108Q456 -193 456 -350Q456 -507 420 -592Q384 -676 317 -676ZM728 -504 690 -644Q714 -666 749 -681Q784 -697 824 -705Q864 -714 903 -714Q975 -714 1031 -690Q1086 -666 1118 -621Q1149 -576 1149 -513Q1149 -463 1127 -415Q1106 -367 1071 -322Q1036 -278 995 -238Q954 -198 915 -164Q876 -131 846 -105H1060Q1090 -105 1111 -114Q1133 -123 1150 -144Q1168 -165 1185 -198H1195L1139 0H684V-10Q723 -51 767 -100Q812 -149 856 -202Q900 -256 937 -311Q973 -366 995 -419Q1017 -472 1017 -519Q1017 -594 980 -636Q943 -679 880 -676Q813 -673 775 -629Q737 -586 738 -504Z" fill="black"/></mask></defs><path class="serif__line" d="M317 -714Q400 -714 459 -669Q519 -625 550 -543Q582 -462 582 -350Q582 -239 550 -157Q519 -75 459 -31Q400 14 317 14Q234 14 175 -31Q116 -75 84 -157Q52 -239 52 -350Q52 -462 84 -543Q116 -625 175 -669Q234 -714 317 -714ZM317 -676Q251 -676 215 -592Q178 -507 178 -350Q178 -193 215 -108Q251 -24 317 -24Q384 -24 420 -108Q456 -193 456 -350Q456 -507 420 -592Q384 -676 317 -676ZM728 -504 690 -644Q714 -666 749 -681Q784 -697 824 -705Q864 -714 903 -714Q975 -714 1031 -690Q1086 -666 1118 -621Q1149 -576 1149 -513Q1149 -463 1127 -415Q1106 -367 1071 -322Q1036 -278 995 -238Q954 -198 915 -164Q876 -131 846 -105H1060Q1090 -105 1111 -114Q1133 -123 1150 -144Q1168 -165 1185 -198H1195L1139 0H684V-10Q723 -51 767 -100Q812 -149 856 -202Q900 -256 937 -311Q973 -366 995 -419Q1017 -472 1017 -519Q1017 -594 980 -636Q943 -679 880 -676Q813 -673 775 -629Q737 -586 738 -504Z" mask="url(#serif-2)"/></svg></b><span class="label label--left">Real estate</span></div>
             <h2 class="program__title">Investment Property</h2>
             <p class="program__lead">Rent it, flip it or bridge it. Programs that look at the deal and the property, not only at your tax return.</p>
             <div class="program__for">
@@ -279,7 +296,7 @@
       <div class="container">
         <div class="program__head">
           <div>
-            <div class="program__num"><b>03</b><span class="label label--left">Real estate</span></div>
+            <div class="program__num"><b><svg class="serif serif--outline" viewBox="52 -740 1068 790" aria-hidden="true"><defs><mask id="serif-3"><rect x="-48" y="-900" width="1268" height="1100" fill="white"/><path d="M317 -714Q400 -714 459 -669Q519 -625 550 -543Q582 -462 582 -350Q582 -239 550 -157Q519 -75 459 -31Q400 14 317 14Q234 14 175 -31Q116 -75 84 -157Q52 -239 52 -350Q52 -462 84 -543Q116 -625 175 -669Q234 -714 317 -714ZM317 -676Q251 -676 215 -592Q178 -507 178 -350Q178 -193 215 -108Q251 -24 317 -24Q384 -24 420 -108Q456 -193 456 -350Q456 -507 420 -592Q384 -676 317 -676ZM876 -712Q945 -714 994 -694Q1043 -674 1070 -638Q1096 -602 1096 -554Q1096 -515 1080 -483Q1064 -452 1038 -430Q1012 -409 981 -400Q951 -392 923 -399Q955 -399 989 -388Q1023 -378 1053 -355Q1083 -332 1101 -296Q1119 -260 1119 -210Q1119 -153 1094 -107Q1070 -60 1027 -26Q984 8 928 27Q873 46 810 48Q748 50 685 32L687 22Q748 23 802 6Q856 -10 898 -42Q940 -74 964 -119Q988 -163 988 -218Q988 -276 960 -313Q933 -349 888 -367Q844 -384 791 -384L793 -394Q838 -394 879 -415Q921 -436 946 -474Q971 -513 968 -565Q966 -598 950 -623Q935 -648 909 -661Q882 -675 845 -674Q784 -672 753 -630Q723 -589 726 -516H716L682 -641Q712 -670 760 -690Q808 -710 876 -712Z" fill="black"/></mask></defs><path class="serif__line" d="M317 -714Q400 -714 459 -669Q519 -625 550 -543Q582 -462 582 -350Q582 -239 550 -157Q519 -75 459 -31Q400 14 317 14Q234 14 175 -31Q116 -75 84 -157Q52 -239 52 -350Q52 -462 84 -543Q116 -625 175 -669Q234 -714 317 -714ZM317 -676Q251 -676 215 -592Q178 -507 178 -350Q178 -193 215 -108Q251 -24 317 -24Q384 -24 420 -108Q456 -193 456 -350Q456 -507 420 -592Q384 -676 317 -676ZM876 -712Q945 -714 994 -694Q1043 -674 1070 -638Q1096 -602 1096 -554Q1096 -515 1080 -483Q1064 -452 1038 -430Q1012 -409 981 -400Q951 -392 923 -399Q955 -399 989 -388Q1023 -378 1053 -355Q1083 -332 1101 -296Q1119 -260 1119 -210Q1119 -153 1094 -107Q1070 -60 1027 -26Q984 8 928 27Q873 46 810 48Q748 50 685 32L687 22Q748 23 802 6Q856 -10 898 -42Q940 -74 964 -119Q988 -163 988 -218Q988 -276 960 -313Q933 -349 888 -367Q844 -384 791 -384L793 -394Q838 -394 879 -415Q921 -436 946 -474Q971 -513 968 -565Q966 -598 950 -623Q935 -648 909 -661Q882 -675 845 -674Q784 -672 753 -630Q723 -589 726 -516H716L682 -641Q712 -670 760 -690Q808 -710 876 -712Z" mask="url(#serif-3)"/></svg></b><span class="label label--left">Real estate</span></div>
             <h2 class="program__title">Commercial Real Estate</h2>
             <p class="program__lead">Multifamily, office, retail and ground-up construction. Financing for properties that earn income, sized on the income they earn.</p>
             <div class="program__for">
@@ -345,7 +362,7 @@
       <div class="container">
         <div class="program__head">
           <div>
-            <div class="program__num"><b>04</b><span class="label label--left">Business</span></div>
+            <div class="program__num"><b><svg class="serif serif--outline" viewBox="52 -740 1149 790" aria-hidden="true"><defs><mask id="serif-4"><rect x="-48" y="-900" width="1349" height="1100" fill="white"/><path d="M317 -714Q400 -714 459 -669Q519 -625 550 -543Q582 -462 582 -350Q582 -239 550 -157Q519 -75 459 -31Q400 14 317 14Q234 14 175 -31Q116 -75 84 -157Q52 -239 52 -350Q52 -462 84 -543Q116 -625 175 -669Q234 -714 317 -714ZM317 -676Q251 -676 215 -592Q178 -507 178 -350Q178 -193 215 -108Q251 -24 317 -24Q384 -24 420 -108Q456 -193 456 -350Q456 -507 420 -592Q384 -676 317 -676ZM967 -567 1078 -714H1088V-1H967ZM1078 -714 1088 -662 765 -300H1131Q1159 -300 1170 -307Q1182 -314 1191 -328H1201L1175 -225H652V-235ZM1088 -64Q1088 -42 1105 -26Q1121 -10 1143 -10H1154V0H900L901 -10H911Q934 -10 950 -26Q967 -41 967 -64Z" fill="black"/></mask></defs><path class="serif__line" d="M317 -714Q400 -714 459 -669Q519 -625 550 -543Q582 -462 582 -350Q582 -239 550 -157Q519 -75 459 -31Q400 14 317 14Q234 14 175 -31Q116 -75 84 -157Q52 -239 52 -350Q52 -462 84 -543Q116 -625 175 -669Q234 -714 317 -714ZM317 -676Q251 -676 215 -592Q178 -507 178 -350Q178 -193 215 -108Q251 -24 317 -24Q384 -24 420 -108Q456 -193 456 -350Q456 -507 420 -592Q384 -676 317 -676ZM967 -567 1078 -714H1088V-1H967ZM1078 -714 1088 -662 765 -300H1131Q1159 -300 1170 -307Q1182 -314 1191 -328H1201L1175 -225H652V-235ZM1088 -64Q1088 -42 1105 -26Q1121 -10 1143 -10H1154V0H900L901 -10H911Q934 -10 950 -26Q967 -41 967 -64Z" mask="url(#serif-4)"/></svg></b><span class="label label--left">Business</span></div>
             <h2 class="program__title">Business Loans &amp; Lines of Credit</h2>
             <p class="program__lead">Working capital, expansion or buying a business. From SBA programs to a line of credit you draw only when you need it.</p>
             <div class="program__for">
@@ -404,7 +421,7 @@
       <div class="container">
         <div class="program__head">
           <div>
-            <div class="program__num"><b>05</b><span class="label label--left">Business</span></div>
+            <div class="program__num"><b><svg class="serif serif--outline" viewBox="52 -740 1053 790" aria-hidden="true"><defs><mask id="serif-5"><rect x="-48" y="-900" width="1253" height="1100" fill="white"/><path d="M317 -714Q400 -714 459 -669Q519 -625 550 -543Q582 -462 582 -350Q582 -239 550 -157Q519 -75 459 -31Q400 14 317 14Q234 14 175 -31Q116 -75 84 -157Q52 -239 52 -350Q52 -462 84 -543Q116 -625 175 -669Q234 -714 317 -714ZM317 -676Q251 -676 215 -592Q178 -507 178 -350Q178 -193 215 -108Q251 -24 317 -24Q384 -24 420 -108Q456 -193 456 -350Q456 -507 420 -592Q384 -676 317 -676ZM1059 -587 795 -568 760 -440Q836 -459 900 -453Q965 -446 1012 -418Q1059 -389 1083 -342Q1108 -294 1105 -230Q1102 -156 1068 -104Q1034 -51 982 -18Q931 15 872 31Q813 46 759 46Q705 45 668 31L670 21Q695 22 732 14Q769 5 809 -13Q849 -31 885 -60Q920 -88 944 -127Q968 -167 971 -218Q976 -281 940 -319Q904 -357 840 -364Q777 -372 697 -342L688 -347L768 -664L1007 -683Q1039 -683 1057 -697Q1075 -711 1086 -733H1096Z" fill="black"/></mask></defs><path class="serif__line" d="M317 -714Q400 -714 459 -669Q519 -625 550 -543Q582 -462 582 -350Q582 -239 550 -157Q519 -75 459 -31Q400 14 317 14Q234 14 175 -31Q116 -75 84 -157Q52 -239 52 -350Q52 -462 84 -543Q116 -625 175 -669Q234 -714 317 -714ZM317 -676Q251 -676 215 -592Q178 -507 178 -350Q178 -193 215 -108Q251 -24 317 -24Q384 -24 420 -108Q456 -193 456 -350Q456 -507 420 -592Q384 -676 317 -676ZM1059 -587 795 -568 760 -440Q836 -459 900 -453Q965 -446 1012 -418Q1059 -389 1083 -342Q1108 -294 1105 -230Q1102 -156 1068 -104Q1034 -51 982 -18Q931 15 872 31Q813 46 759 46Q705 45 668 31L670 21Q695 22 732 14Q769 5 809 -13Q849 -31 885 -60Q920 -88 944 -127Q968 -167 971 -218Q976 -281 940 -319Q904 -357 840 -364Q777 -372 697 -342L688 -347L768 -664L1007 -683Q1039 -683 1057 -697Q1075 -711 1086 -733H1096Z" mask="url(#serif-5)"/></svg></b><span class="label label--left">Business</span></div>
             <h2 class="program__title">Equipment &amp; Asset-Based</h2>
             <p class="program__lead">Let the asset carry the loan. Finance machinery, vehicles and technology, or turn unpaid invoices into working capital.</p>
             <div class="program__for">
@@ -461,7 +478,7 @@
       <div class="container">
         <div class="program__head">
           <div>
-            <div class="program__num"><b>06</b><span class="label label--left">Business</span></div>
+            <div class="program__num"><b><svg class="serif serif--outline" viewBox="52 -740 1140 790" aria-hidden="true"><defs><mask id="serif-6"><rect x="-48" y="-900" width="1340" height="1100" fill="white"/><path d="M317 -714Q400 -714 459 -669Q519 -625 550 -543Q582 -462 582 -350Q582 -239 550 -157Q519 -75 459 -31Q400 14 317 14Q234 14 175 -31Q116 -75 84 -157Q52 -239 52 -350Q52 -462 84 -543Q116 -625 175 -669Q234 -714 317 -714ZM317 -676Q251 -676 215 -592Q178 -507 178 -350Q178 -193 215 -108Q251 -24 317 -24Q384 -24 420 -108Q456 -193 456 -350Q456 -507 420 -592Q384 -676 317 -676ZM1099 -734 1103 -727Q1017 -700 963 -657Q908 -614 878 -557Q848 -500 836 -430Q825 -361 825 -281Q825 -203 837 -146Q849 -89 876 -58Q903 -27 948 -27Q991 -27 1016 -53Q1042 -79 1053 -120Q1065 -162 1064 -208Q1063 -261 1052 -296Q1040 -331 1017 -350Q995 -368 963 -371Q936 -374 910 -364Q885 -354 868 -335L861 -344Q882 -375 914 -395Q946 -414 983 -421Q1020 -427 1056 -419Q1092 -410 1122 -386Q1152 -363 1171 -322Q1190 -281 1192 -221Q1193 -160 1166 -106Q1139 -53 1084 -20Q1029 14 949 15Q869 16 811 -18Q752 -52 720 -121Q688 -189 689 -289Q689 -379 715 -459Q740 -540 791 -601Q841 -663 918 -699Q995 -735 1099 -734Z" fill="black"/></mask></defs><path class="serif__line" d="M317 -714Q400 -714 459 -669Q519 -625 550 -543Q582 -462 582 -350Q582 -239 550 -157Q519 -75 459 -31Q400 14 317 14Q234 14 175 -31Q116 -75 84 -157Q52 -239 52 -350Q52 -462 84 -543Q116 -625 175 -669Q234 -714 317 -714ZM317 -676Q251 -676 215 -592Q178 -507 178 -350Q178 -193 215 -108Q251 -24 317 -24Q384 -24 420 -108Q456 -193 456 -350Q456 -507 420 -592Q384 -676 317 -676ZM1099 -734 1103 -727Q1017 -700 963 -657Q908 -614 878 -557Q848 -500 836 -430Q825 -361 825 -281Q825 -203 837 -146Q849 -89 876 -58Q903 -27 948 -27Q991 -27 1016 -53Q1042 -79 1053 -120Q1065 -162 1064 -208Q1063 -261 1052 -296Q1040 -331 1017 -350Q995 -368 963 -371Q936 -374 910 -364Q885 -354 868 -335L861 -344Q882 -375 914 -395Q946 -414 983 -421Q1020 -427 1056 -419Q1092 -410 1122 -386Q1152 -363 1171 -322Q1190 -281 1192 -221Q1193 -160 1166 -106Q1139 -53 1084 -20Q1029 14 949 15Q869 16 811 -18Q752 -52 720 -121Q688 -189 689 -289Q689 -379 715 -459Q740 -540 791 -601Q841 -663 918 -699Q995 -735 1099 -734Z" mask="url(#serif-6)"/></svg></b><span class="label label--left">Business</span></div>
             <h2 class="program__title">Professional Practice</h2>
             <p class="program__lead">Financing for physicians, dentists, attorneys and CPAs, from lenders who understand how a practice earns and how fast a new one grows.</p>
             <div class="program__for">
@@ -541,7 +558,7 @@
         <div class="footer__about">
           <a href="index.html" class="brand" aria-label="Wize Funding Group, home">
             <svg class="mark" viewBox="0 0 120 124" aria-hidden="true"><path class="mark__compass" d="M60 6 92.4 66 84.4 74.1 60 29 35.6 74.1 27.6 66ZM18.9 82.1 23.4 86.6 4.6 108.5ZM101.1 82.1 96.6 86.6 115.4 108.5Z"/><path class="mark__square" d="M5.6 65.6 23.9 65.6 60 101.7 96.1 65.6 114.4 65.6 60 120Z"/><path class="mark__eye" fill-rule="evenodd" d="M45.4 66.7Q60 51 74.6 66.7Q60 82.4 45.4 66.7ZM49 66.7Q60 55.8 71 66.7Q60 77.5 49 66.7ZM54.56 66.7a5.44 5.44 0 1 0 10.88 0a5.44 5.44 0 1 0 -10.88 0ZM57.8 66.7a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM44.3 62Q60 44.2 75.7 62Q60 48.4 44.3 62Z"/></svg>
-            <span class="brand__word">WIZE<small>Funding Group</small></span>
+            <span class="brand__word"><svg class="brand__wize" viewBox="-26 -740 3511 790" aria-hidden="true"><path d="M46 -694H181L350 -194L304 16ZM528 -716 543 -623 337 -95Q337 -95 331 -78Q325 -61 320 -35Q314 -10 313 16H304L280 -93L519 -716ZM528 -715 745 -195 706 16 471 -546ZM922 -694 734 -95Q734 -95 729 -77Q724 -59 719 -34Q715 -8 715 16H706L683 -83L857 -694ZM838 -628Q846 -658 833 -674Q820 -690 800 -690H791V-700H997V-690Q997 -690 993 -690Q989 -690 989 -690Q966 -690 939 -676Q912 -661 901 -628ZM205 -628H70Q57 -661 31 -676Q5 -690 -18 -690Q-18 -690 -22 -690Q-26 -690 -26 -690V-700H251V-690H242Q223 -690 209 -674Q194 -658 205 -628ZM1522 -700V0H1400V-700ZM1403 -73V0H1323V-10Q1323 -10 1329 -10Q1336 -10 1336 -10Q1362 -10 1380 -28Q1399 -47 1400 -73ZM1403 -627H1400Q1399 -653 1380 -672Q1362 -690 1336 -690Q1336 -690 1329 -690Q1323 -690 1323 -690V-700H1403ZM1519 -73H1522Q1523 -47 1541 -28Q1560 -10 1586 -10Q1586 -10 1592 -10Q1598 -10 1599 -10V0H1519ZM1519 -627V-700H1599V-690Q1598 -690 1592 -690Q1586 -690 1586 -690Q1560 -690 1541 -672Q1523 -653 1522 -627ZM2542 -714Q2542 -714 2542 -710Q2542 -705 2542 -705L2130 0H1995V-9L2379 -663H2009V-701H2436Q2456 -701 2478 -703Q2501 -705 2518 -708Q2536 -711 2542 -714ZM2536 -38 2530 0H2063V-38ZM2573 -186 2538 0H2372L2383 -30L2397 -38Q2460 -38 2502 -79Q2545 -120 2563 -186ZM2106 -663Q2067 -662 2043 -638Q2019 -614 2019 -575V-561H2009V-666H2106ZM2009 -719Q2019 -715 2039 -711Q2060 -707 2085 -704Q2110 -701 2131 -701L2009 -690ZM3150 -700V0H3028V-700ZM3415 -39 3432 0H3147V-39ZM3377 -364V-326H3147V-364ZM3424 -700V-661H3147V-700ZM3485 -190 3435 0H3248L3284 -39Q3335 -39 3372 -58Q3409 -76 3434 -110Q3459 -145 3475 -190ZM3377 -328V-242H3367V-253Q3367 -284 3346 -305Q3325 -326 3294 -326V-328ZM3377 -448V-362H3294V-364Q3325 -365 3346 -386Q3367 -407 3367 -438V-448ZM3424 -664V-560H3414V-574Q3414 -612 3390 -637Q3366 -661 3326 -662V-664ZM3424 -718V-689L3302 -700Q3324 -700 3348 -703Q3373 -706 3394 -710Q3415 -714 3424 -718ZM3031 -73V0H2951V-10Q2951 -10 2957 -10Q2964 -10 2964 -10Q2990 -10 3008 -28Q3027 -47 3028 -73ZM3031 -627H3028Q3027 -653 3009 -672Q2990 -690 2964 -690Q2964 -690 2958 -690Q2951 -690 2951 -690L2951 -700H3031Z"/></svg><small>Funding Group</small></span>
           </a>
           <p>Independent mortgage and business financing broker in Burbank, California. Twenty years in lending.</p>
         </div>
@@ -562,6 +579,7 @@
             <li><a href="about.html">About</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li><a href="index.html#calculators">Calculators</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
           </ul>
         </div>
         <div>
@@ -583,7 +601,7 @@
         </svg>
         <p>
           <strong>Wize Funding Group</strong> · NMLS #2851276 · California DRE #02445191 ·
-          <a href="https://www.nmlsconsumeraccess.org/" target="_blank" rel="noopener">NMLS Consumer Access</a> · Equal Housing Opportunity.
+          <a href="https://www.nmlsconsumeraccess.org/" target="_blank" rel="noopener">NMLS Consumer Access</a> · <a href="privacy.html">Privacy Policy</a> · Equal Housing Opportunity.
           This is not a commitment to lend. All loans are subject to credit approval, underwriting guidelines and property appraisal.
           Rates, terms and programs are subject to change without notice. Calculators provide estimates for illustration only.
         </p>
@@ -596,6 +614,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=11"></script>
+  <script src="js/main.js?v=14"></script>
 </body>
 </html>

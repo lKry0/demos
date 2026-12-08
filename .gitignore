@@ -9,3 +9,7 @@ db.txt
 ftp.txt
 host/
 .env
+
+# Wize form: bot token and saved leads stay on the server only
+wize/config.php
+wize/leads/

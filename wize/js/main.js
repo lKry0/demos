@@ -10,6 +10,7 @@
    8. Floating Apply button
    9. Page transitions: curtain with the logo and a random hero phrase
    10. 404 page: the eye of the logo follows the cursor
+   Before section 1: analytics (track() for Google Tag Manager) and where the visitor came from.
    Each block checks that its elements exist, so one file works on every page.
    ========================================================= */
 
@@ -32,6 +33,56 @@ function paintRange(input) {
   const pct = (input.value - input.min) / (input.max - input.min) * 100;
   input.style.setProperty('--fill', pct + '%');
 }
+
+// File name of the current page, for analytics and the lead email
+function pageName() {
+  return location.pathname.split('/').pop() || 'index.html';
+}
+
+/* ---------- Analytics + lead source ---------- */
+// Demo build (GitHub Pages) has <html data-demo>: the form is not sent, events are only shown in the console.
+const DEMO = document.documentElement.hasAttribute('data-demo');
+
+// Analytics events go to dataLayer: Google Tag Manager picks them up once its container is added.
+// Only what happened and where, never names, phones or emails.
+function track(event, params) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(Object.assign({ event: event }, params));
+  if (DEMO) console.info('[track]', event, params || {});
+}
+
+// Where the visitor came from. Ad tags in the link (UTM, gclid, fbclid) are kept for 90 days
+// and sent with the application, so Kirill sees which ad or page brought the lead.
+const SOURCE_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+const SOURCE_DAYS = 90;
+
+function getLeadSource() {
+  try {
+    const source = JSON.parse(localStorage.getItem('wize-source'));
+    if (source && Date.now() - source.saved_at < SOURCE_DAYS * 24 * 60 * 60 * 1000) return source;
+  } catch (err) { /* storage blocked or broken */ }
+  return {};
+}
+
+function saveLeadSource() {
+  const params = new URLSearchParams(location.search);
+  const fromAd = SOURCE_KEYS.some(key => params.get(key));
+  // A new ad click replaces the saved source, a plain visit only fills an empty one
+  if (!fromAd && getLeadSource().saved_at) return;
+  const source = { landing_page: (location.pathname + location.search).slice(0, 300), referrer: document.referrer.slice(0, 300), saved_at: Date.now() };
+  SOURCE_KEYS.forEach(key => { if (params.get(key)) source[key] = params.get(key).slice(0, 150); });
+  try { localStorage.setItem('wize-source', JSON.stringify(source)); } catch (err) { /* storage blocked */ }
+}
+
+saveLeadSource();
+
+// Phone clicks: which part of the page the call came from
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="tel:"]');
+  if (!link) return;
+  const place = link.closest('.header') ? 'header' : link.closest('.footer') ? 'footer' : link.closest('.cta-band') ? 'cta_band' : 'page';
+  track('phone_click', { link_location: place, page: pageName() });
+});
 
 /* ---------- 1. Header + mobile menu ---------- */
 const header = document.querySelector('.header');
@@ -474,6 +525,14 @@ const GOAL_FIELDS = {
   business: ['Amount needed', 'Annual revenue', '$250,000', '$1,200,000']
 };
 
+// Shown next to the checkbox and saved with the lead (proof of consent for calls and texts, TCPA).
+// Final wording to be checked by Kirill's compliance advisor or attorney.
+const CONSENT_TEXT = 'I agree that Wize Funding Group may call and text me at the number above, including with automated technology, ' +
+  'about my request. Consent is not a condition of any loan. Message and data rates may apply. Reply STOP to opt out.';
+
+// send.php sits in the site root, one folder above this script (works from any page depth)
+const FORM_URL = new URL('../send.php', document.currentScript.src).href;
+
 const GOALS = [
   ['buy', 'Buy a home', 'home'],
   ['refi', 'Refinance', 'calc'],
@@ -492,6 +551,8 @@ function formHTML() {
     '<div class="form__progress" aria-hidden="true"><i class="js-progress"></i></div>' +
     '<p class="form__count js-count">Step 1 of 3</p>' +
     '<input type="hidden" name="source">' +
+    // Honeypot: hidden from people, bots fill it in and send.php drops the lead
+    '<label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>' +
 
     '<fieldset class="step is-active" data-step="1">' +
       '<legend>What are you looking to do?</legend>' +
@@ -524,12 +585,16 @@ function formHTML() {
         ['Morning', 'Afternoon', 'Evening'].map(t =>
           '<label class="chip"><input type="radio" name="time" value="' + t + '"><span>' + t + '</span></label>').join('') +
       '</div>' +
+      '<label class="consent"><input type="checkbox" name="consent" value="yes">' +
+        '<span>' + CONSENT_TEXT + ' See our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>' +
     '</fieldset>' +
 
     '<div class="done js-done" hidden>' +
       '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg>' +
       '<h3 class="js-done-title">Thank you. Kirill will call you.</h3>' +
-      '<p>Demo version: on the live site this application goes straight to Kirill\'s inbox, with the page and button it came from.</p>' +
+      '<p>' + (DEMO
+        ? 'Demo version: on the live site this application goes straight to Kirill\'s inbox, with the page and button it came from.'
+        : 'Kirill reads every application himself and will call you back.') + '</p>' +
     '</div>' +
 
     '<p class="form__error js-error" role="alert"></p>' +
@@ -579,17 +644,35 @@ function initApplyForm(form) {
       input.classList.toggle('is-invalid', !ok);
       if (!ok) valid = false;
     });
-    if (!valid) error.textContent = 'Please fill in your name, phone and a valid email.';
-    return valid;
+    if (!valid) {
+      error.textContent = 'Please fill in your name, phone and a valid email.';
+      return false;
+    }
+    const consent = step.querySelector('input[name="consent"]');
+    if (consent && !consent.checked) {
+      consent.classList.add('is-invalid');
+      error.textContent = 'Please check the box, so Kirill can call you back.';
+      return false;
+    }
+    return true;
   }
 
-  next.addEventListener('click', () => {
+  next.addEventListener('click', async () => {
     if (!stepIsValid(steps[current])) return;
     if (current < steps.length - 1) {
       showStep(current + 1);
       return;
     }
-    // Demo: nothing is sent. On the live site a PHP script emails the lead to Kirill.
+    next.disabled = true;
+    const sent = await sendLead(form);
+    next.disabled = false;
+    if (!sent) {
+      error.textContent = 'Sorry, the application did not go through. Please try again or call (818) 555-0142.';
+      return;
+    }
+    const goal = form.querySelector('input[name="goal"]:checked');
+    track('generate_lead', { form_context: form.dataset.context, goal: goal ? goal.value : '', page: pageName() });
+
     steps.forEach(step => step.classList.remove('is-active'));
     form.querySelector('.js-nav').hidden = true;
     form.querySelector('.js-count').hidden = true;
@@ -611,12 +694,42 @@ function initApplyForm(form) {
     form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
     const goal = CONTEXTS[key] && CONTEXTS[key].goal;
     if (goal) form.querySelector('input[name="goal"][value="' + goal + '"]').checked = true;
-    form.source.value = key + ' · ' + (location.pathname.split('/').pop() || 'index.html');
+    form.source.value = key + ' · ' + pageName();
+    form.dataset.context = key;
+    form.dataset.started = Date.now(); // send.php ignores forms filled faster than a person can
     updateLabels();
     if (amount1) form.amount1.value = amount1;
     if (amount2) form.amount2.value = amount2;
     showStep(0);
   };
+}
+
+// Sends one application to send.php. Returns true when the server took it.
+async function sendLead(form) {
+  const data = new FormData(form);
+  // Step 2 labels change with the goal: send them too, so the email reads "Home price: $850,000"
+  data.append('amount1_label', form.querySelector('.js-label1').textContent);
+  data.append('amount2_label', form.querySelector('.js-label2').textContent);
+  const goal = form.querySelector('input[name="goal"]:checked');
+  data.append('goal_label', goal ? goal.closest('.tile').textContent : '');
+  data.append('consent_text', CONSENT_TEXT);
+  data.append('page_url', location.href);
+  data.append('elapsed', Date.now() - Number(form.dataset.started));
+  const source = getLeadSource();
+  Object.keys(source).forEach(key => { if (key !== 'saved_at') data.append(key, source[key]); });
+
+  if (DEMO) {
+    console.info('[demo] application not sent:', Object.fromEntries(data));
+    await new Promise(resolve => setTimeout(resolve, 500));
+    return true;
+  }
+  try {
+    const response = await fetch(FORM_URL, { method: 'POST', body: data });
+    const result = await response.json();
+    return result.ok === true;
+  } catch (err) {
+    return false;
+  }
 }
 
 // Dialog markup, created once per page
@@ -667,6 +780,7 @@ document.addEventListener('click', e => {
   const btn = e.target.closest('[data-apply]');
   if (!btn) return;
   e.preventDefault();
+  if (btn.closest('#calculators')) track('calc_apply', { calculator: btn.dataset.apply, page: pageName() });
   openApply(btn.dataset.apply, btn.dataset.numbers, btn.dataset.amount1, btn.dataset.amount2);
 });
 
@@ -773,8 +887,8 @@ if (savedPhrase !== null) {
   setPhrase(Number(savedPhrase) || 0);
   setCurtain('is-covering is-shown');
   document.documentElement.classList.remove('is-entering');
-  setTimeout(() => curtain.classList.add('is-lifting'), 450);
-  setTimeout(() => setCurtain(''), 1400);
+  setTimeout(() => curtain.classList.add('is-lifting'), 100);
+  setTimeout(() => setCurtain(''), 600);
 }
 
 // Leaving: cover the screen, show the phrase, then open the next page
@@ -793,8 +907,8 @@ document.addEventListener('click', e => {
   try { sessionStorage.setItem('wize-phrase', index); } catch (err) { /* the next page just opens without the curtain */ }
   setCurtain('');
   curtain.classList.add('is-covering');
-  setTimeout(() => curtain.classList.add('is-shown'), 250);
-  setTimeout(() => { location.href = url.href; }, 1150);
+  setTimeout(() => curtain.classList.add('is-shown'), 100);
+  setTimeout(() => { location.href = url.href; }, 450);
 });
 
 // Back button: the browser can restore this page from memory with the curtain still down
