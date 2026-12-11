@@ -132,11 +132,10 @@ button { font: inherit; cursor: pointer; color: inherit; }
 
 /* ---------- 3. Brand (logo) ---------- */
 .mark { width: 44px; height: auto; overflow: visible; }
-.mark__compass { fill: var(--text); }
-.mark__square { fill: url(#g-gold); }
-.mark__eye { fill: var(--gold-light); }
-.on-light .mark__compass { fill: var(--navy-text); }
-.on-light .mark__eye { fill: var(--gold-dark); }
+.mark__roof { fill: var(--text); }
+.mark__v { fill: url(#g-gold); }
+.mark__spark { fill: var(--gold-light); }
+.on-light .mark__roof { fill: var(--navy-text); }
 
 /* Cinzel words and numerals as inline SVG: sized by the font-size around them, like text */
 .serif { height: .79em; width: auto; overflow: visible; fill: currentColor; vertical-align: baseline; }
@@ -161,11 +160,6 @@ button { font: inherit; cursor: pointer; color: inherit; }
 /* ---------- 4. Header + dropdown ---------- */
 .demo-bar { background: var(--gold); color: var(--ink); text-align: center; font-size: 13px; font-weight: 600; padding: 7px 12px; }
 .demo-bar a { font-weight: 700; }
-.strip { border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--dim); background: var(--ink); }
-.strip__inner { display: flex; align-items: center; gap: 22px; padding: 9px 0; }
-.strip__inner span { display: inline-flex; align-items: center; gap: 8px; }
-.strip__inner .icon { width: 15px; height: 15px; }
-.strip__langs { margin-left: auto; }
 
 .header {
   position: sticky;
@@ -322,22 +316,22 @@ button { font: inherit; cursor: pointer; color: inherit; }
   to { transform: rotateX(-6deg) rotateY(360deg); }
 }
 .emblem__layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.emblem__layer.is-face .mark__compass { fill: url(#g-ivory); }
-.emblem__layer.is-face .mark__square { fill: url(#g-gold-live); }
-.emblem__layer.is-face .mark__eye { fill: url(#g-spark); }
+.emblem__layer.is-face .mark__roof { fill: url(#g-ivory); }
+.emblem__layer.is-face .mark__v { fill: url(#g-gold-live); }
+.emblem__layer.is-face .mark__spark { fill: url(#g-spark); }
 /* Side walls along every edge of the mark (built in JS), so the metal looks solid at any angle.
    The gradient runs through the thickness: light edges, darker middle. */
 .emblem__wall { position: absolute; left: 0; top: 0; display: block; }
-.emblem__wall--compass { background: linear-gradient(#E4E9F1, #8A99B2 50%, #E4E9F1); }
-.emblem__wall--square { background: linear-gradient(#EBCB82, #9A7430 50%, #EBCB82); }
-.emblem__wall--eye { background: linear-gradient(#FFF0C2, #C79E4C 50%, #FFF0C2); }
+.emblem__wall--roof { background: linear-gradient(#E4E9F1, #8A99B2 50%, #E4E9F1); }
+.emblem__wall--v { background: linear-gradient(#EBCB82, #9A7430 50%, #EBCB82); }
+.emblem__wall--spark { background: linear-gradient(#FFF0C2, #C79E4C 50%, #FFF0C2); }
 
 /* Phones and tablets: the emblem holds a fixed 3D pose, no endless animation (battery, smooth scrolling).
    The gold sheen (an SVG animation) is swapped for the plain gradient. */
 @media (max-width: 900px) {
   .emblem-stage::before, .emblem-float, .ring--2, .emblem-shadow { animation: none; }
   .emblem { animation: none; transform: rotateX(-6deg) rotateY(-24deg); }
-  .emblem__layer.is-face .mark__square { fill: url(#g-gold); }
+  .emblem__layer.is-face .mark__v { fill: url(#g-gold); }
 }
 
 .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(212, 175, 94, .26); transform: rotateX(76deg); }
@@ -529,6 +523,9 @@ input[type="range"]:focus-visible { outline: 2px solid var(--gold); outline-offs
 .footer { padding: 80px 0 40px; background: #050F22; border-top: 1px solid var(--border); color: var(--muted); font-size: 14.5px; }
 .footer__top { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--border); }
 .footer__about p { max-width: 300px; margin-top: 22px; font-size: 14px; color: var(--dim); }
+.footer__facts { margin-top: 20px; font-size: 13.5px; }
+.footer__facts li { display: flex; align-items: center; gap: 10px; }
+.footer__facts .icon { width: 17px; height: 17px; }
 .footer h4 { margin-bottom: 16px; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
 .footer ul { list-style: none; display: grid; gap: 9px; }
 .footer a { text-decoration: none; transition: color .2s; }
@@ -894,8 +891,6 @@ a.contact-item:hover { border-color: rgba(212, 175, 94, .5); transform: translat
 
 @media (max-width: 900px) {
   body { font-size: 16px; }
-  .strip__inner span:not(:nth-child(2)) { display: none; }
-  .strip__inner { justify-content: center; }
 
   /* backdrop-filter would trap the fixed menu inside the header, so the header is solid here */
   .header, .header.is-stuck { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--ink); }
@@ -1073,10 +1068,3 @@ html.is-entering::before { content: ""; position: fixed; inset: 0; z-index: 299;
 .nf__lead { margin: 22px auto 0; }
 .nf__actions { justify-content: center; }
 .nf__jump { max-width: 1000px; margin: 64px auto 0; text-align: left; }
-
-/* The eye: the iris follows the cursor, the lids blink, with no mouse it looks around by itself */
-.nf__iris { transition: transform .3s ease-out; }
-.nf__blink { transform-box: view-box; transform-origin: 60px 66.7px; animation: blink 6s infinite; }
-@keyframes blink { 0%, 93%, 100% { transform: none; } 95% { transform: scaleY(.1); } }
-.nf__mark.is-idle .nf__iris { animation: look 7s ease-in-out infinite; }
-@keyframes look { 0%, 100% { transform: none; } 20%, 38% { transform: translate(-5px, 1px); } 58%, 76% { transform: translate(5px, -1px); } }

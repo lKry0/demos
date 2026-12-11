@@ -9,7 +9,6 @@
    7. Reveal on scroll
    8. Floating Apply button
    9. Page transitions: curtain with the logo and the WIZE wordmark
-   10. 404 page: the eye of the logo follows the cursor
    Before section 1: analytics (track() for Google Tag Manager) and where the visitor came from.
    Each block checks that its elements exist, so one file works on every page.
    ========================================================= */
@@ -23,10 +22,9 @@ function icon(name) {
 
 // Logo mark, the same paths as in the HTML
 const MARK_SVG = '<svg class="mark" viewBox="0 0 120 124" aria-hidden="true">' +
-  '<path class="mark__compass" d="M60 6 92.4 66 84.4 74.1 60 29 35.6 74.1 27.6 66ZM18.9 82.1 23.4 86.6 4.6 108.5ZM101.1 82.1 96.6 86.6 115.4 108.5Z"/>' +
-  '<path class="mark__square" d="M5.6 65.6 23.9 65.6 60 101.7 96.1 65.6 114.4 65.6 60 120Z"/>' +
-  '<path class="mark__eye" fill-rule="evenodd" d="M45.4 66.7Q60 51 74.6 66.7Q60 82.4 45.4 66.7ZM49 66.7Q60 55.8 71 66.7Q60 77.5 49 66.7ZM54.56 66.7a5.44 5.44 0 1 0 10.88 0a5.44 5.44 0 1 0 -10.88 0ZM57.8 66.7a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM44.3 62Q60 44.2 75.7 62Q60 48.4 44.3 62Z"/>' +
-  '</svg>';
+  '<path class="mark__roof" d="M60 6 104 62H90L60 24 30 62H16Z"/>' +
+  '<path class="mark__v" d="M8 70H30L60 100 90 70H112L60 122Z"/>' +
+  '<path class="mark__spark" d="M60 52 68 64 60 76 52 64Z"/></svg>';
 
 // Paint the filled part of a range slider
 function paintRange(input) {
@@ -52,7 +50,7 @@ function track(event, params) {
 }
 
 // Where the visitor came from. Ad tags in the link (UTM, gclid, fbclid) are kept for 90 days
-// and sent with the application, so Kirill sees which ad or page brought the lead.
+// and sent with the application, so the company sees which ad or page brought the lead.
 const SOURCE_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
 const SOURCE_DAYS = 90;
 
@@ -158,18 +156,11 @@ dots.forEach((dot, i) => {
 // The walls make it look like one solid piece of metal, even when it turns sideways.
 const emblem = document.getElementById('emblem');
 if (emblem) {
-  // Outlines of the mark parts (viewBox 0 0 120 124): compass top, its two tips, the square,
-  // then the eye: lids, inner lid line, brow, iris, pupil
+  // Same points as the three paths of the mark (viewBox 0 0 120 124)
   const SHAPES = [
-    { part: 'compass', points: [[60, 6], [92.4, 66], [84.4, 74.1], [60, 29], [35.6, 74.1], [27.6, 66]] },
-    { part: 'compass', points: [[18.9, 82.1], [23.4, 86.6], [4.6, 108.5]] },
-    { part: 'compass', points: [[101.1, 82.1], [96.6, 86.6], [115.4, 108.5]] },
-    { part: 'square', points: [[5.6, 65.6], [23.9, 65.6], [60, 101.7], [96.1, 65.6], [114.4, 65.6], [60, 120]] },
-    { part: 'eye', points: [[45.4, 66.7], [49, 63.2], [52.7, 60.8], [56.3, 59.3], [60, 58.8], [63.7, 59.3], [67.3, 60.8], [71, 63.2], [74.6, 66.7], [71, 70.1], [67.3, 72.6], [63.7, 74], [60, 74.5], [56.3, 74], [52.7, 72.6], [49, 70.1]] },
-    { part: 'eye', points: [[49, 66.7], [52.7, 63.6], [56.3, 61.8], [60, 61.2], [63.7, 61.8], [67.3, 63.6], [71, 66.7], [67.3, 69.7], [63.7, 71.5], [60, 72.1], [56.3, 71.5], [52.7, 69.7]] },
-    { part: 'eye', points: [[44.3, 62], [48.2, 58.1], [52.2, 55.3], [56.1, 53.6], [60, 53.1], [63.9, 53.6], [67.8, 55.3], [71.8, 58.1], [75.7, 62], [71.8, 59], [67.8, 56.9], [63.9, 55.6], [60, 55.2], [56.1, 55.6], [52.2, 56.9], [48.2, 59]] },
-    { part: 'eye', points: [[65.4, 66.7], [64.9, 69], [63.4, 70.9], [61.2, 72], [58.8, 72], [56.6, 70.9], [55.1, 69], [54.6, 66.7], [55.1, 64.3], [56.6, 62.4], [58.8, 61.4], [61.2, 61.4], [63.4, 62.4], [64.9, 64.3]] },
-    { part: 'eye', points: [[62.2, 66.7], [61.6, 68.2], [60, 68.9], [58.4, 68.2], [57.8, 66.7], [58.4, 65.1], [60, 64.5], [61.6, 65.1]] }
+    { part: 'roof', points: [[60, 6], [104, 62], [90, 62], [60, 24], [30, 62], [16, 62]] },
+    { part: 'v', points: [[8, 70], [30, 70], [60, 100], [90, 70], [112, 70], [60, 122]] },
+    { part: 'spark', points: [[60, 52], [68, 64], [60, 76], [52, 64]] }
   ];
   const front = emblem.querySelector('svg');
   const back = front.cloneNode(true);
@@ -500,7 +491,7 @@ if (calcSection) {
 // Every Apply button has data-apply="<context>". It opens the same form,
 // but the title, text, selected goal and field labels follow that context.
 const CONTEXTS = {
-  general: { tag: 'Free consultation', title: 'Let\'s build your plan.', text: 'Three short steps, about two minutes. No documents at this stage. Kirill reads every application himself and calls you back.' },
+  general: { tag: 'Free consultation', title: 'Let\'s build your plan.', text: 'Three short steps, about two minutes. No documents at this stage. We read every application ourselves and call you back.' },
   residential: { tag: 'Residential mortgage', title: 'Let\'s find the right home loan.', text: 'Conventional, FHA, VA, Jumbo, ITIN or bank statement. Tell us about your situation and we compare the options for you.', goal: 'buy' },
   investment: { tag: 'Investment property', title: 'Let\'s make the numbers work.', text: 'DSCR, hard money, bridge or fix and flip. Many programs qualify you on the property, not on your tax return.', goal: 'invest' },
   commercial: { tag: 'Commercial real estate', title: 'Let\'s finance your next building.', text: 'Multifamily, office, retail or ground-up construction. Share the basics and we look for the right lender.', goal: 'commercial' },
@@ -526,7 +517,7 @@ const GOAL_FIELDS = {
 };
 
 // Shown next to the checkbox and saved with the lead (proof of consent for calls and texts, TCPA).
-// Final wording to be checked by Kirill's compliance advisor or attorney.
+// Final wording to be checked by the company's compliance advisor or attorney.
 const CONSENT_TEXT = 'I agree that Wize Funding Group may call and text me at the number above, including with automated technology, ' +
   'about my request. Consent is not a condition of any loan. Message and data rates may apply. Reply STOP to opt out.';
 
@@ -574,7 +565,7 @@ function formHTML() {
     '</fieldset>' +
 
     '<fieldset class="step" data-step="3">' +
-      '<legend>Where can Kirill reach you?</legend>' +
+      '<legend>Where can we reach you?</legend>' +
       '<label class="input"><span>Full name</span><input type="text" name="name" required autocomplete="name"></label>' +
       '<div class="input-row">' +
         '<label class="input"><span>Phone</span><input type="tel" name="phone" required autocomplete="tel"></label>' +
@@ -591,10 +582,10 @@ function formHTML() {
 
     '<div class="done js-done" hidden>' +
       '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg>' +
-      '<h3 class="js-done-title">Thank you. Kirill will call you.</h3>' +
+      '<h3 class="js-done-title">Thank you. We will call you.</h3>' +
       '<p>' + (DEMO
-        ? 'Demo version: on the live site this application goes straight to Kirill\'s inbox, with the page and button it came from.'
-        : 'Kirill reads every application himself and will call you back.') + '</p>' +
+        ? 'Demo version: on the live site this application goes straight to the company inbox, with the page and button it came from.'
+        : 'We read every application ourselves and will call you back.') + '</p>' +
     '</div>' +
 
     '<p class="form__error js-error" role="alert"></p>' +
@@ -651,7 +642,7 @@ function initApplyForm(form) {
     const consent = step.querySelector('input[name="consent"]');
     if (consent && !consent.checked) {
       consent.classList.add('is-invalid');
-      error.textContent = 'Please check the box, so Kirill can call you back.';
+      error.textContent = 'Please check the box, so we can call you back.';
       return false;
     }
     return true;
@@ -677,7 +668,7 @@ function initApplyForm(form) {
     form.querySelector('.js-nav').hidden = true;
     form.querySelector('.js-count').hidden = true;
     form.querySelector('.js-progress').style.width = '100%';
-    form.querySelector('.js-done-title').textContent = 'Thank you, ' + form.name.value.trim().split(' ')[0] + '. Kirill will call you.';
+    form.querySelector('.js-done-title').textContent = 'Thank you, ' + form.name.value.trim().split(' ')[0] + '. We will call you.';
     form.querySelector('.js-done').hidden = false;
   });
 
@@ -905,20 +896,3 @@ window.addEventListener('pageshow', e => {
   setCurtain('');
   try { sessionStorage.removeItem('wize-curtain'); } catch (err) { /* nothing to clean */ }
 });
-
-/* ---------- 10. 404 page: the eye follows the cursor ---------- */
-const iris = document.querySelector('.js-iris');
-if (iris) {
-  const eyeMark = iris.closest('svg');
-  window.addEventListener('pointermove', e => {
-    const box = eyeMark.getBoundingClientRect();
-    // Center of the eye in the mark: 60, 66.7 of the 120 x 124 viewBox
-    const cx = box.left + box.width * 60 / 120;
-    const cy = box.top + box.height * 66.7 / 124;
-    const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
-    const reach = Math.min(1, Math.hypot(e.clientX - cx, e.clientY - cy) / 300); // closer cursor, smaller move
-    // The almond is wide and low: the iris moves up to 5 units sideways and 2.5 up or down
-    iris.style.transform = 'translate(' + (Math.cos(angle) * 5 * reach).toFixed(2) + 'px, ' + (Math.sin(angle) * 2.5 * reach).toFixed(2) + 'px)';
-    eyeMark.classList.remove('is-idle');
-  });
-}

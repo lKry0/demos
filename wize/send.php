@@ -1,6 +1,6 @@
 <?php
 // Lead form handler: receives one application from the site form (js/main.js, sendLead)
-// and sends it to Kirill by email and, if config.php has a bot token, to Telegram.
+// and sends it to the company by email and, if config.php has a bot token, to Telegram.
 // A copy of every lead is saved in /leads as a backup (mail() can land in spam).
 // Backup files are named <date>_<random>.php: open them via FTP, skip the first line.
 
@@ -9,7 +9,7 @@ header('Content-Type: application/json; charset=utf-8');
 // PHP warnings must not break the JSON response
 ini_set('display_errors', '0');
 
-// Where leads go. Kirill's real address before launch.
+// Where leads go. The company's real address before launch.
 $to = 'info@wizefundinggroup.com';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -94,7 +94,7 @@ if (!is_dir($dir)) {
 $file = $dir . '/' . date('Y-m-d_H-i-s') . '_' . bin2hex(random_bytes(3)) . '.php';
 $saved = file_put_contents($file, "<?php exit; ?>\n" . $text) !== false;
 
-// Email. Reply-To = the client, so Kirill can answer straight from his inbox.
+// Email. Reply-To = the client, so the office can answer straight from the inbox.
 $host = preg_replace('/[^a-z0-9.:-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
 $mailHost = preg_replace('/^www\./', '', preg_replace('/:\d+$/', '', $host));
 $subjectText = 'New lead: ' . $name . ($goal !== '' ? ' · ' . $goal : '');
