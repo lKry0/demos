@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Demo concept: keep it out of search engines -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Благодійний фонд захисту постраждалих від війни (демо-концепт)</title>
+  <meta name="description" content="Концепт нового сайту фонду: допомога дітям, родинам і літнім людям, яких торкнулася війна. Зручний донат з телефона та з-за кордону.">
+
+  <!-- Link preview (Telegram, WhatsApp, Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Новий сайт фонду (демо-концепт)">
+  <meta property="og:description" content="Подивіться, як може виглядати новий сайт фонду зі зручним донатом.">
+  <meta property="og:image" content="https://lkry0.github.io/demos/protection-ukrainians/og.jpg">
+  <meta property="og:url" content="https://lkry0.github.io/demos/protection-ukrainians/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="icon" href="img/favicon.png">
+</head>
+<body>
+
+  <!-- Demo banner: remove when the site goes live -->
+  <div class="demo-bar">Демо нового сайта фонда · <a href="proposal.html">Предложение и цена →</a></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="На головну">
+        <img src="img/logo.png" alt="Логотип фонду: жовтий голуб на блакитному колі" width="48" height="48">
+        <span>Захист постраждалих від війни</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#help">Кому допомагаємо</a>
+        <a href="#campaigns">Збори</a>
+        <a href="#reports">Звіти</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+      <p class="lang"><b>UA</b> | <a href="#" data-toast="Англійська версія буде на новому сайті">EN</a></p>
+      <button class="btn btn--sun" data-open-donate>Допомогти</button>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO + DONATE WIDGET ============ -->
+    <section class="hero">
+      <img class="hero__bg" src="img/hero.jpg" alt="" fetchpriority="high">
+      <div class="hero__shade"></div>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow" style="color:var(--sun)">Благодійний фонд захисту постраждалих від війни</p>
+          <h1>Допомагаємо людям, яких торкнулася війна</h1>
+          <p>Продуктові набори, ліки та речі першої необхідності для родин, дітей і літніх людей. Звітуємо за кожен збір.</p>
+          <div class="hero__btns">
+            <button class="btn btn--sun" data-open-donate>Допомогти зараз</button>
+            <a class="btn btn--ghost" href="#reports">Як ми звітуємо</a>
+          </div>
+          <div class="hero__trust">
+            <span>Київ і Львів</span>
+            <span>Представники в Європі</span>
+            <span>Звіт за кожним збором</span>
+          </div>
+        </div>
+
+        <!-- Donate widget: amount, frequency, purpose -->
+        <form class="donate" id="donate" autocomplete="off">
+          <h2>Допомогти фонду</h2>
+          <div class="toggle" role="group" aria-label="Як часто">
+            <button type="button" class="is-on" data-freq="once">Разово</button>
+            <button type="button" data-freq="monthly">Щомісяця</button>
+          </div>
+          <div class="amounts" role="group" aria-label="Сума">
+            <button type="button" data-amount="200">200 ₴</button>
+            <button type="button" class="is-on" data-amount="500">500 ₴</button>
+            <button type="button" data-amount="1000">1000 ₴</button>
+            <button type="button" data-amount="custom">Інша</button>
+          </div>
+          <input type="number" id="customAmount" min="10" step="10" placeholder="Ваша сума, ₴" inputmode="numeric" hidden>
+          <label>На що піде допомога
+            <select id="purpose">
+              <option>Туди, де найпотрібніше</option>
+              <option>Діти</option>
+              <option>Родини та переселенці</option>
+              <option>Ліки та лікарні</option>
+              <option>Житло і зима</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn--sun btn--block donate__pay" id="payBtn">Допомогти 500 ₴</button>
+          <p class="donate__hint" id="freqHint"></p>
+          <p class="donate__methods">Картка · Apple Pay · Google Pay · Monobank · IBAN</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ FACTS ============ -->
+    <section class="facts">
+      <div class="container facts__grid">
+        <div class="fact"><b>120 тонн</b><span>гуманітарної допомоги</span></div>
+        <div class="fact"><b>2 міста</b><span>представництва в Києві та Львові</span></div>
+        <div class="fact"><b>2</b><span>представники фонду в Європі</span></div>
+        <div class="fact"><b>[ ___ ]</b><span>родин отримали допомогу</span></div>
+      </div>
+    </section>
+
+    <!-- ============ DIRECTIONS ============ -->
+    <section class="section" id="help">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Кому допомагаємо</p>
+          <h2>Тільки мирна допомога: діти, родини, літні люди</h2>
+          <p>Оберіть напрям, і ваша допомога піде саме туди.</p>
+        </div>
+        <div class="cards4">
+          <article class="dir reveal">
+            <img src="img/kids.jpg" style="object-position:center 15%" alt="Школярка з подякою від фонду за участь у творчому проєкті" loading="lazy">
+            <div class="dir__body">
+              <h3>Діти</h3>
+              <p>Творчі проєкти Arta &amp; Art, подарунки та підтримка дітей, яких торкнулася війна.</p>
+              <a href="#" data-open-donate data-purpose="Діти">Допомогти дітям →</a>
+            </div>
+          </article>
+          <article class="dir reveal">
+            <img src="img/families.jpg" alt="Волонтери фонду передають допомогу літнім людям" loading="lazy">
+            <div class="dir__body">
+              <h3>Родини та переселенці</h3>
+              <p>Продуктові набори «Кошик турботи», одяг і побутові речі для тих, хто втратив дім.</p>
+              <a href="#" data-open-donate data-purpose="Родини та переселенці">Допомогти родинам →</a>
+            </div>
+          </article>
+          <article class="dir reveal">
+            <img src="img/medicine.jpg" alt="Передача медичних засобів лікарні" loading="lazy">
+            <div class="dir__body">
+              <h3>Ліки та лікарні</h3>
+              <p>Медикаменти й засоби гігієни для лікарень та людей, які потребують лікування.</p>
+              <a href="#" data-open-donate data-purpose="Ліки та лікарні">Допомогти лікарням →</a>
+            </div>
+          </article>
+          <article class="dir reveal">
+            <img src="img/winter.jpg" alt="Генератори та побутова техніка для громади" loading="lazy">
+            <div class="dir__body">
+              <h3>Житло і зима</h3>
+              <p>Генератори, будівельні матеріали й тепло для громад, що постраждали від обстрілів.</p>
+              <a href="#" data-open-donate data-purpose="Житло і зима">Допомогти громадам →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CAMPAIGNS ============ -->
+    <section class="section section--sand" id="campaigns">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Актуальні збори</p>
+          <h2>Конкретна мета, сума і прогрес</h2>
+          <p>Ви бачите, скільки вже зібрано і скільки залишилось. Після закриття збору публікуємо звіт з фото та документами.</p>
+        </div>
+        <div class="cards3">
+          <article class="camp reveal">
+            <img src="img/basket.jpg" alt="Продуктовий набір «Кошик турботи»" loading="lazy">
+            <div class="camp__body">
+              <span class="tag-demo">Приклад · суми умовні</span>
+              <h3>Кошик турботи</h3>
+              <p>Продуктові набори з українських продуктів для пенсіонерів, малозабезпечених родин і переселенців.</p>
+              <div class="progress"><i data-progress="62"></i></div>
+              <div class="camp__nums"><span><b>62 000 ₴</b> зібрано</span><span>з 100 000 ₴</span></div>
+              <button class="btn btn--sun" data-open-donate data-purpose="Кошик турботи">Допомогти</button>
+            </div>
+          </article>
+          <article class="camp reveal">
+            <img src="img/r4.jpg" alt="Волонтери фонду з допомогою біля лікарні" loading="lazy">
+            <div class="camp__body">
+              <span class="tag-demo">Приклад · суми умовні</span>
+              <h3>Ліки для лікарень</h3>
+              <p>Медикаменти та витратні матеріали для лікарень, які приймають постраждалих.</p>
+              <div class="progress"><i data-progress="35"></i></div>
+              <div class="camp__nums"><span><b>28 000 ₴</b> зібрано</span><span>з 80 000 ₴</span></div>
+              <button class="btn btn--sun" data-open-donate data-purpose="Ліки для лікарень">Допомогти</button>
+            </div>
+          </article>
+          <article class="camp reveal">
+            <img src="img/r5.jpg" alt="Гуманітарна допомога, підготовлена до видачі" loading="lazy">
+            <div class="camp__body">
+              <span class="tag-demo">Приклад · суми умовні</span>
+              <h3>Тепло і світло на зиму</h3>
+              <p>Генератори, теплі речі й ковдри для родин, які залишились без опалення.</p>
+              <div class="progress"><i data-progress="80"></i></div>
+              <div class="camp__nums"><span><b>96 000 ₴</b> зібрано</span><span>з 120 000 ₴</span></div>
+              <button class="btn btn--sun" data-open-donate data-purpose="Тепло і світло на зиму">Допомогти</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEEDS ============ -->
+    <section class="section" id="needs">
+      <div class="container needs">
+        <div class="needs__text reveal">
+          <p class="eyebrow">Що потрібно зараз</p>
+          <h2>Можна допомогти не лише грошима</h2>
+          <p>Передайте речі в наші пункти в Києві чи Львові або напишіть нам, і ми підкажемо, що зараз найпотрібніше.</p>
+          <div class="chips">
+            <span>Медикаменти</span><span>Продукти харчування</span><span>Засоби гігієни</span>
+            <span>Побутова хімія</span><span>Генератори</span><span>Будівельні матеріали</span>
+            <span>Одяг для дорослих і дітей</span><span>Корм для тварин</span>
+          </div>
+          <div><a class="btn btn--outline" href="#contacts">Зв’язатися з фондом</a></div>
+        </div>
+        <img class="reveal" src="img/tons.jpg" alt="Вантажівки з гуманітарною допомогою, підпис: 120 тонн гуманітарної допомоги" loading="lazy">
+      </div>
+    </section>
+
+    <!-- ============ REPORTS ============ -->
+    <section class="section section--sand" id="reports">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Звіти</p>
+          <h2>Куди пішли ваші гроші</h2>
+          <p>Після кожного збору: фото, документи і сума. Так виглядає наша робота.</p>
+        </div>
+        <div class="gallery">
+          <img class="reveal" src="img/r1.jpg" alt="Волонтер фонду і літня жінка з коробками допомоги" loading="lazy">
+          <img class="reveal" src="img/r2.jpg" alt="Коробки з гуманітарною допомогою і волонтери" loading="lazy">
+          <img class="reveal" src="img/r3.jpg" alt="Команда фонду з допомогою біля будівлі" loading="lazy">
+          <img class="reveal" src="img/families.jpg" alt="Видача допомоги літнім людям" loading="lazy">
+          <img class="reveal" src="img/r6.jpg" alt="Волонтери фонду з речами для передачі" loading="lazy">
+          <img class="reveal" src="img/medicine.jpg" alt="Медичні засоби для лікарні" loading="lazy">
+        </div>
+        <div class="report-row reveal">
+          <p>На новому сайті кожен закритий збір матиме окрему сторінку звіту: фото, чеки й акти передачі.</p>
+          <a class="btn btn--outline" href="#reports">Усі звіти</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MONTHLY BAND ============ -->
+    <section class="band">
+      <div class="container band__inner">
+        <div>
+          <h2>Станьте другом фонду щомісяця</h2>
+          <p>Навіть 200 ₴ на місяць дають фонду стабільність: ми плануємо допомогу наперед, а не збираємо щоразу з нуля.</p>
+        </div>
+        <button class="btn" data-open-donate data-monthly="200">Допомагати щомісяця</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="contacts">
+    <div class="container footer__grid">
+      <div>
+        <a href="#top" class="logo"><img src="img/logo.png" alt="" width="48" height="48"><span>Захист постраждалих від війни</span></a>
+        <p>Благодійний фонд захисту постраждалих від війни. Допомагаємо кожному, хто цього потребує.</p>
+      </div>
+      <div>
+        <h3>Київ</h3>
+        <ul>
+          <li>вул. Набережно-Лугова, 3</li>
+          <li><a href="tel:+380960798295">+38 (096) 079 82 95</a></li>
+          <li><a href="tel:+380730689150">+38 (073) 068 91 50</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Львів</h3>
+        <ul>
+          <li>вул. Баштанна, 3, 79054</li>
+        </ul>
+        <h3 style="margin-top:20px">Представники в ЄС</h3>
+        <ul>
+          <li><a href="tel:+380677169606">+380 67 716 96 06</a></li>
+          <li><a href="tel:+46736392096">+46 736 392 096</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Зв’язок</h3>
+        <ul>
+          <li><a href="mailto:protectionwarvictimsukraine@gmail.com">protectionwarvictimsukraine@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/protectionukrainians/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=100092338214175" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="#" data-open-donate data-tab="iban">Реквізити фонду</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">© 2026 Благодійний фонд захисту постраждалих від війни · демо-концепт нового сайту</div>
+  </footer>
+
+  <!-- Sticky donate button on phones -->
+  <button class="btn btn--sun mobile-donate" data-open-donate>Допомогти фонду</button>
+
+  <!-- ============ DONATE MODAL ============ -->
+  <dialog class="modal" id="donateModal" aria-labelledby="modalTitle">
+    <div class="modal__head">
+      <div>
+        <h2 id="modalTitle" style="font-size:24px">Допомога 500 ₴</h2>
+        <p id="modalPurpose">Туди, де найпотрібніше</p>
+      </div>
+      <button class="modal__close" data-close aria-label="Закрити">×</button>
+    </div>
+    <div class="modal__body">
+      <div class="tabs" role="tablist">
+        <button class="is-on" data-tab="card" role="tab">Картка</button>
+        <button data-tab="mono" role="tab">Monobank</button>
+        <button data-tab="iban" role="tab">Реквізити</button>
+      </div>
+
+      <div class="pane is-on" data-pane="card">
+        <div class="paybtns">
+          <button class="btn btn--dark" data-demo-pay>Apple Pay</button>
+          <button class="btn btn--dark" data-demo-pay>G Pay</button>
+        </div>
+        <button class="btn btn--sun btn--block" data-demo-pay>Оплатити карткою</button>
+        <p>Visa та Mastercard з будь-якої країни. Оплата на захищеній сторінці платіжного сервісу.</p>
+      </div>
+
+      <div class="pane" data-pane="mono">
+        <p>Відкрийте банку фонду в застосунку Monobank і поповніть на будь-яку суму. Два кліки, без введення картки.</p>
+        <button class="btn btn--sun btn--block" data-toast="У демо банка не підключена: фонд дасть посилання">Відкрити банку</button>
+      </div>
+
+      <div class="pane" data-pane="iban">
+        <p>Для переказу з банку, від компаній та з-за кордону.</p>
+        <div class="iban"><span>UAH: IBAN фонду з’явиться тут</span><button data-copy="IBAN фонду (гривня)">Копіювати</button></div>
+        <div class="iban"><span>EUR: IBAN фонду з’явиться тут</span><button data-copy="IBAN фонду (євро)">Копіювати</button></div>
+        <div class="iban"><span>USD: IBAN фонду з’явиться тут</span><button data-copy="IBAN фонду (долар)">Копіювати</button></div>
+      </div>
+
+      <p class="demo-note">Це демо: оплата вимкнена. На сайті тут відкриється сторінка WayForPay або LiqPay, а після оплати сторінка «Дякуємо».</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js?v=1"></script>
+</body>
+</html>
